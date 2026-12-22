@@ -27,6 +27,7 @@ urlpatterns = [
     path('api/v1/users/', include('apps.users.urls')),
     path('api/v1/bible/', include('apps.bible.urls')),
     path('api/v1/ai/', include('apps.ai_engine.urls')),
+    path('api/v1/combats/', include('apps.combats.urls')),
 ]
 
 # Serve media files in development

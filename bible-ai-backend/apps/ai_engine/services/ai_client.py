@@ -119,3 +119,23 @@ Réponds UNIQUEMENT en JSON, sans texte avant ou après."""
         except Exception as e:
             logger.error(f"Gemini API error: {str(e)}")
             raise
+
+    def generate_json(self, prompt: str, temperature: float = 0.8,
+                      max_output_tokens: int = 4096) -> dict:
+        """Envoie un prompt complet et renvoie la réponse JSON décodée."""
+        response = self.client.models.generate_content(
+            model=self.model_name,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                temperature=temperature,
+                top_p=0.95,
+                max_output_tokens=max_output_tokens,
+                response_mime_type="application/json",
+            ),
+        )
+        text = (response.text or '').strip()
+        if text.startswith('```'):
+            text = text.strip('`')
+            if text.startswith('json'):
+                text = text[4:]
+        return json.loads(text)
