@@ -663,6 +663,492 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Modifier'**
   String get change;
+
+  /// No description provided for @combatsSignInTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un compte pour tes combats'**
+  String get combatsSignInTitle;
+
+  /// No description provided for @combatsSignInBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque jour, une prière est préparée pour ton combat et gardée sur ton compte, pour ne rien perdre de ton parcours.'**
+  String get combatsSignInBody;
+
+  /// No description provided for @combatsEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle muraille veux-tu voir tomber ?'**
+  String get combatsEmptyTitle;
+
+  /// No description provided for @combatsEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis un combat, marche 7, 21 ou 40 jours avec la Parole et la prière, et regarde la muraille tomber pierre après pierre.'**
+  String get combatsEmptyBody;
+
+  /// No description provided for @startCombat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer un combat'**
+  String get startCombat;
+
+  /// No description provided for @activeCombats.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get activeCombats;
+
+  /// No description provided for @victories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Victoires'**
+  String get victories;
+
+  /// No description provided for @dayOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour {day} sur {total}'**
+  String dayOf(int day, int total);
+
+  /// No description provided for @dayN.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour {day}'**
+  String dayN(int day);
+
+  /// No description provided for @stonesFallen.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune pierre tombée} =1{1 pierre tombée} other{{count} pierres tombées}}'**
+  String stonesFallen(int count);
+
+  /// No description provided for @streakDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 jour d\'affilée} other{{count} jours d\'affilée}}'**
+  String streakDays(int count);
+
+  /// No description provided for @prayToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prier aujourd\'hui'**
+  String get prayToday;
+
+  /// No description provided for @todayDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui est accompli'**
+  String get todayDone;
+
+  /// No description provided for @myCombat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon combat en cours'**
+  String get myCombat;
+
+  /// No description provided for @newCombatTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau combat'**
+  String get newCombatTitle;
+
+  /// No description provided for @newCombatCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel est ton combat ?'**
+  String get newCombatCategory;
+
+  /// No description provided for @newCombatDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dis-le avec tes mots'**
+  String get newCombatDetails;
+
+  /// No description provided for @combatTitleLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre du combat'**
+  String get combatTitleLabel;
+
+  /// No description provided for @combatTitleHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. Briser le cycle des échecs dans ma famille'**
+  String get combatTitleHint;
+
+  /// No description provided for @combatIntentionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'La situation (facultatif)'**
+  String get combatIntentionLabel;
+
+  /// No description provided for @combatIntentionHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décris ce que tu vis. Ce texte sert uniquement à préparer tes prières.'**
+  String get combatIntentionHint;
+
+  /// No description provided for @newCombatDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combien de jours ?'**
+  String get newCombatDuration;
+
+  /// No description provided for @durationDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} jours'**
+  String durationDays(int count);
+
+  /// No description provided for @duration7Detail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sept tours, comme autour de Jéricho'**
+  String get duration7Detail;
+
+  /// No description provided for @duration21Detail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Persévérer comme Daniel'**
+  String get duration21Detail;
+
+  /// No description provided for @duration40Detail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un temps de consécration'**
+  String get duration40Detail;
+
+  /// No description provided for @launchCombat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer le combat'**
+  String get launchCombat;
+
+  /// No description provided for @catAltars.
+  ///
+  /// In fr, this message translates to:
+  /// **'Briser les autels'**
+  String get catAltars;
+
+  /// No description provided for @catBlockages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lever les blocages'**
+  String get catBlockages;
+
+  /// No description provided for @catGenerational.
+  ///
+  /// In fr, this message translates to:
+  /// **'Briser les liens familiaux'**
+  String get catGenerational;
+
+  /// No description provided for @catDeliverance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Délivrance'**
+  String get catDeliverance;
+
+  /// No description provided for @catHealing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Guérison'**
+  String get catHealing;
+
+  /// No description provided for @catProvision.
+  ///
+  /// In fr, this message translates to:
+  /// **'Provision et finances'**
+  String get catProvision;
+
+  /// No description provided for @catFamily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Foyer et famille'**
+  String get catFamily;
+
+  /// No description provided for @catAddiction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liberté face aux dépendances'**
+  String get catAddiction;
+
+  /// No description provided for @catDirection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Direction et appel'**
+  String get catDirection;
+
+  /// No description provided for @catOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre combat'**
+  String get catOther;
+
+  /// No description provided for @stepVerse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire la Parole'**
+  String get stepVerse;
+
+  /// No description provided for @stepMeditation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Méditer'**
+  String get stepMeditation;
+
+  /// No description provided for @stepPrayer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prier'**
+  String get stepPrayer;
+
+  /// No description provided for @stepAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agir'**
+  String get stepAction;
+
+  /// No description provided for @meditation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Méditation'**
+  String get meditation;
+
+  /// No description provided for @prayer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prière'**
+  String get prayer;
+
+  /// No description provided for @prayerPraise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Louange'**
+  String get prayerPraise;
+
+  /// No description provided for @prayerRepentance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Repentance'**
+  String get prayerRepentance;
+
+  /// No description provided for @prayerProclamation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proclamation'**
+  String get prayerProclamation;
+
+  /// No description provided for @prayerWarfare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combat'**
+  String get prayerWarfare;
+
+  /// No description provided for @prayerThanksgiving.
+  ///
+  /// In fr, this message translates to:
+  /// **'Action de grâce'**
+  String get prayerThanksgiving;
+
+  /// No description provided for @declaration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclare à voix haute'**
+  String get declaration;
+
+  /// No description provided for @todayAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Action du jour'**
+  String get todayAction;
+
+  /// No description provided for @prayEyesClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prier les yeux fermés'**
+  String get prayEyesClosed;
+
+  /// No description provided for @done.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fait'**
+  String get done;
+
+  /// No description provided for @markDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est fait'**
+  String get markDone;
+
+  /// No description provided for @stoneFell.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une pierre est tombée !'**
+  String get stoneFell;
+
+  /// No description provided for @preparingPrayer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparation de ta prière…'**
+  String get preparingPrayer;
+
+  /// No description provided for @fallbackNotice.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'IA n\'a pas répondu : voici une prière simple. Une prière personnalisée sera préparée à ta prochaine visite.'**
+  String get fallbackNotice;
+
+  /// No description provided for @retry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get retry;
+
+  /// No description provided for @loadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger. Vérifie ta connexion.'**
+  String get loadError;
+
+  /// No description provided for @offlineCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne : dernière version enregistrée.'**
+  String get offlineCopy;
+
+  /// No description provided for @openInBible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire dans la Bible'**
+  String get openInBible;
+
+  /// No description provided for @journal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal des signes'**
+  String get journal;
+
+  /// No description provided for @journalEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note ici les signes, les réponses et les avancées. Les relire fortifiera ta foi.'**
+  String get journalEmpty;
+
+  /// No description provided for @journalAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter au journal'**
+  String get journalAdd;
+
+  /// No description provided for @journalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qu\'as-tu vu ou reçu ?'**
+  String get journalHint;
+
+  /// No description provided for @kindSign.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signe'**
+  String get kindSign;
+
+  /// No description provided for @kindProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avancée'**
+  String get kindProgress;
+
+  /// No description provided for @kindNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get kindNote;
+
+  /// No description provided for @wallFell.
+  ///
+  /// In fr, this message translates to:
+  /// **'La muraille est tombée'**
+  String get wallFell;
+
+  /// No description provided for @victoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La muraille est tombée !'**
+  String get victoryTitle;
+
+  /// No description provided for @victoryBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rends gloire à Dieu. Raconte ce qu\'il a fait : ton témoignage fortifiera ta foi.'**
+  String get victoryBody;
+
+  /// No description provided for @testimonyHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon témoignage…'**
+  String get testimonyHint;
+
+  /// No description provided for @proclaimVictory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proclamer la victoire'**
+  String get proclaimVictory;
+
+  /// No description provided for @victoryOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Victoire le {date}'**
+  String victoryOn(String date);
+
+  /// No description provided for @abandon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner'**
+  String get abandon;
+
+  /// No description provided for @abandonConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Abandonner ce combat ? Tu pourras en commencer un autre quand tu veux.'**
+  String get abandonConfirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get cancel;
+
+  /// No description provided for @dayLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce jour arrive bientôt'**
+  String get dayLocked;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get seeAll;
+
+  /// No description provided for @statDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'jour'**
+  String get statDay;
+
+  /// No description provided for @statStones.
+  ///
+  /// In fr, this message translates to:
+  /// **'pierres tombées'**
+  String get statStones;
+
+  /// No description provided for @statStreak.
+  ///
+  /// In fr, this message translates to:
+  /// **'jours d\'affilée'**
+  String get statStreak;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

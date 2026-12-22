@@ -8,6 +8,8 @@ import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../bible/bible_providers.dart';
 import '../bible/data/bible_models.dart';
+import '../combats/combat_providers.dart';
+import '../combats/presentation/combats_screen.dart';
 
 /// Versets du jour : choisis pour encourager, fortifier et équiper au combat.
 /// Le verset change chaque jour, sans réseau.
@@ -60,6 +62,7 @@ class TodayScreen extends ConsumerWidget {
     final hello = now.hour < 18 ? l10n.greetingMorning : l10n.greetingEvening;
     final name = ref.watch(authControllerProvider)?.firstName ?? '';
     final greeting = name.isEmpty ? hello : l10n.greetingName(hello, name);
+    final combat = ref.watch(currentCombatProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -70,16 +73,25 @@ class TodayScreen extends ConsumerWidget {
             const SizedBox(height: 4),
             Text(greeting, style: fraunces(30, height: 1.15)),
             const SizedBox(height: 20),
+            if (combat != null) ...[
+              Text(l10n.myCombat.toUpperCase(),
+                  style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.textMuted)),
+              const SizedBox(height: 10),
+              CombatCard(combat: combat, compact: true),
+              const SizedBox(height: 16),
+            ],
             const _VerseOfTheDayCard(),
             const SizedBox(height: 16),
             const _ContinueReadingCard(),
-            const SizedBox(height: 16),
-            _TeaserCard(
-              icon: Icons.fort_rounded,
-              title: l10n.navCombats,
-              body: l10n.combatsIntro,
-              onTap: () => context.go('/combats'),
-            ),
+            if (combat == null) ...[
+              const SizedBox(height: 16),
+              _TeaserCard(
+                icon: Icons.fort_rounded,
+                title: l10n.navCombats,
+                body: l10n.combatsIntro,
+                onTap: () => context.go('/combats'),
+              ),
+            ],
           ],
         ),
       ),

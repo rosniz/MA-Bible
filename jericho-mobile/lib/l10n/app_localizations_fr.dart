@@ -342,4 +342,280 @@ class L10nFr extends L10n {
 
   @override
   String get change => 'Modifier';
+
+  @override
+  String get combatsSignInTitle => 'Un compte pour tes combats';
+
+  @override
+  String get combatsSignInBody =>
+      'Chaque jour, une prière est préparée pour ton combat et gardée sur ton compte, pour ne rien perdre de ton parcours.';
+
+  @override
+  String get combatsEmptyTitle => 'Quelle muraille veux-tu voir tomber ?';
+
+  @override
+  String get combatsEmptyBody =>
+      'Choisis un combat, marche 7, 21 ou 40 jours avec la Parole et la prière, et regarde la muraille tomber pierre après pierre.';
+
+  @override
+  String get startCombat => 'Commencer un combat';
+
+  @override
+  String get activeCombats => 'En cours';
+
+  @override
+  String get victories => 'Victoires';
+
+  @override
+  String dayOf(int day, int total) {
+    return 'Jour $day sur $total';
+  }
+
+  @override
+  String dayN(int day) {
+    return 'Jour $day';
+  }
+
+  @override
+  String stonesFallen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pierres tombées',
+      one: '1 pierre tombée',
+      zero: 'Aucune pierre tombée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours d\'affilée',
+      one: '1 jour d\'affilée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get prayToday => 'Prier aujourd\'hui';
+
+  @override
+  String get todayDone => 'Aujourd\'hui est accompli';
+
+  @override
+  String get myCombat => 'Mon combat en cours';
+
+  @override
+  String get newCombatTitle => 'Nouveau combat';
+
+  @override
+  String get newCombatCategory => 'Quel est ton combat ?';
+
+  @override
+  String get newCombatDetails => 'Dis-le avec tes mots';
+
+  @override
+  String get combatTitleLabel => 'Titre du combat';
+
+  @override
+  String get combatTitleHint =>
+      'Ex. Briser le cycle des échecs dans ma famille';
+
+  @override
+  String get combatIntentionLabel => 'La situation (facultatif)';
+
+  @override
+  String get combatIntentionHint =>
+      'Décris ce que tu vis. Ce texte sert uniquement à préparer tes prières.';
+
+  @override
+  String get newCombatDuration => 'Combien de jours ?';
+
+  @override
+  String durationDays(int count) {
+    return '$count jours';
+  }
+
+  @override
+  String get duration7Detail => 'Sept tours, comme autour de Jéricho';
+
+  @override
+  String get duration21Detail => 'Persévérer comme Daniel';
+
+  @override
+  String get duration40Detail => 'Un temps de consécration';
+
+  @override
+  String get launchCombat => 'Commencer le combat';
+
+  @override
+  String get catAltars => 'Briser les autels';
+
+  @override
+  String get catBlockages => 'Lever les blocages';
+
+  @override
+  String get catGenerational => 'Briser les liens familiaux';
+
+  @override
+  String get catDeliverance => 'Délivrance';
+
+  @override
+  String get catHealing => 'Guérison';
+
+  @override
+  String get catProvision => 'Provision et finances';
+
+  @override
+  String get catFamily => 'Foyer et famille';
+
+  @override
+  String get catAddiction => 'Liberté face aux dépendances';
+
+  @override
+  String get catDirection => 'Direction et appel';
+
+  @override
+  String get catOther => 'Autre combat';
+
+  @override
+  String get stepVerse => 'Lire la Parole';
+
+  @override
+  String get stepMeditation => 'Méditer';
+
+  @override
+  String get stepPrayer => 'Prier';
+
+  @override
+  String get stepAction => 'Agir';
+
+  @override
+  String get meditation => 'Méditation';
+
+  @override
+  String get prayer => 'Prière';
+
+  @override
+  String get prayerPraise => 'Louange';
+
+  @override
+  String get prayerRepentance => 'Repentance';
+
+  @override
+  String get prayerProclamation => 'Proclamation';
+
+  @override
+  String get prayerWarfare => 'Combat';
+
+  @override
+  String get prayerThanksgiving => 'Action de grâce';
+
+  @override
+  String get declaration => 'Déclare à voix haute';
+
+  @override
+  String get todayAction => 'Action du jour';
+
+  @override
+  String get prayEyesClosed => 'Prier les yeux fermés';
+
+  @override
+  String get done => 'Fait';
+
+  @override
+  String get markDone => 'C\'est fait';
+
+  @override
+  String get stoneFell => 'Une pierre est tombée !';
+
+  @override
+  String get preparingPrayer => 'Préparation de ta prière…';
+
+  @override
+  String get fallbackNotice =>
+      'L\'IA n\'a pas répondu : voici une prière simple. Une prière personnalisée sera préparée à ta prochaine visite.';
+
+  @override
+  String get retry => 'Réessayer';
+
+  @override
+  String get loadError => 'Impossible de charger. Vérifie ta connexion.';
+
+  @override
+  String get offlineCopy => 'Hors ligne : dernière version enregistrée.';
+
+  @override
+  String get openInBible => 'Lire dans la Bible';
+
+  @override
+  String get journal => 'Journal des signes';
+
+  @override
+  String get journalEmpty =>
+      'Note ici les signes, les réponses et les avancées. Les relire fortifiera ta foi.';
+
+  @override
+  String get journalAdd => 'Ajouter au journal';
+
+  @override
+  String get journalHint => 'Qu\'as-tu vu ou reçu ?';
+
+  @override
+  String get kindSign => 'Signe';
+
+  @override
+  String get kindProgress => 'Avancée';
+
+  @override
+  String get kindNote => 'Note';
+
+  @override
+  String get wallFell => 'La muraille est tombée';
+
+  @override
+  String get victoryTitle => 'La muraille est tombée !';
+
+  @override
+  String get victoryBody =>
+      'Rends gloire à Dieu. Raconte ce qu\'il a fait : ton témoignage fortifiera ta foi.';
+
+  @override
+  String get testimonyHint => 'Mon témoignage…';
+
+  @override
+  String get proclaimVictory => 'Proclamer la victoire';
+
+  @override
+  String victoryOn(String date) {
+    return 'Victoire le $date';
+  }
+
+  @override
+  String get abandon => 'Abandonner';
+
+  @override
+  String get abandonConfirm =>
+      'Abandonner ce combat ? Tu pourras en commencer un autre quand tu veux.';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get dayLocked => 'Ce jour arrive bientôt';
+
+  @override
+  String get seeAll => 'Tout voir';
+
+  @override
+  String get statDay => 'jour';
+
+  @override
+  String get statStones => 'pierres tombées';
+
+  @override
+  String get statStreak => 'jours d\'affilée';
 }

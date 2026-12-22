@@ -142,5 +142,131 @@
       }
     }
   },
-  "change": "Modifier"
+  "change": "Modifier",
+  "combatsSignInTitle": "Un compte pour tes combats",
+  "combatsSignInBody": "Chaque jour, une prière est préparée pour ton combat et gardée sur ton compte, pour ne rien perdre de ton parcours.",
+  "combatsEmptyTitle": "Quelle muraille veux-tu voir tomber ?",
+  "combatsEmptyBody": "Choisis un combat, marche 7, 21 ou 40 jours avec la Parole et la prière, et regarde la muraille tomber pierre après pierre.",
+  "startCombat": "Commencer un combat",
+  "activeCombats": "En cours",
+  "victories": "Victoires",
+  "dayOf": "Jour {day} sur {total}",
+  "@dayOf": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dayN": "Jour {day}",
+  "@dayN": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "stonesFallen": "{count, plural, =0{Aucune pierre tombée} =1{1 pierre tombée} other{{count} pierres tombées}}",
+  "@stonesFallen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streakDays": "{count, plural, =1{1 jour d'affilée} other{{count} jours d'affilée}}",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prayToday": "Prier aujourd'hui",
+  "todayDone": "Aujourd'hui est accompli",
+  "myCombat": "Mon combat en cours",
+  "newCombatTitle": "Nouveau combat",
+  "newCombatCategory": "Quel est ton combat ?",
+  "newCombatDetails": "Dis-le avec tes mots",
+  "combatTitleLabel": "Titre du combat",
+  "combatTitleHint": "Ex. Briser le cycle des échecs dans ma famille",
+  "combatIntentionLabel": "La situation (facultatif)",
+  "combatIntentionHint": "Décris ce que tu vis. Ce texte sert uniquement à préparer tes prières.",
+  "newCombatDuration": "Combien de jours ?",
+  "durationDays": "{count} jours",
+  "@durationDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "duration7Detail": "Sept tours, comme autour de Jéricho",
+  "duration21Detail": "Persévérer comme Daniel",
+  "duration40Detail": "Un temps de consécration",
+  "launchCombat": "Commencer le combat",
+  "catAltars": "Briser les autels",
+  "catBlockages": "Lever les blocages",
+  "catGenerational": "Briser les liens familiaux",
+  "catDeliverance": "Délivrance",
+  "catHealing": "Guérison",
+  "catProvision": "Provision et finances",
+  "catFamily": "Foyer et famille",
+  "catAddiction": "Liberté face aux dépendances",
+  "catDirection": "Direction et appel",
+  "catOther": "Autre combat",
+  "stepVerse": "Lire la Parole",
+  "stepMeditation": "Méditer",
+  "stepPrayer": "Prier",
+  "stepAction": "Agir",
+  "meditation": "Méditation",
+  "prayer": "Prière",
+  "prayerPraise": "Louange",
+  "prayerRepentance": "Repentance",
+  "prayerProclamation": "Proclamation",
+  "prayerWarfare": "Combat",
+  "prayerThanksgiving": "Action de grâce",
+  "declaration": "Déclare à voix haute",
+  "todayAction": "Action du jour",
+  "prayEyesClosed": "Prier les yeux fermés",
+  "done": "Fait",
+  "markDone": "C'est fait",
+  "stoneFell": "Une pierre est tombée !",
+  "preparingPrayer": "Préparation de ta prière…",
+  "fallbackNotice": "L'IA n'a pas répondu : voici une prière simple. Une prière personnalisée sera préparée à ta prochaine visite.",
+  "retry": "Réessayer",
+  "loadError": "Impossible de charger. Vérifie ta connexion.",
+  "offlineCopy": "Hors ligne : dernière version enregistrée.",
+  "openInBible": "Lire dans la Bible",
+  "journal": "Journal des signes",
+  "journalEmpty": "Note ici les signes, les réponses et les avancées. Les relire fortifiera ta foi.",
+  "journalAdd": "Ajouter au journal",
+  "journalHint": "Qu'as-tu vu ou reçu ?",
+  "kindSign": "Signe",
+  "kindProgress": "Avancée",
+  "kindNote": "Note",
+  "wallFell": "La muraille est tombée",
+  "victoryTitle": "La muraille est tombée !",
+  "victoryBody": "Rends gloire à Dieu. Raconte ce qu'il a fait : ton témoignage fortifiera ta foi.",
+  "testimonyHint": "Mon témoignage…",
+  "proclaimVictory": "Proclamer la victoire",
+  "victoryOn": "Victoire le {date}",
+  "@victoryOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "abandon": "Abandonner",
+  "abandonConfirm": "Abandonner ce combat ? Tu pourras en commencer un autre quand tu veux.",
+  "cancel": "Annuler",
+  "dayLocked": "Ce jour arrive bientôt",
+  "seeAll": "Tout voir",
+  "statDay": "jour",
+  "statStones": "pierres tombées",
+  "statStreak": "jours d'affilée"
 }
