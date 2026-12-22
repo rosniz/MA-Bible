@@ -31,6 +31,22 @@ class Command(BaseCommand):
         '2jn': '2 Jean', '3jn': '3 Jean', 'jud': 'Jude', 'ap': 'Apocalypse'
     }
 
+    # Noms français dans l'ordre canonique protestant (1 → 66).
+    # Le JSON utilise des abréviations anglaises (nm, 1kgs, jud = Juges, jn = Jonas...),
+    # donc on nomme les livres par leur position plutôt que par l'abréviation.
+    BOOK_NAMES_ORDERED = [
+        'Genèse', 'Exode', 'Lévitique', 'Nombres', 'Deutéronome', 'Josué', 'Juges', 'Ruth',
+        '1 Samuel', '2 Samuel', '1 Rois', '2 Rois', '1 Chroniques', '2 Chroniques',
+        'Esdras', 'Néhémie', 'Esther', 'Job', 'Psaumes', 'Proverbes', 'Ecclésiaste',
+        'Cantique des cantiques', 'Ésaïe', 'Jérémie', 'Lamentations', 'Ézéchiel', 'Daniel',
+        'Osée', 'Joël', 'Amos', 'Abdias', 'Jonas', 'Michée', 'Nahum', 'Habacuc', 'Sophonie',
+        'Aggée', 'Zacharie', 'Malachie',
+        'Matthieu', 'Marc', 'Luc', 'Jean', 'Actes', 'Romains', '1 Corinthiens', '2 Corinthiens',
+        'Galates', 'Éphésiens', 'Philippiens', 'Colossiens', '1 Thessaloniciens',
+        '2 Thessaloniciens', '1 Timothée', '2 Timothée', 'Tite', 'Philémon', 'Hébreux',
+        'Jacques', '1 Pierre', '2 Pierre', '1 Jean', '2 Jean', '3 Jean', 'Jude', 'Apocalypse',
+    ]
+
     def add_arguments(self, parser):
         parser.add_argument(
             '--force',
@@ -93,7 +109,10 @@ class Command(BaseCommand):
                 for order, book_entry in enumerate(raw_data, 1):
                     # Récupérer les informations du livre
                     abbrev = book_entry.get('abbrev', '').lower()
-                    book_name = self.BOOK_NAMES.get(abbrev, abbrev.upper())
+                    if len(raw_data) == len(self.BOOK_NAMES_ORDERED):
+                        book_name = self.BOOK_NAMES_ORDERED[order - 1]
+                    else:
+                        book_name = self.BOOK_NAMES.get(abbrev, abbrev.upper())
                     
                     # Déterminer le testament (39 premiers = AT, reste = NT)
                     testament = 'OT' if order <= 39 else 'NT'
