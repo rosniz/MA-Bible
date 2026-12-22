@@ -17,10 +17,23 @@ class JerichoLogo extends StatelessWidget {
   Widget build(BuildContext context) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.fort_rounded, color: JColors.amber, size: size * 1.35),
-          SizedBox(width: size * 0.45),
+          JerichoMark(size: size * 1.6),
+          SizedBox(width: size * 0.35),
           Text(L10n.of(context).appName, style: fraunces(size)),
         ],
+      );
+}
+
+/// La marque seule : le soleil qui se lève derrière la muraille brisée.
+class JerichoMark extends StatelessWidget {
+  const JerichoMark({super.key, this.size = 36});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: Image.asset('assets/brand/mark_transparent_512.png',
+            width: size, height: size, filterQuality: FilterQuality.medium),
       );
 }
 
@@ -41,7 +54,7 @@ class WelcomeScreen extends StatelessWidget {
             children: [
               const JerichoLogo(),
               const Spacer(),
-              const _WallIllustration(),
+              const Center(child: JerichoMark(size: 220)),
               const SizedBox(height: 40),
               Text(l10n.welcomeTagline, style: fraunces(36, height: 1.1)),
               const SizedBox(height: 14),
@@ -59,38 +72,6 @@ class WelcomeScreen extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Muraille de pierres dont certaines sont déjà tombées.
-class _WallIllustration extends StatelessWidget {
-  const _WallIllustration();
-
-  @override
-  Widget build(BuildContext context) {
-    const fallen = {0, 2, 3, 8, 9, 16};
-    return ExcludeSemantics(
-      child: GridView.count(
-        crossAxisCount: 7,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 6,
-        crossAxisSpacing: 6,
-        childAspectRatio: 1.5,
-        children: [
-          for (var i = 0; i < 21; i++)
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: fallen.contains(i) ? const Color(0xFF16140F) : JColors.stone,
-                borderRadius: BorderRadius.circular(6),
-                border: fallen.contains(i)
-                    ? Border.all(color: JColors.amberBorder)
-                    : const Border(top: BorderSide(color: Color(0xFF4C4768), width: 2)),
-              ),
-            ),
-        ],
       ),
     );
   }
