@@ -108,3 +108,21 @@ class JournalEntry(models.Model):
 
     def __str__(self):
         return f'{self.combat} — {self.get_kind_display()}'
+
+
+class PrayerAudio(models.Model):
+    """La prière du jour lue à voix haute (MP3), avec le début de chaque partie."""
+    VOICE_CHOICES = [('female', 'Voix féminine'), ('male', 'Voix masculine')]
+
+    day = models.ForeignKey(CombatDay, on_delete=models.CASCADE, related_name='audios')
+    voice = models.CharField(max_length=8, choices=VOICE_CHOICES, default='female')
+    mp3 = models.BinaryField()
+    parts = models.JSONField(default=list)
+    duration_ms = models.PositiveIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['day', 'voice'], name='unique_day_voice')]
+
+    def __str__(self):
+        return f'{self.day} — {self.voice}'

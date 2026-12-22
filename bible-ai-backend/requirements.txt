@@ -13,7 +13,7 @@ djangorestframework-simplejwt
 
 # AI Providers
 google-generativeai
-google-genai
+google-genai>=3.0
 
 
 # Production
@@ -23,6 +23,9 @@ whitenoise
 # Utilities
 python-dotenv
 requests
+
+# Voix des prières : encodage MP3 (roue binaire, sans ffmpeg)
+lameenc
 
 # Development (optional)
 # django-debug-toolbar

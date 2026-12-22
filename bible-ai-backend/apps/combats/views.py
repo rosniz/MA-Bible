@@ -1,4 +1,7 @@
+import json
+
 from django.db.models import Prefetch
+from django.http import HttpResponse
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action, api_view, permission_classes
@@ -11,6 +14,7 @@ from .models import Combat, CombatDay
 from .serializers import (CombatDaySerializer, CombatSerializer, JournalEntrySerializer,
                           StepSerializer, VictorySerializer)
 from .services import get_or_create_day
+from .voice import VoiceUnavailable, get_or_create_audio
 
 
 @extend_schema(tags=['Combats'], summary='Catégories de combat')
@@ -80,6 +84,28 @@ class CombatViewSet(mixins.ListModelMixin, mixins.CreateModelMixin,
             raise ValidationError({'detail': 'Ouvre d\'abord le contenu de ce jour.'})
         day.set_step(data.validated_data['step'], data.validated_data['done'])
         return Response(CombatDaySerializer(day).data)
+
+    @extend_schema(summary='La prière du jour lue à voix haute (MP3)', responses={(200, 'audio/mpeg'): bytes})
+    @action(detail=True, methods=['get'], url_path=r'days/(?P<day_number>\d+)/audio')
+    def audio(self, request, pk=None, day_number=None):
+        """MP3 de la prière. En-têtes : X-Prayer-Parts (JSON, début de chaque partie)
+        et X-Prayer-Duration-Ms. Généré au premier appel (quelques dizaines de secondes)."""
+        combat = self.get_object()
+        n = self._day(combat, day_number)
+        day = combat.days.filter(day_number=n).first()
+        if day is None:
+            raise ValidationError({'detail': 'Ouvre d\'abord le contenu de ce jour.'})
+        voice = 'male' if request.query_params.get('voice') == 'male' else 'female'
+        try:
+            audio = get_or_create_audio(day, voice)
+        except VoiceUnavailable:
+            return Response({'detail': 'La voix n\'est pas disponible pour le moment. Réessaie dans un instant.'},
+                            status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        res = HttpResponse(bytes(audio.mp3), content_type='audio/mpeg')
+        res['X-Prayer-Parts'] = json.dumps(audio.parts, separators=(',', ':'))
+        res['X-Prayer-Duration-Ms'] = str(audio.duration_ms)
+        res['Cache-Control'] = 'private, max-age=86400'
+        return res
 
     @extend_schema(summary='La muraille est tombée', request=VictorySerializer,
                    responses=CombatSerializer)

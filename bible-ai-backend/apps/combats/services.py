@@ -248,6 +248,7 @@ def get_or_create_day(combat: Combat, day_number: int) -> CombatDay:
         if not is_fallback:
             day.content, day.is_fallback = content, False
             day.save(update_fields=['content', 'is_fallback'])
+            day.audios.all().delete()  # l'ancienne lecture ne correspond plus
         return day
     try:
         with transaction.atomic():

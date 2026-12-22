@@ -202,6 +202,11 @@ AI_MAX_VERSES = 5
 # Modèle Gemini : réglable par env pour suivre les retraits de modèles côté Google.
 AI_MODEL_GEMINI = env('AI_MODEL_GEMINI', default='gemini-3.5-flash-lite')
 
+# Voix des prières (synthèse vocale Gemini).
+AI_MODEL_TTS = env('AI_MODEL_TTS', default='gemini-3.8-flash-tts')
+TTS_VOICE_FEMALE = env('TTS_VOICE_FEMALE', default='Sulafat')  # chaleureuse
+TTS_VOICE_MALE = env('TTS_VOICE_MALE', default='Gacrux')  # mûre, posée
+
 
 # CORS Configuration
 CORS_ALLOWED_ORIGINS = [
