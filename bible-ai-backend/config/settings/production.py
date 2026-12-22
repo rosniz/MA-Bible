@@ -19,8 +19,10 @@ SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 
-# CORS settings
-# ⚠️  Ne pas redéfinir CORS_ALLOWED_ORIGINS ici — elle vient de base.py
+# CORS / CSRF : surchargeables par variables d'environnement (VPS),
+# sinon on garde les valeurs de base.py (Render).
+CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=CORS_ALLOWED_ORIGINS)
+CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
 CORS_ALLOW_CREDENTIALS = True
 
 CORS_ALLOWED_METHODS = [
