@@ -195,7 +195,8 @@ GEMINI_API_KEY = env('GEMINI_API_KEY', default='')
 
 # AI Response Settings
 AI_MAX_VERSES = 5
-AI_MODEL_GEMINI = 'gemini-2.5-flash'
+# Modèle Gemini : réglable par env pour suivre les retraits de modèles côté Google.
+AI_MODEL_GEMINI = env('AI_MODEL_GEMINI', default='gemini-3.5-flash-lite')
 
 
 # CORS Configuration

@@ -3,6 +3,7 @@ AI Engine views.
 """
 import time
 import logging
+from django.conf import settings
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -71,9 +72,10 @@ class AIEngineViewSet(viewsets.ViewSet):
         except Exception as e:
             logger.error(f"Error processing AI request: {str(e)}")
             
+            # Le détail de l'erreur reste dans les logs ; on ne l'expose qu'en DEBUG.
             fallback = ResponseFormatter.get_fallback_response(
                 question,
-                error=str(e)
+                error=str(e) if settings.DEBUG else None
             )
             
             return Response(
