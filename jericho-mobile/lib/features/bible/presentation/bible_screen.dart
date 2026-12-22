@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../meditate/data/meditation.dart';
 import '../bible_providers.dart';
 import '../data/bible_models.dart';
 import 'book_picker_sheet.dart';
@@ -405,6 +406,20 @@ class _SelectionPanel extends ConsumerWidget {
       onDone();
     }
 
+    void meditate() {
+      final sorted = [...selection]..sort((a, b) => a.verse.compareTo(b.verse));
+      final first = sorted.first;
+      // Une sélection discontinue est méditée comme un passage continu.
+      final last = sorted.last.verse;
+      onDone();
+      context.push('/meditation/new?${MeditationStart(
+        bookId: first.bookId,
+        chapter: first.chapter,
+        verseStart: first.verse,
+        verseEnd: last == first.verse ? null : last,
+      ).toQuery()}');
+    }
+
     void editNote() {
       final first = ([...selection]..sort((a, b) => a.verse.compareTo(b.verse))).first;
       onDone();
@@ -464,7 +479,7 @@ class _SelectionPanel extends ConsumerWidget {
           const SizedBox(height: 10),
           Row(
             children: [
-              _ActionButton(icon: Icons.auto_awesome_outlined, label: l10n.meditate, accent: true, onTap: () => context.go('/meditate')),
+              _ActionButton(icon: Icons.auto_awesome_outlined, label: l10n.meditate, accent: true, onTap: meditate),
               _ActionButton(
                 icon: allFavorite ? Icons.star_rounded : Icons.star_outline_rounded,
                 label: l10n.favorite,

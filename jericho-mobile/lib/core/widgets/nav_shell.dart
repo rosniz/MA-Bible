@@ -25,32 +25,47 @@ class NavShell extends StatelessWidget {
 
     return Scaffold(
       body: shell,
-      bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
-          color: JColors.navBar,
-          border: Border(top: BorderSide(color: Color(0xFF23253A))),
-        ),
-        child: SafeArea(
-          top: false,
-          child: SizedBox(
-            height: 68,
-            child: Row(
-              children: [
-                for (var i = 0; i < items.length; i++)
-                  Expanded(
-                    child: i == 2
-                        ? _CenterButton(label: items[i].$2, selected: shell.currentIndex == i, onTap: () => _go(i))
-                        : _NavItem(
-                            icon: items[i].$1,
-                            label: items[i].$2,
-                            selected: shell.currentIndex == i,
-                            onTap: () => _go(i),
-                          ),
+      // Le cercle « Méditer » dépasse de la barre : la zone de 22 px au-dessus
+      // fait partie du widget pour que tout le cercle reste touchable.
+      bottomNavigationBar: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: _circleOverhang),
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                color: JColors.navBar,
+                border: Border(top: BorderSide(color: Color(0xFF23253A))),
+              ),
+              child: SafeArea(
+                top: false,
+                child: SizedBox(
+                  height: 68,
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < items.length; i++)
+                        Expanded(
+                          child: i == 2
+                              ? _CenterLabel(label: items[i].$2, selected: shell.currentIndex == i, onTap: () => _go(i))
+                              : _NavItem(
+                                  icon: items[i].$1,
+                                  label: items[i].$2,
+                                  selected: shell.currentIndex == i,
+                                  onTap: () => _go(i),
+                                ),
+                        ),
+                    ],
                   ),
-              ],
+                ),
+              ),
             ),
           ),
-        ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: Center(child: _CenterCircle(label: items[2].$2, onTap: () => _go(2))),
+          ),
+        ],
       ),
     );
   }
@@ -91,53 +106,60 @@ class _NavItem extends StatelessWidget {
   }
 }
 
-class _CenterButton extends StatelessWidget {
-  const _CenterButton({required this.label, required this.selected, required this.onTap});
+const _circleOverhang = 22.0;
+
+/// Libellé de l'onglet central, aligné sur ceux des autres onglets.
+class _CenterLabel extends StatelessWidget {
+  const _CenterLabel({required this.label, required this.selected, required this.onTap});
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      selected: selected,
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      child: GestureDetector(
+  Widget build(BuildContext context) => GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
-        // Le cercle déborde au-dessus de la barre (Stack sans découpe) ;
-        // le libellé reste aligné sur ceux des autres onglets.
-        child: Stack(
-          clipBehavior: Clip.none,
-          alignment: Alignment.center,
-          children: [
-            Positioned(
-              top: -22,
-              child: Container(
-                width: 58,
-                height: 58,
-                decoration: BoxDecoration(
-                  color: JColors.amber,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: JColors.background, width: 4),
-                  boxShadow: const [BoxShadow(color: Color(0x40F2B544), blurRadius: 18)],
-                ),
-                child: const Icon(Icons.auto_awesome_rounded, color: JColors.onAmber, size: 24),
-              ),
-            ),
-            Positioned(
-              bottom: 11,
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 11),
+            child: ExcludeSemantics(
               child: Text(label,
                   style: inter(11,
                       weight: selected ? FontWeight.w600 : FontWeight.w500,
                       color: selected ? JColors.amber : JColors.textMuted)),
             ),
-          ],
+          ),
         ),
-      ),
-    );
-  }
+      );
+}
+
+/// Le cercle doré « Méditer », posé à cheval sur le haut de la barre.
+class _CenterCircle extends StatelessWidget {
+  const _CenterCircle({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: label,
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTap: onTap,
+          child: Container(
+            width: 58,
+            height: 58,
+            decoration: BoxDecoration(
+              color: JColors.amber,
+              shape: BoxShape.circle,
+              border: Border.all(color: JColors.background, width: 4),
+              boxShadow: const [BoxShadow(color: Color(0x40F2B544), blurRadius: 18)],
+            ),
+            child: const Icon(Icons.auto_awesome_rounded, color: JColors.onAmber, size: 24),
+          ),
+        ),
+      );
 }

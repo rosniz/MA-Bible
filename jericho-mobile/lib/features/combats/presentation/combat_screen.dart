@@ -85,6 +85,14 @@ class CombatScreen extends ConsumerWidget {
                   label: Text(l10n.prayToday),
                 ),
             ],
+            if (c.isActive) ...[
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: () => context.push('/meditation/new?combat=${c.id}'),
+                icon: const Icon(Icons.auto_awesome_outlined),
+                label: Text(l10n.meditateThisCombat),
+              ),
+            ],
             const SizedBox(height: 28),
             _DaysPath(combat: c),
             const SizedBox(height: 28),

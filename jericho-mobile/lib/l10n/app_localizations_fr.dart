@@ -644,4 +644,91 @@ class L10nFr extends L10n {
   @override
   String get reminderDenied =>
       'Autorise les notifications de Jéricho dans les réglages d\'Android.';
+
+  @override
+  String get meditateSignInTitle => 'Méditer avec un guide';
+
+  @override
+  String get meditateSignInBody =>
+      'Le guide de Jéricho t\'accompagne dans la Parole : il écoute, éclaire un passage, pose les bonnes questions et prie avec toi. Un compte garde tes méditations.';
+
+  @override
+  String get meditateHeroTitle => 'Qu\'as-tu sur le cœur ?';
+
+  @override
+  String get meditateHeroHint =>
+      'Une question, une situation, un verset… écris ou parle.';
+
+  @override
+  String get meditateVerseOfDay => 'Méditer le verset du jour';
+
+  @override
+  String get meditateMyCombat => 'Méditer sur mon combat';
+
+  @override
+  String get meditateThisCombat => 'Méditer sur ce combat';
+
+  @override
+  String get recentMeditations => 'Méditations récentes';
+
+  @override
+  String get newMeditation => 'Nouvelle méditation';
+
+  @override
+  String get messageHint => 'Écris ou parle…';
+
+  @override
+  String get guideThinking => 'Le guide médite avec toi…';
+
+  @override
+  String get listening => 'Je t\'écoute…';
+
+  @override
+  String get micUnavailable =>
+      'La dictée vocale n\'est pas disponible sur ce téléphone.';
+
+  @override
+  String get micDenied =>
+      'Autorise le micro de Jéricho pour parler au lieu d\'écrire.';
+
+  @override
+  String get deleteMeditation => 'Supprimer la méditation';
+
+  @override
+  String get deleteMeditationConfirm =>
+      'Supprimer cette méditation et ses messages ?';
+
+  @override
+  String get starterVerse1 => 'Que me dit ce passage aujourd\'hui ?';
+
+  @override
+  String get starterVerse2 => 'Comment le vivre concrètement ?';
+
+  @override
+  String get starterVerse3 => 'Prie ce passage avec moi';
+
+  @override
+  String get starterCombat1 => 'Je me sens découragé dans ce combat';
+
+  @override
+  String get starterCombat2 => 'Quelle promesse tenir aujourd\'hui ?';
+
+  @override
+  String get starterCombat3 => 'Prie avec moi pour ce combat';
+
+  @override
+  String get starterFree1 => 'Je traverse un moment difficile';
+
+  @override
+  String get starterFree2 => 'J\'ai besoin de paix';
+
+  @override
+  String get starterFree3 => 'Je veux grandir dans la prière';
+
+  @override
+  String get aiDisclaimer =>
+      'Le guide est une IA : il peut se tromper. La Bible reste la référence.';
+
+  @override
+  String get send => 'Envoyer';
 }

@@ -641,4 +641,90 @@ class L10nEn extends L10n {
   @override
   String get reminderDenied =>
       'Allow Jéricho notifications in Android settings.';
+
+  @override
+  String get meditateSignInTitle => 'Meditate with a guide';
+
+  @override
+  String get meditateSignInBody =>
+      'Jéricho\'s guide walks with you through the Word: it listens, sheds light on a passage, asks the right questions and prays with you. An account keeps your meditations.';
+
+  @override
+  String get meditateHeroTitle => 'What is on your heart?';
+
+  @override
+  String get meditateHeroHint =>
+      'A question, a situation, a verse… type or speak.';
+
+  @override
+  String get meditateVerseOfDay => 'Meditate on today\'s verse';
+
+  @override
+  String get meditateMyCombat => 'Meditate on my battle';
+
+  @override
+  String get meditateThisCombat => 'Meditate on this battle';
+
+  @override
+  String get recentMeditations => 'Recent meditations';
+
+  @override
+  String get newMeditation => 'New meditation';
+
+  @override
+  String get messageHint => 'Type or speak…';
+
+  @override
+  String get guideThinking => 'The guide is reflecting with you…';
+
+  @override
+  String get listening => 'Listening…';
+
+  @override
+  String get micUnavailable => 'Voice typing is not available on this phone.';
+
+  @override
+  String get micDenied =>
+      'Allow Jéricho to use the microphone to speak instead of typing.';
+
+  @override
+  String get deleteMeditation => 'Delete meditation';
+
+  @override
+  String get deleteMeditationConfirm =>
+      'Delete this meditation and its messages?';
+
+  @override
+  String get starterVerse1 => 'What does this passage say to me today?';
+
+  @override
+  String get starterVerse2 => 'How can I live it out?';
+
+  @override
+  String get starterVerse3 => 'Pray this passage with me';
+
+  @override
+  String get starterCombat1 => 'I feel discouraged in this battle';
+
+  @override
+  String get starterCombat2 => 'Which promise should I hold on to today?';
+
+  @override
+  String get starterCombat3 => 'Pray with me for this battle';
+
+  @override
+  String get starterFree1 => 'I am going through a hard time';
+
+  @override
+  String get starterFree2 => 'I need peace';
+
+  @override
+  String get starterFree3 => 'I want to grow in prayer';
+
+  @override
+  String get aiDisclaimer =>
+      'The guide is an AI and can be wrong. The Bible remains the reference.';
+
+  @override
+  String get send => 'Send';
 }

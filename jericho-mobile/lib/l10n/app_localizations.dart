@@ -1191,6 +1191,168 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Autorise les notifications de Jéricho dans les réglages d\'Android.'**
   String get reminderDenied;
+
+  /// No description provided for @meditateSignInTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Méditer avec un guide'**
+  String get meditateSignInTitle;
+
+  /// No description provided for @meditateSignInBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le guide de Jéricho t\'accompagne dans la Parole : il écoute, éclaire un passage, pose les bonnes questions et prie avec toi. Un compte garde tes méditations.'**
+  String get meditateSignInBody;
+
+  /// No description provided for @meditateHeroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qu\'as-tu sur le cœur ?'**
+  String get meditateHeroTitle;
+
+  /// No description provided for @meditateHeroHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une question, une situation, un verset… écris ou parle.'**
+  String get meditateHeroHint;
+
+  /// No description provided for @meditateVerseOfDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Méditer le verset du jour'**
+  String get meditateVerseOfDay;
+
+  /// No description provided for @meditateMyCombat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Méditer sur mon combat'**
+  String get meditateMyCombat;
+
+  /// No description provided for @meditateThisCombat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Méditer sur ce combat'**
+  String get meditateThisCombat;
+
+  /// No description provided for @recentMeditations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Méditations récentes'**
+  String get recentMeditations;
+
+  /// No description provided for @newMeditation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle méditation'**
+  String get newMeditation;
+
+  /// No description provided for @messageHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écris ou parle…'**
+  String get messageHint;
+
+  /// No description provided for @guideThinking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le guide médite avec toi…'**
+  String get guideThinking;
+
+  /// No description provided for @listening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je t\'écoute…'**
+  String get listening;
+
+  /// No description provided for @micUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'La dictée vocale n\'est pas disponible sur ce téléphone.'**
+  String get micUnavailable;
+
+  /// No description provided for @micDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorise le micro de Jéricho pour parler au lieu d\'écrire.'**
+  String get micDenied;
+
+  /// No description provided for @deleteMeditation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la méditation'**
+  String get deleteMeditation;
+
+  /// No description provided for @deleteMeditationConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette méditation et ses messages ?'**
+  String get deleteMeditationConfirm;
+
+  /// No description provided for @starterVerse1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que me dit ce passage aujourd\'hui ?'**
+  String get starterVerse1;
+
+  /// No description provided for @starterVerse2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment le vivre concrètement ?'**
+  String get starterVerse2;
+
+  /// No description provided for @starterVerse3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prie ce passage avec moi'**
+  String get starterVerse3;
+
+  /// No description provided for @starterCombat1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je me sens découragé dans ce combat'**
+  String get starterCombat1;
+
+  /// No description provided for @starterCombat2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle promesse tenir aujourd\'hui ?'**
+  String get starterCombat2;
+
+  /// No description provided for @starterCombat3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prie avec moi pour ce combat'**
+  String get starterCombat3;
+
+  /// No description provided for @starterFree1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je traverse un moment difficile'**
+  String get starterFree1;
+
+  /// No description provided for @starterFree2.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai besoin de paix'**
+  String get starterFree2;
+
+  /// No description provided for @starterFree3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je veux grandir dans la prière'**
+  String get starterFree3;
+
+  /// No description provided for @aiDisclaimer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le guide est une IA : il peut se tromper. La Bible reste la référence.'**
+  String get aiDisclaimer;
+
+  /// No description provided for @send.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get send;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

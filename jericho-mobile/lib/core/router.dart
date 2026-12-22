@@ -8,9 +8,11 @@ import '../features/combats/presentation/combat_screen.dart';
 import '../features/combats/presentation/combats_screen.dart';
 import '../features/combats/presentation/new_combat_screen.dart';
 import '../features/me/me_screen.dart';
+import '../features/meditate/data/meditation.dart';
+import '../features/meditate/presentation/meditate_screen.dart';
+import '../features/meditate/presentation/meditation_chat_screen.dart';
 import '../features/onboarding/onboarding_screens.dart';
 import '../features/onboarding/onboarding_state.dart';
-import '../features/placeholder/coming_soon_screen.dart';
 import '../features/today/today_screen.dart';
 import 'widgets/nav_shell.dart';
 
@@ -44,7 +46,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             GoRoute(path: '/bible', builder: (_, _) => const BibleScreen()),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: '/meditate', builder: (_, _) => const ComingSoonScreen(section: Section.meditate)),
+            GoRoute(path: '/meditate', builder: (_, _) => const MeditateScreen()),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: '/combats', builder: (_, _) => const CombatsScreen()),
@@ -57,6 +59,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Plein écran, au-dessus de la barre d'onglets.
       GoRoute(path: '/bible/search', builder: (_, _) => const BibleSearchScreen()),
       GoRoute(path: '/combat/new', builder: (_, _) => const NewCombatScreen()),
+      GoRoute(
+        path: '/meditation/new',
+        builder: (_, state) => MeditationChatScreen(start: MeditationStart.fromQuery(state.uri.queryParameters)),
+      ),
+      GoRoute(
+        path: '/meditation/:id',
+        builder: (_, state) => MeditationChatScreen(sessionId: int.parse(state.pathParameters['id']!)),
+      ),
       GoRoute(
         path: '/combat/:id',
         builder: (_, state) => CombatScreen(combatId: int.parse(state.pathParameters['id']!)),

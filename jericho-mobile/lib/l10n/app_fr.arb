@@ -292,5 +292,32 @@
       }
     }
   },
-  "reminderDenied": "Autorise les notifications de Jéricho dans les réglages d'Android."
+  "reminderDenied": "Autorise les notifications de Jéricho dans les réglages d'Android.",
+  "meditateSignInTitle": "Méditer avec un guide",
+  "meditateSignInBody": "Le guide de Jéricho t'accompagne dans la Parole : il écoute, éclaire un passage, pose les bonnes questions et prie avec toi. Un compte garde tes méditations.",
+  "meditateHeroTitle": "Qu'as-tu sur le cœur ?",
+  "meditateHeroHint": "Une question, une situation, un verset… écris ou parle.",
+  "meditateVerseOfDay": "Méditer le verset du jour",
+  "meditateMyCombat": "Méditer sur mon combat",
+  "meditateThisCombat": "Méditer sur ce combat",
+  "recentMeditations": "Méditations récentes",
+  "newMeditation": "Nouvelle méditation",
+  "messageHint": "Écris ou parle…",
+  "guideThinking": "Le guide médite avec toi…",
+  "listening": "Je t'écoute…",
+  "micUnavailable": "La dictée vocale n'est pas disponible sur ce téléphone.",
+  "micDenied": "Autorise le micro de Jéricho pour parler au lieu d'écrire.",
+  "deleteMeditation": "Supprimer la méditation",
+  "deleteMeditationConfirm": "Supprimer cette méditation et ses messages ?",
+  "starterVerse1": "Que me dit ce passage aujourd'hui ?",
+  "starterVerse2": "Comment le vivre concrètement ?",
+  "starterVerse3": "Prie ce passage avec moi",
+  "starterCombat1": "Je me sens découragé dans ce combat",
+  "starterCombat2": "Quelle promesse tenir aujourd'hui ?",
+  "starterCombat3": "Prie avec moi pour ce combat",
+  "starterFree1": "Je traverse un moment difficile",
+  "starterFree2": "J'ai besoin de paix",
+  "starterFree3": "Je veux grandir dans la prière",
+  "aiDisclaimer": "Le guide est une IA : il peut se tromper. La Bible reste la référence.",
+  "send": "Envoyer"
 }

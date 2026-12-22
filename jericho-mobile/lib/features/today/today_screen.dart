@@ -10,6 +10,7 @@ import '../bible/bible_providers.dart';
 import '../bible/data/bible_models.dart';
 import '../combats/combat_providers.dart';
 import '../combats/presentation/combats_screen.dart';
+import '../meditate/data/meditation.dart';
 
 /// Versets du jour : choisis pour encourager, fortifier et équiper au combat.
 /// Le verset change chaque jour, sans réseau.
@@ -134,7 +135,9 @@ class _VerseOfTheDayCard extends ConsumerWidget {
                 _RoundIconButton(
                   icon: Icons.auto_awesome_outlined,
                   tooltip: l10n.meditate,
-                  onTap: () => context.go('/meditate'),
+                  onTap: verse == null
+                      ? null
+                      : () => context.push('/meditation/new?${MeditationStart(bookId: verse.bookId, chapter: verse.chapter, verseStart: verse.number).toQuery()}'),
                 ),
                 const SizedBox(width: 8),
                 _RoundIconButton(
