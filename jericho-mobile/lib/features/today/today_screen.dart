@@ -44,11 +44,15 @@ const _dailyVerses = <VerseRef>[
   (bookId: 62, chapter: 5, verse: 4),
 ];
 
+/// Le verset du jour pour une date donnée (le même partout : app et widget).
+VerseRef dailyVerseRef(DateTime date) {
+  final dayOfYear = DateTime(date.year, date.month, date.day).difference(DateTime(date.year)).inDays;
+  return _dailyVerses[dayOfYear % _dailyVerses.length];
+}
+
 final verseOfTheDayProvider = FutureProvider<Verse?>((ref) async {
   final repo = await ref.watch(bibleRepositoryProvider.future);
-  final now = DateTime.now();
-  final dayOfYear = now.difference(DateTime(now.year)).inDays;
-  return repo.verse(_dailyVerses[dayOfYear % _dailyVerses.length]);
+  return repo.verse(dailyVerseRef(DateTime.now()));
 });
 
 class TodayScreen extends ConsumerWidget {

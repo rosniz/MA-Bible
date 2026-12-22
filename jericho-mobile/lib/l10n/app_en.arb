@@ -227,5 +227,7 @@
   "rewind10": "Back 10 seconds",
   "pause": "Pause",
   "play": "Play",
-  "audioChannel": "Prayer"
+  "audioChannel": "Prayer",
+  "widgetPray": "Pray",
+  "widgetDone": "✓ Done"
 }

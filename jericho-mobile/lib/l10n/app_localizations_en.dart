@@ -782,4 +782,10 @@ class L10nEn extends L10n {
 
   @override
   String get audioChannel => 'Prayer';
+
+  @override
+  String get widgetPray => 'Pray';
+
+  @override
+  String get widgetDone => '✓ Done';
 }

@@ -1461,6 +1461,18 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Prière'**
   String get audioChannel;
+
+  /// No description provided for @widgetPray.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prier'**
+  String get widgetPray;
+
+  /// No description provided for @widgetDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'✓ Fait'**
+  String get widgetDone;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

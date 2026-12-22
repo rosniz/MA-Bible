@@ -787,4 +787,10 @@ class L10nFr extends L10n {
 
   @override
   String get audioChannel => 'Prière';
+
+  @override
+  String get widgetPray => 'Prier';
+
+  @override
+  String get widgetDone => '✓ Fait';
 }

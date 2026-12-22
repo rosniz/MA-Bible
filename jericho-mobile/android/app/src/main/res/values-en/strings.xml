@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Verse of the day and your current battle</string>
+    <string name="widget_label">VERSE OF THE DAY</string>
+    <string name="widget_empty">Open Jéricho to receive your verse of the day.</string>
+    <string name="widget_sample_verse">“Be strong and of a good courage; be not afraid, neither be thou dismayed: for the Lord thy God is with thee.”</string>
+    <string name="widget_sample_ref">Joshua 1:9</string>
+</resources>

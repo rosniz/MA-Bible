@@ -1,0 +1,109 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:ui' show Locale, PlatformDispatcher;
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/router.dart';
+import '../../l10n/app_localizations.dart';
+import '../bible/bible_providers.dart';
+import '../bible/data/bible_repository.dart';
+import '../combats/combat_providers.dart';
+import '../combats/data/combat_models.dart';
+import '../today/today_screen.dart';
+
+/// Nombre de jours préparés d'avance : le widget change de verset à minuit
+/// même si l'app n'est pas ouverte.
+const widgetHorizonDays = 14;
+
+String _iso(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+/// Données lues par le widget Android (voir JerichoWidget.kt).
+Map<String, Object?> buildWidgetData({
+  required DateTime now,
+  required BibleRepository bible,
+  required L10n l10n,
+  required Locale locale,
+  Combat? combat,
+}) {
+  final today = DateTime(now.year, now.month, now.day);
+  return {
+    'label': l10n.verseOfTheDay.toUpperCase(),
+    'pray': l10n.widgetPray,
+    'done': l10n.widgetDone,
+    'days': [
+      for (var i = 0; i < widgetHorizonDays; i++)
+        () {
+          final date = DateTime(today.year, today.month, today.day + i);
+          final verse = bible.verse(dailyVerseRef(date));
+          final n = combat == null ? null : (combat.currentDay + i).clamp(1, combat.durationDays);
+          return {
+            'date': _iso(date),
+            if (verse != null) ...{
+              'text': verse.text,
+              'ref': '${bible.book(verse.bookId).name(locale)} ${verse.chapter}:${verse.number}',
+            },
+            if (combat != null) ...{'day': n, 'dayText': l10n.dayOf(n!, combat.durationDays)},
+          };
+        }(),
+    ],
+    if (combat != null)
+      'combat': {
+        'id': combat.id,
+        'title': combat.title,
+        'duration': combat.durationDays,
+        'completed': combat.daysCompleted,
+        'doneDate': combat.todayDone ? _iso(today) : null,
+      },
+  };
+}
+
+/// Garde le widget d'écran d'accueil à jour, et ouvre l'écran touché dans le widget.
+/// À observer une fois, à la racine de l'app.
+final homeWidgetSyncProvider = Provider<void>((ref) {
+  const channel = MethodChannel('jericho/widget');
+  void open(String route) => ref.read(routerProvider).push(route);
+
+  channel.setMethodCallHandler((call) async {
+    if (call.method == 'open' && call.arguments is String) open(call.arguments as String);
+  });
+
+  Future<void> push() async {
+    final bible = ref.read(bibleRepositoryProvider).value;
+    if (bible == null) return;
+    final combats = ref.read(combatsProvider);
+    if (combats.isLoading && !combats.hasValue) return; // on attend la liste
+    final code = PlatformDispatcher.instance.locale.languageCode == 'en' ? 'en' : 'fr';
+    final locale = Locale(code);
+    final data = buildWidgetData(
+      now: DateTime.now(),
+      bible: bible,
+      l10n: lookupL10n(locale),
+      locale: locale,
+      combat: ref.read(currentCombatProvider),
+    );
+    try {
+      await channel.invokeMethod('update', jsonEncode(data));
+    } on MissingPluginException {
+      // Tests et plateformes sans widget.
+    } on PlatformException {
+      // Widget indisponible : sans conséquence pour l'app.
+    }
+  }
+
+  ref.listen(bibleRepositoryProvider, (_, _) => unawaited(push()));
+  ref.listen(combatsProvider, (_, _) => unawaited(push()));
+  unawaited(push());
+
+  // App lancée en touchant le widget.
+  unawaited(() async {
+    try {
+      final route = await channel.invokeMethod<String>('takeLaunchRoute');
+      if (route != null) Future.delayed(const Duration(milliseconds: 300), () => open(route));
+    } on MissingPluginException {
+      // idem
+    }
+  }());
+});

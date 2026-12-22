@@ -337,5 +337,7 @@
   "rewind10": "Reculer de 10 secondes",
   "pause": "Pause",
   "play": "Lecture",
-  "audioChannel": "Prière"
+  "audioChannel": "Prière",
+  "widgetPray": "Prier",
+  "widgetDone": "✓ Fait"
 }
