@@ -89,7 +89,7 @@ def _pcm_ms(pcm: bytes) -> int:
 def build_audio(day: CombatDay, voice: str) -> tuple[bytes, list[dict], int]:
     parts = script(day)
     try:
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=8) as pool:
             pcms = list(pool.map(lambda p: synthesize(p[1], voice), parts))
     except Exception as exc:
         logger.warning('Voix du jour %s indisponible : %s', day.pk, exc)
