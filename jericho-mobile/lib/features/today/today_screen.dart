@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
+import '../auth/auth_controller.dart';
 import '../bible/bible_providers.dart';
 import '../bible/data/bible_models.dart';
 
@@ -56,7 +57,9 @@ class TodayScreen extends ConsumerWidget {
     final locale = Localizations.localeOf(context);
     final now = DateTime.now();
     final date = toBeginningOfSentenceCase(DateFormat.MMMMEEEEd(locale.toLanguageTag()).format(now));
-    final greeting = now.hour < 18 ? l10n.greetingMorning : l10n.greetingEvening;
+    final hello = now.hour < 18 ? l10n.greetingMorning : l10n.greetingEvening;
+    final name = ref.watch(authControllerProvider)?.firstName ?? '';
+    final greeting = name.isEmpty ? hello : l10n.greetingName(hello, name);
 
     return Scaffold(
       body: SafeArea(

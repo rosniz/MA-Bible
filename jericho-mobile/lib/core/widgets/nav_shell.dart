@@ -129,7 +129,7 @@ class _CenterButton extends StatelessWidget {
               ),
             ),
             Positioned(
-              bottom: 13,
+              bottom: 11,
               child: Text(label,
                   style: inter(11,
                       weight: selected ? FontWeight.w600 : FontWeight.w500,

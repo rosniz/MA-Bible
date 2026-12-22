@@ -17,7 +17,13 @@
   "newTestament": "Nouveau Testament",
   "chapter": "Chapitre",
   "chaptersCount": "{count, plural, =1{1 chapitre} other{{count} chapitres}}",
-  "@chaptersCount": {"placeholders": {"count": {"type": "int"}}},
+  "@chaptersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "previousChapter": "Chapitre précédent",
   "nextChapter": "Chapitre suivant",
   "textSize": "Taille du texte",
@@ -25,7 +31,13 @@
   "searchHint": "Un mot, une phrase…",
   "searchEmpty": "Aucun verset trouvé",
   "searchResults": "{count, plural, =1{1 verset} other{{count} versets}}",
-  "@searchResults": {"placeholders": {"count": {"type": "int"}}},
+  "@searchResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "meditate": "Méditer",
   "listen": "Écouter",
   "note": "Note",
@@ -43,5 +55,92 @@
   "combatsIntro": "Choisis la muraille à faire tomber et marche jour après jour jusqu'à la victoire.",
   "meIntro": "Tes favoris, notes, journal de prière et réglages.",
   "loadingBible": "Préparation de la Bible…",
-  "errorGeneric": "Une erreur est survenue"
+  "errorGeneric": "Une erreur est survenue",
+  "favorite": "Favori",
+  "favoriteAdded": "Ajouté aux favoris",
+  "favoriteRemoved": "Retiré des favoris",
+  "noteHint": "Ce que ce verset te dit…",
+  "save": "Enregistrer",
+  "delete": "Supprimer",
+  "hasNote": "Note personnelle",
+  "isFavorite": "Favori",
+  "welcomeTagline": "Jusqu'à ce que les murs tombent",
+  "welcomeBody": "La Parole, la méditation et la prière pour mener tes combats spirituels jusqu'à la victoire.",
+  "start": "Commencer",
+  "haveAccount": "J'ai déjà un compte",
+  "stepOf": "Étape {step} sur {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "profileTitle": "Qui es-tu ?",
+  "profileBody": "Jéricho adapte ses prières, ses méditations et son langage à ta vie.",
+  "profileChild": "Enfant",
+  "profileChildDetail": "Des mots simples, des histoires et des couleurs",
+  "profileYouth": "Jeune",
+  "profileYouthDetail": "Études, identité, relations, avenir",
+  "profileAdult": "Adulte",
+  "profileAdultDetail": "Travail, foyer, combats personnels",
+  "profileFamily": "Famille",
+  "profileFamilyDetail": "Prier et lire ensemble, parents et enfants",
+  "profileMinistry": "Ministère",
+  "profileMinistryDetail": "Prêtre, pasteur, prophète, intercesseur",
+  "continueLabel": "Continuer",
+  "accountTitle": "Crée ton compte",
+  "accountBody": "Pour retrouver tes combats, tes notes et tes prières sur tous tes appareils.",
+  "loginTitle": "Content de te revoir",
+  "loginBody": "Connecte-toi pour retrouver ton parcours.",
+  "firstName": "Prénom",
+  "email": "Email",
+  "password": "Mot de passe",
+  "passwordHelp": "8 caractères minimum, pas uniquement des chiffres",
+  "showPassword": "Afficher le mot de passe",
+  "hidePassword": "Masquer le mot de passe",
+  "createAccount": "Créer mon compte",
+  "login": "Se connecter",
+  "noAccountYet": "Pas encore de compte ? En créer un",
+  "alreadyAccount": "Déjà un compte ? Se connecter",
+  "skipAccount": "Continuer sans compte",
+  "networkError": "Pas de connexion internet. Vérifie ton réseau et réessaie.",
+  "fieldRequired": "Ce champ est obligatoire",
+  "invalidEmail": "Adresse email invalide",
+  "passwordTooShort": "8 caractères minimum",
+  "greetingName": "{greeting}, {name}",
+  "@greetingName": {
+    "placeholders": {
+      "greeting": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "myProfile": "Mon profil",
+  "account": "Compte",
+  "notSignedIn": "Tu utilises Jéricho sans compte. Tes données restent sur ce téléphone.",
+  "logout": "Se déconnecter",
+  "favoritesCount": "{count, plural, =0{Aucun favori} =1{1 verset favori} other{{count} versets favoris}}",
+  "@favoritesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notesCount": "{count, plural, =0{Aucune note} =1{1 note} other{{count} notes}}",
+  "@notesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "change": "Modifier"
 }

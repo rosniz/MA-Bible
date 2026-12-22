@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jericho/core/storage/user_store.dart';
+import 'package:jericho/core/storage/user_store_provider.dart';
 import 'package:jericho/features/bible/bible_providers.dart';
 import 'package:jericho/features/bible/data/bible_models.dart';
 
@@ -10,7 +12,7 @@ const _books = [
 
 void main() {
   test('la navigation enchaîne les chapitres et les livres', () {
-    final container = ProviderContainer();
+    final container = ProviderContainer(overrides: [userStoreProvider.overrideWithValue(UserStore.inMemory())]);
     addTearDown(container.dispose);
     final pos = container.read(readerPositionProvider.notifier);
 
@@ -30,7 +32,7 @@ void main() {
   });
 
   test('le surlignage s\'ajoute et se retire', () {
-    final container = ProviderContainer();
+    final container = ProviderContainer(overrides: [userStoreProvider.overrideWithValue(UserStore.inMemory())]);
     addTearDown(container.dispose);
     final h = container.read(highlightsProvider.notifier);
     const v = (bookId: 6, chapter: 6, verse: 20);

@@ -153,4 +153,191 @@ class L10nEn extends L10n {
 
   @override
   String get errorGeneric => 'Something went wrong';
+
+  @override
+  String get favorite => 'Favorite';
+
+  @override
+  String get favoriteAdded => 'Added to favorites';
+
+  @override
+  String get favoriteRemoved => 'Removed from favorites';
+
+  @override
+  String get noteHint => 'What this verse tells you…';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get hasNote => 'Personal note';
+
+  @override
+  String get isFavorite => 'Favorite';
+
+  @override
+  String get welcomeTagline => 'Until the walls fall';
+
+  @override
+  String get welcomeBody =>
+      'The Word, meditation and prayer to fight your spiritual battles all the way to victory.';
+
+  @override
+  String get start => 'Get started';
+
+  @override
+  String get haveAccount => 'I already have an account';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get profileTitle => 'Who are you?';
+
+  @override
+  String get profileBody =>
+      'Jericho adapts its prayers, meditations and language to your life.';
+
+  @override
+  String get profileChild => 'Child';
+
+  @override
+  String get profileChildDetail => 'Simple words, stories and colors';
+
+  @override
+  String get profileYouth => 'Youth';
+
+  @override
+  String get profileYouthDetail => 'Studies, identity, relationships, future';
+
+  @override
+  String get profileAdult => 'Adult';
+
+  @override
+  String get profileAdultDetail => 'Work, home, personal battles';
+
+  @override
+  String get profileFamily => 'Family';
+
+  @override
+  String get profileFamilyDetail =>
+      'Pray and read together, parents and children';
+
+  @override
+  String get profileMinistry => 'Ministry';
+
+  @override
+  String get profileMinistryDetail => 'Priest, pastor, prophet, intercessor';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get accountTitle => 'Create your account';
+
+  @override
+  String get accountBody =>
+      'To find your battles, notes and prayers on all your devices.';
+
+  @override
+  String get loginTitle => 'Welcome back';
+
+  @override
+  String get loginBody => 'Sign in to pick up your journey.';
+
+  @override
+  String get firstName => 'First name';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordHelp => 'At least 8 characters, not only digits';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get createAccount => 'Create my account';
+
+  @override
+  String get login => 'Sign in';
+
+  @override
+  String get noAccountYet => 'No account yet? Create one';
+
+  @override
+  String get alreadyAccount => 'Already have an account? Sign in';
+
+  @override
+  String get skipAccount => 'Continue without an account';
+
+  @override
+  String get networkError =>
+      'No internet connection. Check your network and try again.';
+
+  @override
+  String get fieldRequired => 'This field is required';
+
+  @override
+  String get invalidEmail => 'Invalid email address';
+
+  @override
+  String get passwordTooShort => 'At least 8 characters';
+
+  @override
+  String greetingName(String greeting, String name) {
+    return '$greeting, $name';
+  }
+
+  @override
+  String get myProfile => 'My profile';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get notSignedIn =>
+      'You are using Jericho without an account. Your data stays on this phone.';
+
+  @override
+  String get logout => 'Sign out';
+
+  @override
+  String favoritesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count favorite verses',
+      one: '1 favorite verse',
+      zero: 'No favorites',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes',
+      one: '1 note',
+      zero: 'No notes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get change => 'Change';
 }

@@ -5,39 +5,38 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/router.dart';
+import 'core/storage/user_store.dart';
+import 'core/storage/user_store_provider.dart';
 import 'core/theme.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
+  final store = await UserStore.open();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.light,
     systemNavigationBarColor: JColors.navBar,
     systemNavigationBarIconBrightness: Brightness.light,
   ));
-  runApp(const ProviderScope(child: JerichoApp()));
+  runApp(ProviderScope(
+    overrides: [userStoreProvider.overrideWithValue(store)],
+    child: const JerichoApp(),
+  ));
 }
 
-class JerichoApp extends StatefulWidget {
+class JerichoApp extends ConsumerWidget {
   const JerichoApp({super.key});
 
   @override
-  State<JerichoApp> createState() => _JerichoAppState();
-}
-
-class _JerichoAppState extends State<JerichoApp> {
-  final _router = buildRouter();
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
       onGenerateTitle: (context) => L10n.of(context).appName,
       debugShowCheckedModeBanner: false,
       theme: buildJerichoTheme(),
       themeMode: ThemeMode.dark,
-      routerConfig: _router,
+      routerConfig: ref.watch(routerProvider),
       supportedLocales: L10n.supportedLocales,
       localizationsDelegates: const [
         L10n.delegate,

@@ -8,6 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../bible_providers.dart';
 import '../data/bible_models.dart';
 import 'book_picker_sheet.dart';
+import 'note_sheet.dart';
 
 class BibleScreen extends ConsumerStatefulWidget {
   const BibleScreen({super.key});
@@ -211,13 +212,15 @@ class _ChapterView extends ConsumerWidget {
     final versesAsync = ref.watch(chapterVersesProvider(chapterRef));
     final scale = ref.watch(readerTextScaleProvider);
     final highlights = ref.watch(highlightsProvider);
+    final notes = ref.watch(notesProvider);
+    final favorites = ref.watch(favoritesProvider);
 
     return versesAsync.when(
       loading: () => const SizedBox.shrink(),
       error: (e, _) => _Centered(text: '${l10n.errorGeneric}\n$e'),
       data: (verses) => ListView.builder(
         controller: controller,
-        padding: const EdgeInsets.fromLTRB(12, 20, 12, 32),
+        padding: const EdgeInsets.fromLTRB(12, 20, 12, 56),
         itemCount: verses.length + 2,
         itemBuilder: (context, i) {
           if (i == 0) {
@@ -244,8 +247,11 @@ class _ChapterView extends ConsumerWidget {
             verse: v,
             scale: scale,
             highlight: highlights[v.ref],
+            hasNote: notes.containsKey(v.ref),
+            isFavorite: favorites.contains(v.ref),
             selected: selection.contains(v.ref),
             onTap: () => onToggle(v.ref),
+            onOpenNote: () => showNoteSheet(context, v.ref),
           );
         },
       ),
@@ -258,15 +264,21 @@ class _VerseTile extends StatelessWidget {
     required this.verse,
     required this.scale,
     required this.highlight,
+    required this.hasNote,
+    required this.isFavorite,
     required this.selected,
     required this.onTap,
+    required this.onOpenNote,
   });
 
   final Verse verse;
   final double scale;
   final HighlightColor? highlight;
+  final bool hasNote;
+  final bool isFavorite;
   final bool selected;
   final VoidCallback onTap;
+  final VoidCallback onOpenNote;
 
   @override
   Widget build(BuildContext context) {
@@ -291,6 +303,28 @@ class _VerseTile extends StatelessWidget {
                 style: inter(11 * scale, weight: FontWeight.w600, color: JColors.amber),
               ),
               TextSpan(text: verse.text),
+              if (isFavorite)
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.middle,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 6),
+                    child: Icon(Icons.star_rounded, size: 16 * scale, color: JColors.amber,
+                        semanticLabel: L10n.of(context).isFavorite),
+                  ),
+                ),
+              if (hasNote)
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.middle,
+                  child: InkResponse(
+                    onTap: onOpenNote,
+                    radius: 20,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(6, 4, 4, 4),
+                      child: Icon(Icons.sticky_note_2_outlined, size: 17 * scale, color: JColors.amber,
+                          semanticLabel: L10n.of(context).hasNote),
+                    ),
+                  ),
+                ),
             ]),
             style: fraunces(19 * scale, weight: FontWeight.w400, height: 1.6),
           ),
@@ -343,6 +377,7 @@ class _SelectionPanel extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = L10n.of(context);
     final highlights = ref.read(highlightsProvider.notifier);
+    final allFavorite = selection.every(ref.watch(favoritesProvider).contains);
     final swatches = [
       (HighlightColor.gold, const Color(0xFFF2B544), l10n.highlightGold),
       (HighlightColor.blue, const Color(0xFF7FA8F5), l10n.highlightBlue),
@@ -362,6 +397,19 @@ class _SelectionPanel extends ConsumerWidget {
     }
 
     void soon() => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
+
+    void toggleFavorite() {
+      ref.read(favoritesProvider.notifier).toggle(selection);
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(allFavorite ? l10n.favoriteRemoved : l10n.favoriteAdded)));
+      onDone();
+    }
+
+    void editNote() {
+      final first = ([...selection]..sort((a, b) => a.verse.compareTo(b.verse))).first;
+      onDone();
+      showNoteSheet(context, first);
+    }
 
     return Container(
       width: double.infinity,
@@ -417,7 +465,13 @@ class _SelectionPanel extends ConsumerWidget {
           Row(
             children: [
               _ActionButton(icon: Icons.auto_awesome_outlined, label: l10n.meditate, accent: true, onTap: () => context.go('/meditate')),
-              _ActionButton(icon: Icons.volume_up_outlined, label: l10n.listen, onTap: soon),
+              _ActionButton(
+                icon: allFavorite ? Icons.star_rounded : Icons.star_outline_rounded,
+                label: l10n.favorite,
+                accent: allFavorite,
+                onTap: toggleFavorite,
+              ),
+              _ActionButton(icon: Icons.edit_note_rounded, label: l10n.note, onTap: editNote),
               _ActionButton(icon: Icons.copy_rounded, label: l10n.copy, onTap: copy),
               _ActionButton(icon: Icons.ios_share_rounded, label: l10n.share, onTap: soon),
             ],
