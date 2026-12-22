@@ -1,6 +1,7 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 
-const API_BASE_URL = 'https://ma-bible-api.onrender.com/api/v1';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'https://bible-api.visiontech.vision/api/v1';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,

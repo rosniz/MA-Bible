@@ -1,0 +1,89 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bible-ai-backend/**'
+      - '.github/workflows/backend.yml'
+  pull_request:
+    paths:
+      - 'bible-ai-backend/**'
+      - '.github/workflows/backend.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bible-ai-backend
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: test_db
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DATABASE_URL: postgresql://test:test@localhost:5432/test_db
+      SECRET_KEY: ci-only-not-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: bible-ai-backend/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Django checks
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+      - name: Tests
+        run: python manage.py test
+      - name: Docker build
+        run: docker build -t ma-bible-api:ci .
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://bible-api.visiontech.vision/api/docs/
+    steps:
+      - name: Déploiement sur le VPS
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$HOST" ]; then
+            echo "::warning::Secrets VPS_* absents : déploiement ignoré."
+            exit 0
+          fi
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # La clé est restreinte côté VPS : elle ne peut lancer que scripts/deploy.sh.
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes "$USER@$HOST" deploy
+
+      - name: Vérification publique
+        run: |
+          for i in $(seq 1 10); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://bible-api.visiontech.vision/api/schema/)
+            [ "$code" = 200 ] && { echo "✅ API en ligne"; exit 0; }
+            sleep 5
+          done
+          echo "❌ https://bible-api.visiontech.vision ne répond pas (dernier code : $code)"; exit 1
