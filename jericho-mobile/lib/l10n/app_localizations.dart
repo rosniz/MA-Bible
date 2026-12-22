@@ -1353,6 +1353,114 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Envoyer'**
   String get send;
+
+  /// No description provided for @partIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recueillement'**
+  String get partIntro;
+
+  /// No description provided for @partVerse.
+  ///
+  /// In fr, this message translates to:
+  /// **'La Parole'**
+  String get partVerse;
+
+  /// No description provided for @voiceFemale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voix féminine'**
+  String get voiceFemale;
+
+  /// No description provided for @voiceMale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voix masculine'**
+  String get voiceMale;
+
+  /// No description provided for @preparingVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préparation de la voix…'**
+  String get preparingVoice;
+
+  /// No description provided for @preparingVoiceBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La première fois, cela peut prendre jusqu\'à une minute. Ensuite, la prière reste sur ton téléphone, même hors ligne.'**
+  String get preparingVoiceBody;
+
+  /// No description provided for @closeEyes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ferme les yeux. La voix te guide.'**
+  String get closeEyes;
+
+  /// No description provided for @amen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Amen'**
+  String get amen;
+
+  /// No description provided for @prayerDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta prière est montée vers Dieu.'**
+  String get prayerDone;
+
+  /// No description provided for @back.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get back;
+
+  /// No description provided for @showText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Afficher le texte'**
+  String get showText;
+
+  /// No description provided for @hideText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer le texte'**
+  String get hideText;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'La voix n\'est pas disponible pour le moment.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @nextPart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partie suivante'**
+  String get nextPart;
+
+  /// No description provided for @rewind10.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reculer de 10 secondes'**
+  String get rewind10;
+
+  /// No description provided for @pause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @play.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture'**
+  String get play;
+
+  /// No description provided for @audioChannel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prière'**
+  String get audioChannel;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

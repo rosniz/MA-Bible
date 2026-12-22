@@ -727,4 +727,59 @@ class L10nEn extends L10n {
 
   @override
   String get send => 'Send';
+
+  @override
+  String get partIntro => 'Stillness';
+
+  @override
+  String get partVerse => 'The Word';
+
+  @override
+  String get voiceFemale => 'Female voice';
+
+  @override
+  String get voiceMale => 'Male voice';
+
+  @override
+  String get preparingVoice => 'Preparing the voice…';
+
+  @override
+  String get preparingVoiceBody =>
+      'The first time can take up to a minute. After that, the prayer stays on your phone, even offline.';
+
+  @override
+  String get closeEyes => 'Close your eyes. The voice will guide you.';
+
+  @override
+  String get amen => 'Amen';
+
+  @override
+  String get prayerDone => 'Your prayer has risen to God.';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get showText => 'Show text';
+
+  @override
+  String get hideText => 'Hide text';
+
+  @override
+  String get voiceUnavailable => 'The voice is not available right now.';
+
+  @override
+  String get nextPart => 'Next part';
+
+  @override
+  String get rewind10 => 'Back 10 seconds';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get audioChannel => 'Prayer';
 }

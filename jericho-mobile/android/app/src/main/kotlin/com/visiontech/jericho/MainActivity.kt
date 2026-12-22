@@ -1,5 +1,6 @@
 package com.visiontech.jericho
 
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 
-class MainActivity : FlutterActivity()
+// AudioServiceActivity : lecture de la prière en arrière-plan et sur l'écran verrouillé.
+class MainActivity : AudioServiceActivity()

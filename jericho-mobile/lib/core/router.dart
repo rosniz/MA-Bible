@@ -11,6 +11,7 @@ import '../features/me/me_screen.dart';
 import '../features/meditate/data/meditation.dart';
 import '../features/meditate/presentation/meditate_screen.dart';
 import '../features/meditate/presentation/meditation_chat_screen.dart';
+import '../features/prayer/prayer_screen.dart';
 import '../features/onboarding/onboarding_screens.dart';
 import '../features/onboarding/onboarding_state.dart';
 import '../features/today/today_screen.dart';
@@ -77,6 +78,15 @@ final routerProvider = Provider<GoRouter>((ref) {
               combatId: int.parse(state.pathParameters['id']!),
               day: int.parse(state.pathParameters['day']!),
             ),
+            routes: [
+              GoRoute(
+                path: 'pray',
+                builder: (_, state) => PrayerScreen(
+                  combatId: int.parse(state.pathParameters['id']!),
+                  day: int.parse(state.pathParameters['day']!),
+                ),
+              ),
+            ],
           ),
         ],
       ),

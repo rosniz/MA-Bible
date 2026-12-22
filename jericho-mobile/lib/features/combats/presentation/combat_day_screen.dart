@@ -142,8 +142,7 @@ class _DayContent extends ConsumerWidget {
           done: day.steps[DayStep.prayer] ?? false,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             OutlinedButton.icon(
-              onPressed: () => ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text('${l10n.prayEyesClosed} · ${l10n.comingSoon}'))),
+              onPressed: () => context.push('/combat/$combatId/day/${day.day}/pray'),
               icon: const Icon(Icons.nightlight_round),
               label: Text(l10n.prayEyesClosed),
             ),

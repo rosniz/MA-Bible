@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:just_audio_background/just_audio_background.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/router.dart';
@@ -14,6 +15,12 @@ import 'l10n/app_localizations.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
+  // Prière les yeux fermés : lecture en arrière-plan et sur l'écran verrouillé.
+  await JustAudioBackground.init(
+    androidNotificationChannelId: 'com.visiontech.jericho.prayer',
+    androidNotificationChannelName: 'Prière',
+    androidNotificationOngoing: true,
+  );
   final store = await UserStore.open();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,

@@ -731,4 +731,60 @@ class L10nFr extends L10n {
 
   @override
   String get send => 'Envoyer';
+
+  @override
+  String get partIntro => 'Recueillement';
+
+  @override
+  String get partVerse => 'La Parole';
+
+  @override
+  String get voiceFemale => 'Voix féminine';
+
+  @override
+  String get voiceMale => 'Voix masculine';
+
+  @override
+  String get preparingVoice => 'Préparation de la voix…';
+
+  @override
+  String get preparingVoiceBody =>
+      'La première fois, cela peut prendre jusqu\'à une minute. Ensuite, la prière reste sur ton téléphone, même hors ligne.';
+
+  @override
+  String get closeEyes => 'Ferme les yeux. La voix te guide.';
+
+  @override
+  String get amen => 'Amen';
+
+  @override
+  String get prayerDone => 'Ta prière est montée vers Dieu.';
+
+  @override
+  String get back => 'Retour';
+
+  @override
+  String get showText => 'Afficher le texte';
+
+  @override
+  String get hideText => 'Masquer le texte';
+
+  @override
+  String get voiceUnavailable =>
+      'La voix n\'est pas disponible pour le moment.';
+
+  @override
+  String get nextPart => 'Partie suivante';
+
+  @override
+  String get rewind10 => 'Reculer de 10 secondes';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get play => 'Lecture';
+
+  @override
+  String get audioChannel => 'Prière';
 }
