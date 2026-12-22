@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'apps.bible',
     'apps.ai_engine',
     'apps.combats',
+    'apps.meditation',
 ]
 
 MIDDLEWARE = [
@@ -187,6 +188,7 @@ SPECTACULAR_SETTINGS = {
         {'name': 'Bible', 'description': 'Ressources bibliques'},
         {'name': 'AI', 'description': 'Fonctionnalités IA'},
         {'name': 'Combats', 'description': 'Combats spirituels et prières quotidiennes'},
+        {'name': 'Méditation', 'description': 'Méditation guidée par l\'IA'},
     ],
 }
 
