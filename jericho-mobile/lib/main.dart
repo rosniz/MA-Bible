@@ -8,6 +8,7 @@ import 'core/router.dart';
 import 'core/storage/user_store.dart';
 import 'core/storage/user_store_provider.dart';
 import 'core/theme.dart';
+import 'features/reminders/reminders.dart';
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
@@ -31,6 +32,7 @@ class JerichoApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(reminderSyncProvider); // rappels de prière tenus à jour
     return MaterialApp.router(
       onGenerateTitle: (context) => L10n.of(context).appName,
       debugShowCheckedModeBanner: false,

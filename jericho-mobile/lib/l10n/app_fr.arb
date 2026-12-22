@@ -268,5 +268,29 @@
   "seeAll": "Tout voir",
   "statDay": "jour",
   "statStones": "pierres tombées",
-  "statStreak": "jours d'affilée"
+  "statStreak": "jours d'affilée",
+  "reminderChannel": "Rappel de prière",
+  "reminderChannelDescription": "Le rappel quotidien de ton combat",
+  "reminderBody": "Jour {day} sur {total} : un moment avec la Parole et la prière, et une pierre de plus peut tomber.",
+  "@reminderBody": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderTitle": "Rappel chaque jour",
+  "reminderOff": "Désactivé",
+  "reminderAt": "À {time}",
+  "@reminderAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderDenied": "Autorise les notifications de Jéricho dans les réglages d'Android."
 }

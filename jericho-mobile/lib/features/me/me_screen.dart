@@ -7,6 +7,7 @@ import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../bible/bible_providers.dart';
 import '../onboarding/onboarding_state.dart';
+import '../reminders/reminder_tile.dart';
 
 class MeScreen extends ConsumerWidget {
   const MeScreen({super.key});
@@ -88,6 +89,8 @@ class MeScreen extends ConsumerWidget {
                     trailing: Text(l10n.change, style: inter(14, weight: FontWeight.w600, color: JColors.amber)),
                     onTap: () => context.push('/welcome/profile?edit=1'),
                   ),
+                  const Divider(height: 1, indent: 20, endIndent: 20),
+                  const ReminderTile(),
                   const Divider(height: 1, indent: 20, endIndent: 20),
                   ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),

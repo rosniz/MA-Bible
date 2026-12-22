@@ -175,5 +175,12 @@
   "seeAll": "See all",
   "statDay": "day",
   "statStones": "stones fallen",
-  "statStreak": "days in a row"
+  "statStreak": "days in a row",
+  "reminderChannel": "Prayer reminder",
+  "reminderChannelDescription": "The daily reminder for your battle",
+  "reminderBody": "Day {day} of {total}: a moment with the Word and prayer, and one more stone can fall.",
+  "reminderTitle": "Daily reminder",
+  "reminderOff": "Off",
+  "reminderAt": "At {time}",
+  "reminderDenied": "Allow Jéricho notifications in Android settings."
 }

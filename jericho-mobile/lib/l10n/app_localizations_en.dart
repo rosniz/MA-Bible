@@ -615,4 +615,30 @@ class L10nEn extends L10n {
 
   @override
   String get statStreak => 'days in a row';
+
+  @override
+  String get reminderChannel => 'Prayer reminder';
+
+  @override
+  String get reminderChannelDescription => 'The daily reminder for your battle';
+
+  @override
+  String reminderBody(int day, int total) {
+    return 'Day $day of $total: a moment with the Word and prayer, and one more stone can fall.';
+  }
+
+  @override
+  String get reminderTitle => 'Daily reminder';
+
+  @override
+  String get reminderOff => 'Off';
+
+  @override
+  String reminderAt(String time) {
+    return 'At $time';
+  }
+
+  @override
+  String get reminderDenied =>
+      'Allow Jéricho notifications in Android settings.';
 }

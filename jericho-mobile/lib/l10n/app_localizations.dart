@@ -1149,6 +1149,48 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'jours d\'affilée'**
   String get statStreak;
+
+  /// No description provided for @reminderChannel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel de prière'**
+  String get reminderChannel;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le rappel quotidien de ton combat'**
+  String get reminderChannelDescription;
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour {day} sur {total} : un moment avec la Parole et la prière, et une pierre de plus peut tomber.'**
+  String reminderBody(int day, int total);
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel chaque jour'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivé'**
+  String get reminderOff;
+
+  /// No description provided for @reminderAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'À {time}'**
+  String reminderAt(String time);
+
+  /// No description provided for @reminderDenied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorise les notifications de Jéricho dans les réglages d\'Android.'**
+  String get reminderDenied;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

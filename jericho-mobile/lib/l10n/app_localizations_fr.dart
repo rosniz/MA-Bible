@@ -618,4 +618,30 @@ class L10nFr extends L10n {
 
   @override
   String get statStreak => 'jours d\'affilée';
+
+  @override
+  String get reminderChannel => 'Rappel de prière';
+
+  @override
+  String get reminderChannelDescription => 'Le rappel quotidien de ton combat';
+
+  @override
+  String reminderBody(int day, int total) {
+    return 'Jour $day sur $total : un moment avec la Parole et la prière, et une pierre de plus peut tomber.';
+  }
+
+  @override
+  String get reminderTitle => 'Rappel chaque jour';
+
+  @override
+  String get reminderOff => 'Désactivé';
+
+  @override
+  String reminderAt(String time) {
+    return 'À $time';
+  }
+
+  @override
+  String get reminderDenied =>
+      'Autorise les notifications de Jéricho dans les réglages d\'Android.';
 }

@@ -6,6 +6,7 @@ import '../../../core/api/api_client.dart';
 import '../../../core/theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../onboarding/onboarding_state.dart';
+import '../../reminders/reminder_tile.dart';
 import '../combat_providers.dart';
 import '../data/combat_models.dart';
 
@@ -219,6 +220,8 @@ class _NewCombatScreenState extends ConsumerState<NewCombatScreen> {
           ),
           const SizedBox(height: 12),
         ],
+        const SizedBox(height: 4),
+        Card(clipBehavior: Clip.antiAlias, child: const ReminderTile(contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 4))),
         if (_error != null) ...[
           const SizedBox(height: 8),
           Text(_error!, style: inter(14, color: Theme.of(context).colorScheme.error)),
