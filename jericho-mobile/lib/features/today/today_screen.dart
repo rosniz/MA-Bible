@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
+import '../../core/widgets/dawn_scene.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../bible/bible_providers.dart';
@@ -64,33 +65,61 @@ class TodayScreen extends ConsumerWidget {
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+          padding: const EdgeInsets.fromLTRB(0, 0, 0, 32),
           children: [
-            Text(date, style: inter(13, color: JColors.textMuted)),
-            const SizedBox(height: 4),
-            Text(greeting, style: fraunces(30, height: 1.15)),
-            const SizedBox(height: 20),
-            if (combat != null) ...[
-              Text(l10n.myCombat.toUpperCase(),
-                  style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.textMuted)),
-              const SizedBox(height: 10),
-              CombatCard(combat: combat, compact: true),
-              const SizedBox(height: 16),
-            ],
-            const _VerseOfTheDayCard(),
-            const SizedBox(height: 16),
-            const _ContinueReadingCard(),
-            const SizedBox(height: 16),
-            const _PlanCard(),
-            if (combat == null) ...[
-              const SizedBox(height: 16),
-              _TeaserCard(
-                icon: Icons.fort_rounded,
-                title: l10n.navCombats,
-                body: l10n.combatsIntro,
-                onTap: () => context.go('/combats'),
+            DawnHeader(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 28, 20, 26),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      date.toUpperCase(),
+                      style: inter(12, weight: FontWeight.w600, letterSpacing: 1.6, color: JColors.amber),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(greeting, style: fraunces(30, height: 1.15)),
+                    const SizedBox(height: 8),
+                    FractionallySizedBox(
+                      widthFactor: 0.72,
+                      child: Text(l10n.todayBlessing, style: inter(14, color: JColors.textMuted, height: 1.45)),
+                    ),
+                  ],
+                ),
               ),
-            ],
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 4),
+                  if (combat != null) ...[
+                    Text(
+                      l10n.myCombat.toUpperCase(),
+                      style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.textMuted),
+                    ),
+                    const SizedBox(height: 10),
+                    CombatCard(combat: combat, compact: true),
+                    const SizedBox(height: 16),
+                  ],
+                  const _VerseOfTheDayCard(),
+                  const SizedBox(height: 16),
+                  const _ContinueReadingCard(),
+                  const SizedBox(height: 16),
+                  const _PlanCard(),
+                  if (combat == null) ...[
+                    const SizedBox(height: 16),
+                    _TeaserCard(
+                      icon: Icons.fort_rounded,
+                      title: l10n.navCombats,
+                      body: l10n.combatsIntro,
+                      onTap: () => context.go('/combats'),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -108,62 +137,76 @@ class _VerseOfTheDayCard extends ConsumerWidget {
     final repo = ref.watch(bibleRepositoryProvider).value;
     final reference = verse == null || repo == null ? '' : verse.reference(repo, Localizations.localeOf(context));
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.verseOfTheDay, style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.amber)),
-            if (verse?.combatTitle case final title?) ...[
-              const SizedBox(height: 4),
-              Text(l10n.verseForCombat(title),
-                  maxLines: 1, overflow: TextOverflow.ellipsis, style: inter(12, color: JColors.textMuted)),
-            ],
-            const SizedBox(height: 14),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
-              child: Text(
-                verse == null ? ' ' : '« ${verse.text} »',
-                key: ValueKey(verse?.text),
-                style: fraunces(20, weight: FontWeight.w500, height: 1.45),
-              ),
+    void read() {
+      ref.read(readerPositionProvider.notifier).open(verse!.bookId, verse.chapter);
+      context.go('/bible/read');
+    }
+
+    return DawnCard(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.verseOfTheDay.toUpperCase(),
+            style: inter(12, weight: FontWeight.w600, letterSpacing: 1.8, color: JColors.amber),
+          ),
+          if (verse?.combatTitle case final title?) ...[
+            const SizedBox(height: 4),
+            Text(
+              l10n.verseForCombat(title),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: inter(12, color: JColors.textMuted),
             ),
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                Expanded(child: Text(reference, style: inter(14, color: JColors.textMuted))),
-                _RoundIconButton(
-                  icon: Icons.auto_awesome_outlined,
-                  tooltip: l10n.meditate,
+          ],
+          const SizedBox(height: 14),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: Text(
+              verse == null ? ' ' : '« ${verse.text} »',
+              key: ValueKey(verse?.text),
+              style: fraunces(22, weight: FontWeight.w600, height: 1.35),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(reference, style: inter(15, color: JColors.textMuted)),
+          const SizedBox(height: 56),
+          Row(
+            children: [
+              Expanded(
+                child: _ActionTile(
+                  icon: Icons.menu_book_outlined,
+                  label: l10n.readPassage,
+                  onTap: verse == null ? null : read,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _ActionTile(
+                  icon: Icons.headphones_outlined,
+                  label: l10n.meditate,
                   onTap: verse == null
                       ? null
                       : () => context.push('/meditation/new?${verse.meditationStart.toQuery()}'),
                 ),
-                const SizedBox(width: 8),
-                _RoundIconButton(
-                  icon: Icons.ios_share_rounded,
-                  tooltip: l10n.share,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _ActionTile(
+                  icon: Icons.share_outlined,
+                  label: l10n.share,
                   onTap: verse == null
                       ? null
                       : () => showShareSheet(
-                          context, ShareContent(eyebrow: l10n.verseOfTheDay, body: verse.text, reference: reference)),
+                          context,
+                          ShareContent(eyebrow: l10n.verseOfTheDay, body: verse.text, reference: reference),
+                        ),
                 ),
-                const SizedBox(width: 8),
-                _RoundIconButton(
-                  icon: Icons.menu_book_outlined,
-                  tooltip: l10n.read,
-                  onTap: verse == null
-                      ? null
-                      : () {
-                          ref.read(readerPositionProvider.notifier).open(verse.bookId, verse.chapter);
-                          context.go('/bible');
-                        },
-                ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -213,7 +256,7 @@ class _ContinueReadingCard extends ConsumerWidget {
       title: l10n.continueReading,
       body: title,
       action: l10n.read,
-      onTap: () => context.go('/bible'),
+      onTap: () => context.go('/bible/read'),
     );
   }
 }
@@ -229,60 +272,78 @@ class _TeaserCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 18, 20, 18),
-            child: Row(
-              children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(color: JColors.surfaceHigh, borderRadius: BorderRadius.circular(14)),
-                  child: Icon(icon, color: JColors.amber, size: 22),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: inter(16, weight: FontWeight.w600)),
-                      const SizedBox(height: 4),
-                      Text(body, style: inter(13, color: JColors.textMuted, height: 1.4)),
-                    ],
-                  ),
-                ),
-                if (action != null) ...[
-                  const SizedBox(width: 12),
-                  Text(action!, style: inter(15, weight: FontWeight.w600, color: JColors.amber)),
-                ] else
-                  const Icon(Icons.chevron_right_rounded, color: JColors.textMuted),
-              ],
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 18, 20, 18),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(color: JColors.surfaceHigh, borderRadius: BorderRadius.circular(14)),
+              child: Icon(icon, color: JColors.amber, size: 22),
             ),
-          ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: inter(16, weight: FontWeight.w600)),
+                  const SizedBox(height: 4),
+                  Text(body, style: inter(13, color: JColors.textMuted, height: 1.4)),
+                ],
+              ),
+            ),
+            if (action != null) ...[
+              const SizedBox(width: 12),
+              Text(
+                action!,
+                style: inter(15, weight: FontWeight.w600, color: JColors.amber),
+              ),
+            ] else
+              const Icon(Icons.chevron_right_rounded, color: JColors.textMuted),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
 
-class _RoundIconButton extends StatelessWidget {
-  const _RoundIconButton({required this.icon, required this.tooltip, required this.onTap});
+/// Tuile d'action sous le verset du jour : icône au-dessus du libellé.
+class _ActionTile extends StatelessWidget {
+  const _ActionTile({required this.icon, required this.label, required this.onTap});
 
   final IconData icon;
-  final String tooltip;
+  final String label;
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Tooltip(
-        message: tooltip,
-        child: Material(
-          color: JColors.surfaceHigh,
-          shape: const CircleBorder(side: BorderSide(color: JColors.border)),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onTap,
-            child: SizedBox.square(dimension: 44, child: Icon(icon, size: 20)),
-          ),
+  Widget build(BuildContext context) => Material(
+    color: JColors.background.withValues(alpha: 0.55),
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: const BorderSide(color: JColors.border),
+    ),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+        child: Column(
+          children: [
+            Icon(icon, size: 24, color: JColors.text),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: inter(13, weight: FontWeight.w500),
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

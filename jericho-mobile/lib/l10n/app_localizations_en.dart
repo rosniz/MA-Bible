@@ -919,4 +919,60 @@ class L10nEn extends L10n {
   @override
   String get guestLimitBody =>
       'Create a free account to keep meditating, save your meditations and start your battles. Or come back tomorrow.';
+
+  @override
+  String get searchAll => 'All';
+
+  @override
+  String get oldTestamentShort => 'OT';
+
+  @override
+  String get newTestamentShort => 'NT';
+
+  @override
+  String get todayBlessing =>
+      'May the Lord strengthen your faith today and give you the victory.';
+
+  @override
+  String get readPassage => 'Read the passage';
+
+  @override
+  String get combatsHeroTitle => 'My spiritual battles';
+
+  @override
+  String get combatsHeroSubtitle =>
+      'Commit to prayer with a clear goal and see God at work.';
+
+  @override
+  String get combatsQuote =>
+      'The weapons of our warfare are not of the flesh, but mighty before God to the throwing down of strongholds.';
+
+  @override
+  String get combatsQuoteRef => '2 Corinthians 10:4';
+
+  @override
+  String get meditateHeaderTitle => 'Take time with God';
+
+  @override
+  String get meditateHeaderSubtitle =>
+      'Meditate on the Word, listen to His voice and let it transform your life.';
+
+  @override
+  String chapterOf(int chapter, int total) {
+    return 'Chapter $chapter of $total';
+  }
+
+  @override
+  String selectedVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count verses selected',
+      one: 'verse selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bibleBooks => 'Books of the Bible';
 }

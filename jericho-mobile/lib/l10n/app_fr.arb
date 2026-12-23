@@ -423,5 +423,36 @@
     }
   },
   "guestLimitTitle": "Tes méditations gratuites du jour sont utilisées",
-  "guestLimitBody": "Crée un compte gratuit pour continuer à méditer, garder tes méditations et lancer tes combats. Sinon, reviens demain."
+  "guestLimitBody": "Crée un compte gratuit pour continuer à méditer, garder tes méditations et lancer tes combats. Sinon, reviens demain.",
+  "searchAll": "Tout",
+  "oldTestamentShort": "AT",
+  "newTestamentShort": "NT",
+  "todayBlessing": "Que le Seigneur fortifie ta foi aujourd’hui et te donne la victoire.",
+  "readPassage": "Lire le passage",
+  "combatsHeroTitle": "Mes combats spirituels",
+  "combatsHeroSubtitle": "Engage-toi dans la prière avec un objectif clair et vois Dieu agir.",
+  "combatsQuote": "Les armes avec lesquelles nous combattons ne sont pas charnelles ; mais elles sont puissantes, par la vertu de Dieu, pour renverser des forteresses.",
+  "combatsQuoteRef": "2 Corinthiens 10:4",
+  "meditateHeaderTitle": "Prends un temps avec Dieu",
+  "meditateHeaderSubtitle": "Médite la Parole, écoute Sa voix et laisse-la transformer ta vie.",
+  "chapterOf": "Chapitre {chapter} sur {total}",
+  "selectedVerses": "{count, plural, =1{verset sélectionné} other{{count} versets sélectionnés}}",
+  "@chapterOf": {
+    "placeholders": {
+      "chapter": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@selectedVerses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bibleBooks": "Livres de la Bible"
 }

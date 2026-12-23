@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../meditate/data/meditation.dart';
+import '../../onboarding/onboarding_screens.dart';
 import '../../share/share_card.dart';
 import '../bible_providers.dart';
 import '../data/bible_models.dart';
@@ -54,7 +55,9 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
               children: [
                 _ReaderHeader(
                   title: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
-                  onPickBook: () => showBookPicker(context, repo.books, (b, c) => _goTo(() => position.open(b, c))),
+                  translation: repo.translation == 'LSG1910' ? 'LSG' : repo.translation,
+                  onPickBook: () =>
+                      showBookPicker(context, repo.books, (b, c) => _goTo(() => position.open(b, c)), current: pos),
                   onSearch: () => context.push('/bible/search'),
                 ),
                 Expanded(
@@ -66,10 +69,15 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
                     },
                     child: _ChapterView(
                       chapterRef: pos,
+                      title: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
+                      chapterCount: book.chapterCount,
                       controller: _scroll,
                       selection: _selection,
-                      onToggle: (r) => setState(() => _selection.contains(r) ? _selection.remove(r) : _selection.add(r)),
-                      onPrevious: pos.bookId == 1 && pos.chapter == 1 ? null : () => _goTo(() => position.previous(repo.books)),
+                      onToggle: (r) =>
+                          setState(() => _selection.contains(r) ? _selection.remove(r) : _selection.add(r)),
+                      onPrevious: pos.bookId == 1 && pos.chapter == 1
+                          ? null
+                          : () => _goTo(() => position.previous(repo.books)),
                       onNext: pos.bookId == repo.books.length && pos.chapter == book.chapterCount
                           ? null
                           : () => _goTo(() => position.next(repo.books)),
@@ -83,6 +91,7 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
                       ? const SizedBox(width: double.infinity)
                       : _SelectionPanel(
                           label: _selectionLabel(book.name(Localizations.localeOf(context)), pos.chapter),
+                          current: _currentHighlight(),
                           selection: _selection.toList(),
                           onDone: () => setState(_selection.clear),
                         ),
@@ -95,22 +104,35 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
     );
   }
 
+  /// Couleur commune à toute la sélection, pour la cocher dans le panneau.
+  HighlightColor? _currentHighlight() {
+    final highlights = ref.read(highlightsProvider);
+    final colors = _selection.map((r) => highlights[r]).toSet();
+    return colors.length == 1 ? colors.first : null;
+  }
+
   String _selectionLabel(String bookName, int chapter) {
     final nums = _selection.map((r) => r.verse).toList()..sort();
     final contiguous = nums.last - nums.first == nums.length - 1;
     final verses = nums.length == 1
         ? '${nums.first}'
         : contiguous
-            ? '${nums.first}-${nums.last}'
-            : nums.join(', ');
+        ? '${nums.first}-${nums.last}'
+        : nums.join(', ');
     return '$bookName $chapter:$verses';
   }
 }
 
 class _ReaderHeader extends StatelessWidget {
-  const _ReaderHeader({required this.title, required this.onPickBook, required this.onSearch});
+  const _ReaderHeader({
+    required this.title,
+    required this.translation,
+    required this.onPickBook,
+    required this.onSearch,
+  });
 
   final String title;
+  final String translation;
   final VoidCallback onPickBook;
   final VoidCallback onSearch;
 
@@ -118,56 +140,78 @@ class _ReaderHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
-      decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0xFF1D1F30)))),
-      child: Row(
+      padding: const EdgeInsets.fromLTRB(4, 10, 12, 12),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: Color(0xFF1D1F30))),
+      ),
+      child: Column(
         children: [
-          Expanded(
-            child: Material(
-              color: JColors.surface,
-              borderRadius: BorderRadius.circular(12),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: onPickBook,
-                child: SizedBox(
-                  height: 44,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
+          Row(
+            children: [
+              IconButton(
+                tooltip: l10n.bibleBooks,
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: () => context.go('/bible'),
+              ),
+              const SizedBox(width: 2),
+              const JerichoLogo(size: 22),
+              const Spacer(),
+              _RoundButton(tooltip: l10n.search, onTap: onSearch, child: const Icon(Icons.search_rounded, size: 22)),
+              const SizedBox(width: 8),
+              _RoundButton(
+                tooltip: l10n.plansTitle,
+                onTap: () => context.push('/plans'),
+                child: const Icon(Icons.event_note_outlined, size: 21),
+              ),
+              const SizedBox(width: 8),
+              Consumer(
+                builder: (context, ref, _) => _RoundButton(
+                  tooltip: l10n.textSize,
+                  onTap: ref.read(readerTextScaleProvider.notifier).cycle,
+                  child: Text('Aa', style: fraunces(16)),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              const SizedBox(width: 52),
+              Expanded(
+                child: Center(
+                  child: _Pill(
+                    onTap: onPickBook,
                     child: Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        Flexible(child: Text(title, style: fraunces(18), overflow: TextOverflow.ellipsis)),
-                        const SizedBox(width: 6),
-                        const Icon(Icons.expand_more_rounded, size: 20, color: JColors.textMuted),
-                        const Spacer(),
-                        const Icon(Icons.check_rounded, size: 16, color: JColors.offlineGreen),
-                        const SizedBox(width: 4),
-                        Text(l10n.offline, style: inter(12, color: JColors.offlineGreen)),
+                        Flexible(
+                          child: Text(
+                            title,
+                            style: inter(16, weight: FontWeight.w600),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Icon(Icons.expand_more_rounded, size: 20),
                       ],
                     ),
                   ),
                 ),
               ),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Consumer(
-            builder: (context, ref, _) => _SquareButton(
-              tooltip: l10n.textSize,
-              onTap: ref.read(readerTextScaleProvider.notifier).cycle,
-              child: Text('Aa', style: fraunces(17)),
-            ),
-          ),
-          const SizedBox(width: 8),
-          _SquareButton(
-            tooltip: l10n.plansTitle,
-            onTap: () => context.push('/plans'),
-            child: const Icon(Icons.event_note_rounded, size: 22),
-          ),
-          const SizedBox(width: 8),
-          _SquareButton(
-            tooltip: l10n.search,
-            onTap: onSearch,
-            child: const Icon(Icons.search_rounded, size: 22),
+              Tooltip(
+                message: l10n.offline,
+                child: _Pill(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(translation, style: inter(13, weight: FontWeight.w600)),
+                      const SizedBox(width: 4),
+                      const Icon(Icons.offline_pin_rounded, size: 15, color: JColors.offlineGreen),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -175,8 +219,33 @@ class _ReaderHeader extends StatelessWidget {
   }
 }
 
-class _SquareButton extends StatelessWidget {
-  const _SquareButton({required this.tooltip, required this.onTap, required this.child});
+/// Pastille arrondie de l'en-tête (livre et chapitre, traduction).
+class _Pill extends StatelessWidget {
+  const _Pill({required this.child, this.onTap});
+
+  final Widget child;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: JColors.surface,
+    shape: const StadiumBorder(side: BorderSide(color: JColors.border)),
+    child: InkWell(
+      customBorder: const StadiumBorder(),
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 42),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Center(widthFactor: 1, child: child),
+        ),
+      ),
+    ),
+  );
+}
+
+class _RoundButton extends StatelessWidget {
+  const _RoundButton({required this.tooltip, required this.onTap, required this.child});
 
   final String tooltip;
   final VoidCallback onTap;
@@ -184,22 +253,24 @@ class _SquareButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Tooltip(
-        message: tooltip,
-        child: Material(
-          color: JColors.surface,
-          borderRadius: BorderRadius.circular(12),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: onTap,
-            child: SizedBox.square(dimension: 44, child: Center(child: child)),
-          ),
-        ),
-      );
+    message: tooltip,
+    child: Material(
+      color: JColors.surface,
+      shape: const CircleBorder(side: BorderSide(color: JColors.border)),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox.square(dimension: 44, child: Center(child: child)),
+      ),
+    ),
+  );
 }
 
 class _ChapterView extends ConsumerWidget {
   const _ChapterView({
     required this.chapterRef,
+    required this.title,
+    required this.chapterCount,
     required this.controller,
     required this.selection,
     required this.onToggle,
@@ -208,6 +279,8 @@ class _ChapterView extends ConsumerWidget {
   });
 
   final ChapterRef chapterRef;
+  final String title;
+  final int chapterCount;
   final ScrollController controller;
   final Set<VerseRef> selection;
   final ValueChanged<VerseRef> onToggle;
@@ -233,9 +306,15 @@ class _ChapterView extends ConsumerWidget {
         itemBuilder: (context, i) {
           if (i == 0) {
             return Padding(
-              padding: const EdgeInsets.fromLTRB(10, 0, 10, 12),
-              child: Text('${l10n.chapter.toUpperCase()} ${chapterRef.chapter}',
-                  style: inter(12, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.amber)),
+              padding: const EdgeInsets.fromLTRB(10, 0, 10, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: fraunces(34, height: 1.1)),
+                  const SizedBox(height: 4),
+                  Text(l10n.chapterOf(chapterRef.chapter, chapterCount), style: inter(14, color: JColors.textMuted)),
+                ],
+              ),
             );
           }
           if (i == verses.length + 1) {
@@ -245,7 +324,12 @@ class _ChapterView extends ConsumerWidget {
                 children: [
                   _ChapterNavButton(icon: Icons.chevron_left_rounded, label: l10n.previousChapter, onTap: onPrevious),
                   const Spacer(),
-                  _ChapterNavButton(icon: Icons.chevron_right_rounded, label: l10n.nextChapter, onTap: onNext, trailing: true),
+                  _ChapterNavButton(
+                    icon: Icons.chevron_right_rounded,
+                    label: l10n.nextChapter,
+                    onTap: onNext,
+                    trailing: true,
+                  ),
                 ],
               ),
             );
@@ -300,41 +384,64 @@ class _VerseTile extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
-            color: highlightTint(highlight),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: selected ? JColors.amber : Colors.transparent),
+            color: selected ? JColors.amber.withValues(alpha: 0.28) : highlightTint(highlight),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: selected ? JColors.amber : Colors.transparent, width: 1.5),
           ),
-          child: Text.rich(
-            TextSpan(children: [
-              TextSpan(
-                text: '${verse.number}  ',
-                style: inter(11 * scale, weight: FontWeight.w600, color: JColors.amber),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 26 * scale,
+                child: Padding(
+                  padding: EdgeInsets.only(top: 6 * scale),
+                  child: Text(
+                    '${verse.number}',
+                    style: inter(13 * scale, weight: FontWeight.w500, color: JColors.textMuted),
+                  ),
+                ),
               ),
-              TextSpan(text: verse.text),
-              if (isFavorite)
-                WidgetSpan(
-                  alignment: PlaceholderAlignment.middle,
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 6),
-                    child: Icon(Icons.star_rounded, size: 16 * scale, color: JColors.amber,
-                        semanticLabel: L10n.of(context).isFavorite),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(text: verse.text),
+                      if (isFavorite)
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 6),
+                            child: Icon(
+                              Icons.star_rounded,
+                              size: 16 * scale,
+                              color: JColors.amber,
+                              semanticLabel: L10n.of(context).isFavorite,
+                            ),
+                          ),
+                        ),
+                      if (hasNote)
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: InkResponse(
+                            onTap: onOpenNote,
+                            radius: 20,
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(6, 4, 4, 4),
+                              child: Icon(
+                                Icons.sticky_note_2_outlined,
+                                size: 17 * scale,
+                                color: JColors.amber,
+                                semanticLabel: L10n.of(context).hasNote,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
+                  style: fraunces(19 * scale, weight: FontWeight.w400, height: 1.6),
                 ),
-              if (hasNote)
-                WidgetSpan(
-                  alignment: PlaceholderAlignment.middle,
-                  child: InkResponse(
-                    onTap: onOpenNote,
-                    radius: 20,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(6, 4, 4, 4),
-                      child: Icon(Icons.sticky_note_2_outlined, size: 17 * scale, color: JColors.amber,
-                          semanticLabel: L10n.of(context).hasNote),
-                    ),
-                  ),
-                ),
-            ]),
-            style: fraunces(19 * scale, weight: FontWeight.w400, height: 1.6),
+              ),
+            ],
           ),
         ),
       ),
@@ -343,12 +450,12 @@ class _VerseTile extends StatelessWidget {
 }
 
 Color highlightTint(HighlightColor? c) => switch (c) {
-      HighlightColor.gold => JColors.highlightGold,
-      HighlightColor.blue => JColors.highlightBlue,
-      HighlightColor.rose => JColors.highlightRose,
-      HighlightColor.green => JColors.highlightGreen,
-      null => Colors.transparent,
-    };
+  HighlightColor.gold => JColors.highlightGold,
+  HighlightColor.blue => JColors.highlightBlue,
+  HighlightColor.rose => JColors.highlightRose,
+  HighlightColor.green => JColors.highlightGreen,
+  null => Colors.transparent,
+};
 
 class _ChapterNavButton extends StatelessWidget {
   const _ChapterNavButton({required this.icon, required this.label, required this.onTap, this.trailing = false});
@@ -375,9 +482,10 @@ class _ChapterNavButton extends StatelessWidget {
 }
 
 class _SelectionPanel extends ConsumerWidget {
-  const _SelectionPanel({required this.label, required this.selection, required this.onDone});
+  const _SelectionPanel({required this.label, required this.selection, required this.current, required this.onDone});
 
   final String label;
+  final HighlightColor? current;
   final List<VerseRef> selection;
   final VoidCallback onDone;
 
@@ -426,12 +534,9 @@ class _SelectionPanel extends ConsumerWidget {
       // Une sélection discontinue est méditée comme un passage continu.
       final last = sorted.last.verse;
       onDone();
-      context.push('/meditation/new?${MeditationStart(
-        bookId: first.bookId,
-        chapter: first.chapter,
-        verseStart: first.verse,
-        verseEnd: last == first.verse ? null : last,
-      ).toQuery()}');
+      context.push(
+        '/meditation/new?${MeditationStart(bookId: first.bookId, chapter: first.chapter, verseStart: first.verse, verseEnd: last == first.verse ? null : last).toQuery()}',
+      );
     }
 
     void editNote() {
@@ -442,58 +547,74 @@ class _SelectionPanel extends ConsumerWidget {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
       decoration: const BoxDecoration(
         color: JColors.surface,
         border: Border(top: BorderSide(color: JColors.border)),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          Container(
+            width: 40,
+            height: 4,
+            decoration: BoxDecoration(color: JColors.border, borderRadius: BorderRadius.circular(2)),
+          ),
+          const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: Text(label, style: inter(14, weight: FontWeight.w600), overflow: TextOverflow.ellipsis)),
-              for (final (color, swatch, tip) in swatches)
-                Padding(
-                  padding: const EdgeInsets.only(left: 6),
-                  child: Tooltip(
-                    message: tip,
-                    child: InkResponse(
-                      radius: 22,
-                      onTap: () {
-                        highlights.set(selection, color);
-                        onDone();
-                      },
-                      child: SizedBox.square(
-                        dimension: 36,
-                        child: Center(
-                          child: Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(color: swatch, shape: BoxShape.circle),
-                          ),
-                        ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: label,
+                        style: inter(16, weight: FontWeight.w700),
                       ),
-                    ),
+                      TextSpan(text: ' — ${l10n.selectedVerses(selection.length)}'),
+                    ],
                   ),
+                  style: inter(16),
+                  overflow: TextOverflow.ellipsis,
                 ),
-              Tooltip(
-                message: l10n.removeHighlight,
-                child: IconButton(
-                  onPressed: () {
-                    highlights.set(selection, null);
-                    onDone();
-                  },
-                  icon: const Icon(Icons.format_color_reset_outlined, size: 20, color: JColors.textMuted),
-                ),
+              ),
+              IconButton(
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                onPressed: onDone,
+                icon: const Icon(Icons.close_rounded),
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (final (color, swatch, tip) in swatches)
+                _Swatch(
+                  color: swatch,
+                  tooltip: tip,
+                  selected: current == color,
+                  onTap: () {
+                    highlights.set(selection, current == color ? null : color);
+                    onDone();
+                  },
+                ),
+              _Swatch(
+                tooltip: l10n.removeHighlight,
+                selected: false,
+                onTap: () {
+                  highlights.set(selection, null);
+                  onDone();
+                },
+              ),
+            ],
+          ),
+          const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Divider(height: 1)),
           Row(
             children: [
-              _ActionButton(icon: Icons.auto_awesome_outlined, label: l10n.meditate, accent: true, onTap: meditate),
+              _ActionButton(icon: Icons.headphones_outlined, label: l10n.meditate, accent: true, onTap: meditate),
               _ActionButton(
                 icon: allFavorite ? Icons.star_rounded : Icons.star_outline_rounded,
                 label: l10n.favorite,
@@ -502,13 +623,56 @@ class _SelectionPanel extends ConsumerWidget {
               ),
               _ActionButton(icon: Icons.edit_note_rounded, label: l10n.note, onTap: editNote),
               _ActionButton(icon: Icons.copy_rounded, label: l10n.copy, onTap: copy),
-              _ActionButton(icon: Icons.ios_share_rounded, label: l10n.share, onTap: share),
+              _ActionButton(icon: Icons.share_outlined, label: l10n.share, onTap: share),
             ],
           ),
         ],
       ),
     );
   }
+}
+
+/// Pastille de couleur de surlignage ; sans [color], elle efface le surlignage.
+class _Swatch extends StatelessWidget {
+  const _Swatch({this.color, required this.tooltip, required this.selected, required this.onTap});
+
+  final Color? color;
+  final String tooltip;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: tooltip,
+    child: Semantics(
+      button: true,
+      selected: selected,
+      child: InkResponse(
+        radius: 26,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: selected ? JColors.text : (color == null ? JColors.border : Colors.transparent),
+                width: 2,
+              ),
+            ),
+            child: color == null
+                ? const Icon(Icons.format_color_reset_outlined, size: 18, color: JColors.textMuted)
+                : selected
+                ? const Icon(Icons.check_rounded, size: 22, color: JColors.onAmber)
+                : null,
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _ActionButton extends StatelessWidget {
@@ -521,28 +685,31 @@ class _ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Expanded(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Material(
-            color: JColors.surfaceHigh,
-            borderRadius: BorderRadius.circular(14),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: onTap,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Column(
-                  children: [
-                    Icon(icon, size: 20, color: accent ? JColors.amber : JColors.text),
-                    const SizedBox(height: 6),
-                    Text(label, style: inter(12)),
-                  ],
-                ),
-              ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Material(
+        color: JColors.background,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: JColors.border),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Column(
+              children: [
+                Icon(icon, size: 22, color: accent ? JColors.amber : JColors.text),
+                const SizedBox(height: 6),
+                Text(label, style: inter(12)),
+              ],
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _Centered extends StatelessWidget {
@@ -552,9 +719,13 @@ class _Centered extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Text(text, textAlign: TextAlign.center, style: inter(15, color: JColors.textMuted)),
-        ),
-      );
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: inter(15, color: JColors.textMuted),
+      ),
+    ),
+  );
 }

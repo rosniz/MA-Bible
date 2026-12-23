@@ -927,4 +927,60 @@ class L10nFr extends L10n {
   @override
   String get guestLimitBody =>
       'Crée un compte gratuit pour continuer à méditer, garder tes méditations et lancer tes combats. Sinon, reviens demain.';
+
+  @override
+  String get searchAll => 'Tout';
+
+  @override
+  String get oldTestamentShort => 'AT';
+
+  @override
+  String get newTestamentShort => 'NT';
+
+  @override
+  String get todayBlessing =>
+      'Que le Seigneur fortifie ta foi aujourd’hui et te donne la victoire.';
+
+  @override
+  String get readPassage => 'Lire le passage';
+
+  @override
+  String get combatsHeroTitle => 'Mes combats spirituels';
+
+  @override
+  String get combatsHeroSubtitle =>
+      'Engage-toi dans la prière avec un objectif clair et vois Dieu agir.';
+
+  @override
+  String get combatsQuote =>
+      'Les armes avec lesquelles nous combattons ne sont pas charnelles ; mais elles sont puissantes, par la vertu de Dieu, pour renverser des forteresses.';
+
+  @override
+  String get combatsQuoteRef => '2 Corinthiens 10:4';
+
+  @override
+  String get meditateHeaderTitle => 'Prends un temps avec Dieu';
+
+  @override
+  String get meditateHeaderSubtitle =>
+      'Médite la Parole, écoute Sa voix et laisse-la transformer ta vie.';
+
+  @override
+  String chapterOf(int chapter, int total) {
+    return 'Chapitre $chapter sur $total';
+  }
+
+  @override
+  String selectedVerses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count versets sélectionnés',
+      one: 'verset sélectionné',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bibleBooks => 'Livres de la Bible';
 }

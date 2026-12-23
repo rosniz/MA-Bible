@@ -75,6 +75,7 @@ flutter:
   assets:
     - assets/bible/
     - assets/brand/mark_transparent_512.png
+    - assets/illustrations/
 
   fonts:
     - family: Fraunces

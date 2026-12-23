@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/bible/presentation/bible_home_screen.dart';
 import '../features/bible/presentation/bible_screen.dart';
 import '../features/bible/presentation/search_screen.dart';
 import '../features/combats/presentation/combat_day_screen.dart';
@@ -43,21 +44,27 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => NavShell(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/bible', builder: (_, _) => const BibleScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/meditate', builder: (_, _) => const MeditateScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/combats', builder: (_, _) => const CombatsScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: '/me', builder: (_, _) => const MeScreen()),
-          ]),
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/today', builder: (_, _) => const TodayScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/bible',
+                builder: (_, _) => const BibleHomeScreen(),
+                routes: [GoRoute(path: 'read', builder: (_, _) => const BibleScreen())],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/meditate', builder: (_, _) => const MeditateScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/combats', builder: (_, _) => const CombatsScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: '/me', builder: (_, _) => const MeScreen())],
+          ),
         ],
       ),
       // Plein écran, au-dessus de la barre d'onglets.

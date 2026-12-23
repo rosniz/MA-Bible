@@ -265,5 +265,19 @@
   "guestBannerStart": "Guest mode: 3 free messages today. Nothing is saved.",
   "guestBanner": "{count, plural, =0{Guest mode: that was your last free message today.} =1{Guest mode: 1 free message left today.} other{Guest mode: {count} free messages left today.}}",
   "guestLimitTitle": "You've used today's free meditations",
-  "guestLimitBody": "Create a free account to keep meditating, save your meditations and start your battles. Or come back tomorrow."
+  "guestLimitBody": "Create a free account to keep meditating, save your meditations and start your battles. Or come back tomorrow.",
+  "searchAll": "All",
+  "oldTestamentShort": "OT",
+  "newTestamentShort": "NT",
+  "todayBlessing": "May the Lord strengthen your faith today and give you the victory.",
+  "readPassage": "Read the passage",
+  "combatsHeroTitle": "My spiritual battles",
+  "combatsHeroSubtitle": "Commit to prayer with a clear goal and see God at work.",
+  "combatsQuote": "The weapons of our warfare are not of the flesh, but mighty before God to the throwing down of strongholds.",
+  "combatsQuoteRef": "2 Corinthians 10:4",
+  "meditateHeaderTitle": "Take time with God",
+  "meditateHeaderSubtitle": "Meditate on the Word, listen to His voice and let it transform your life.",
+  "chapterOf": "Chapter {chapter} of {total}",
+  "selectedVerses": "{count, plural, =1{verse selected} other{{count} verses selected}}",
+  "bibleBooks": "Books of the Bible"
 }

@@ -8,6 +8,7 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
+import '../../core/widgets/dawn_scene.dart';
 import '../../l10n/app_localizations.dart';
 import '../combats/combat_providers.dart';
 import '../combats/data/combat_models.dart';
@@ -47,10 +48,12 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> with SingleTickerPr
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _subs
       ..add(_player.positionStream.listen((p) => setState(() => _position = p)))
-      ..add(_player.playerStateStream.listen((s) {
-        setState(() => _playing = s.playing);
-        if (s.processingState == ProcessingState.completed) _finish();
-      }));
+      ..add(
+        _player.playerStateStream.listen((s) {
+          setState(() => _playing = s.playing);
+          if (s.processingState == ProcessingState.completed) _finish();
+        }),
+      );
     _load();
   }
 
@@ -73,16 +76,18 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> with SingleTickerPr
     final combat = ref.read(combatProvider(widget.combatId));
     try {
       final rec = await repo!.fetch(widget.combatId, widget.day, voice);
-      await _player.setAudioSource(AudioSource.file(
-        rec.file.path,
-        tag: MediaItem(
-          id: 'prayer-${widget.combatId}-${widget.day}-${voice.name}',
-          title: day?.theme ?? 'Jéricho',
-          artist: combat?.title,
-          album: 'Jéricho',
-          duration: rec.duration,
+      await _player.setAudioSource(
+        AudioSource.file(
+          rec.file.path,
+          tag: MediaItem(
+            id: 'prayer-${widget.combatId}-${widget.day}-${voice.name}',
+            title: day?.theme ?? 'Jéricho',
+            artist: combat?.title,
+            album: 'Jéricho',
+            duration: rec.duration,
+          ),
         ),
-      ));
+      );
       if (!mounted) return;
       setState(() {
         _recording = rec;
@@ -124,16 +129,16 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> with SingleTickerPr
   }
 
   String _partLabel(L10n l10n, String part) => switch (part) {
-        'intro' => l10n.partIntro,
-        'verse' => l10n.partVerse,
-        'praise' => l10n.prayerPraise,
-        'repentance' => l10n.prayerRepentance,
-        'proclamation' => l10n.prayerProclamation,
-        'warfare' => l10n.prayerWarfare,
-        'thanksgiving' => l10n.prayerThanksgiving,
-        'declaration' => l10n.declaration,
-        _ => '',
-      };
+    'intro' => l10n.partIntro,
+    'verse' => l10n.partVerse,
+    'praise' => l10n.prayerPraise,
+    'repentance' => l10n.prayerRepentance,
+    'proclamation' => l10n.prayerProclamation,
+    'warfare' => l10n.prayerWarfare,
+    'thanksgiving' => l10n.prayerThanksgiving,
+    'declaration' => l10n.declaration,
+    _ => '',
+  };
 
   String? _partText(CombatDay? day, String part) {
     if (day == null) return null;
@@ -158,116 +163,146 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> with SingleTickerPr
     return Scaffold(
       backgroundColor: JColors.prayerNight,
       body: SafeArea(
-        child: Column(children: [
-          // En-tête discret : fermer, voix, texte.
-          Padding(
-            padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
-            child: Row(children: [
-              IconButton(
-                icon: const Icon(Icons.close_rounded, color: JColors.textMuted),
-                onPressed: () => context.pop(),
-              ),
-              const Spacer(),
-              if (_phase == _Phase.ready)
-                IconButton(
-                  tooltip: _showText ? l10n.hideText : l10n.showText,
-                  icon: Icon(_showText ? Icons.subtitles_off_outlined : Icons.subtitles_outlined, color: JColors.textMuted),
-                  onPressed: () => setState(() => _showText = !_showText),
-                ),
-              PopupMenuButton<PrayerVoice>(
-                icon: const Icon(Icons.record_voice_over_outlined, color: JColors.textMuted),
-                initialValue: voice,
-                onSelected: _changeVoice,
-                itemBuilder: (_) => [
-                  PopupMenuItem(value: PrayerVoice.female, child: Text(l10n.voiceFemale)),
-                  PopupMenuItem(value: PrayerVoice.male, child: Text(l10n.voiceMale)),
+        child: Column(
+          children: [
+            // En-tête discret : fermer, voix, texte.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
+              child: Row(
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.close_rounded, color: JColors.textMuted),
+                    onPressed: () => context.pop(),
+                  ),
+                  const Spacer(),
+                  if (_phase == _Phase.ready)
+                    IconButton(
+                      tooltip: _showText ? l10n.hideText : l10n.showText,
+                      icon: Icon(
+                        _showText ? Icons.subtitles_off_outlined : Icons.subtitles_outlined,
+                        color: JColors.textMuted,
+                      ),
+                      onPressed: () => setState(() => _showText = !_showText),
+                    ),
+                  PopupMenuButton<PrayerVoice>(
+                    icon: const Icon(Icons.record_voice_over_outlined, color: JColors.textMuted),
+                    initialValue: voice,
+                    onSelected: _changeVoice,
+                    itemBuilder: (_) => [
+                      PopupMenuItem(value: PrayerVoice.female, child: Text(l10n.voiceFemale)),
+                      PopupMenuItem(value: PrayerVoice.male, child: Text(l10n.voiceMale)),
+                    ],
+                  ),
                 ],
               ),
-            ]),
-          ),
-          Expanded(
-            child: switch (_phase) {
-              _Phase.finished => _Finished(onBack: () => context.pop()),
-              _Phase.error => _Centered(
+            ),
+            Expanded(
+              child: switch (_phase) {
+                _Phase.finished => _Finished(onBack: () => context.pop()),
+                _Phase.error => _Centered(
                   title: l10n.voiceUnavailable,
                   child: FilledButton(onPressed: _load, child: Text(l10n.retry)),
                 ),
-              _ => Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  _BreathingLight(animation: _breath, active: _playing || _phase == _Phase.loading),
-                  const SizedBox(height: 36),
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 600),
-                    child: Text(
-                      _phase == _Phase.loading ? l10n.preparingVoice : _partLabel(l10n, part ?? ''),
-                      key: ValueKey(_phase == _Phase.loading ? 'loading' : part),
-                      style: fraunces(26, weight: FontWeight.w500, color: JColors.text),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 32),
-                    child: Text(
-                      _phase == _Phase.loading ? l10n.preparingVoiceBody : l10n.closeEyes,
-                      textAlign: TextAlign.center,
-                      style: inter(14, color: JColors.textMuted, height: 1.5),
-                    ),
-                  ),
-                  if (_showText && part != null && (_partText(day, part) ?? '').isNotEmpty)
-                    Flexible(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.fromLTRB(32, 24, 32, 0),
-                        child: Text(_partText(day, part)!,
-                            textAlign: TextAlign.center,
-                            style: fraunces(17, weight: FontWeight.w400, height: 1.6, color: JColors.textMuted)),
+                _ => Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 280,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          const Positioned.fill(child: DawnIllustration(DawnArt.panorama)),
+                          // La lumière respire sur le soleil, au rythme de la prière.
+                          Positioned(
+                            top: 54,
+                            child: _BreathingLight(animation: _breath, active: _playing || _phase == _Phase.loading),
+                          ),
+                        ],
                       ),
                     ),
-                ]),
-            },
-          ),
-          if (_phase == _Phase.ready) ...[
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(2),
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 3,
-                  backgroundColor: JColors.border,
-                  color: JColors.amber.withValues(alpha: 0.7),
+                    const SizedBox(height: 20),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 600),
+                      child: Text(
+                        _phase == _Phase.loading ? l10n.preparingVoice : _partLabel(l10n, part ?? ''),
+                        key: ValueKey(_phase == _Phase.loading ? 'loading' : part),
+                        style: fraunces(26, weight: FontWeight.w500, color: JColors.text),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 32),
+                      child: Text(
+                        _phase == _Phase.loading ? l10n.preparingVoiceBody : l10n.closeEyes,
+                        textAlign: TextAlign.center,
+                        style: inter(14, color: JColors.textMuted, height: 1.5),
+                      ),
+                    ),
+                    if (_showText && part != null && (_partText(day, part) ?? '').isNotEmpty)
+                      Flexible(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(32, 24, 32, 0),
+                          child: Text(
+                            _partText(day, part)!,
+                            textAlign: TextAlign.center,
+                            style: fraunces(17, weight: FontWeight.w400, height: 1.6, color: JColors.textMuted),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-              ),
+              },
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                IconButton(
-                  tooltip: l10n.rewind10,
-                  iconSize: 30,
-                  icon: const Icon(Icons.replay_10_rounded, color: JColors.textMuted),
-                  onPressed: () => _player.seek(_position - const Duration(seconds: 10) < Duration.zero
-                      ? Duration.zero
-                      : _position - const Duration(seconds: 10)),
-                ),
-                SizedBox.square(
-                  dimension: 76,
-                  child: IconButton.filled(
-                    tooltip: _playing ? l10n.pause : l10n.play,
-                    iconSize: 38,
-                    style: IconButton.styleFrom(backgroundColor: JColors.amber, foregroundColor: JColors.onAmber),
-                    icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded),
-                    onPressed: () => _playing ? _player.pause() : _player.play(),
+            if (_phase == _Phase.ready) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(2),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 3,
+                    backgroundColor: JColors.border,
+                    color: JColors.amber.withValues(alpha: 0.7),
                   ),
                 ),
-                IconButton(
-                  tooltip: l10n.nextPart,
-                  iconSize: 30,
-                  icon: const Icon(Icons.skip_next_rounded, color: JColors.textMuted),
-                  onPressed: _nextPart,
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 20, 24, 28),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    IconButton(
+                      tooltip: l10n.rewind10,
+                      iconSize: 30,
+                      icon: const Icon(Icons.replay_10_rounded, color: JColors.textMuted),
+                      onPressed: () => _player.seek(
+                        _position - const Duration(seconds: 10) < Duration.zero
+                            ? Duration.zero
+                            : _position - const Duration(seconds: 10),
+                      ),
+                    ),
+                    SizedBox.square(
+                      dimension: 76,
+                      child: IconButton.filled(
+                        tooltip: _playing ? l10n.pause : l10n.play,
+                        iconSize: 38,
+                        style: IconButton.styleFrom(backgroundColor: JColors.amber, foregroundColor: JColors.onAmber),
+                        icon: Icon(_playing ? Icons.pause_rounded : Icons.play_arrow_rounded),
+                        onPressed: () => _playing ? _player.pause() : _player.play(),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: l10n.nextPart,
+                      iconSize: 30,
+                      icon: const Icon(Icons.skip_next_rounded, color: JColors.textMuted),
+                      onPressed: _nextPart,
+                    ),
+                  ],
                 ),
-              ]),
-            ),
+              ),
+            ],
           ],
-        ]),
+        ),
       ),
     );
   }
@@ -282,32 +317,35 @@ class _BreathingLight extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: animation,
-        builder: (context, _) {
-          final t = Curves.easeInOut.transform(animation.value);
-          final scale = active ? 0.82 + 0.22 * t : 0.82;
-          return SizedBox.square(
-            dimension: 240,
-            child: Center(
-              child: Transform.scale(
-                scale: scale,
-                child: Container(
-                  width: 220,
-                  height: 220,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(colors: [
-                      JColors.amber.withValues(alpha: 0.55),
-                      JColors.amber.withValues(alpha: 0.12),
-                      JColors.amber.withValues(alpha: 0),
-                    ], stops: const [0, 0.45, 1]),
-                  ),
+    animation: animation,
+    builder: (context, _) {
+      final t = Curves.easeInOut.transform(animation.value);
+      final scale = active ? 0.82 + 0.22 * t : 0.82;
+      return SizedBox.square(
+        dimension: 240,
+        child: Center(
+          child: Transform.scale(
+            scale: scale,
+            child: Container(
+              width: 220,
+              height: 220,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [
+                    JColors.amber.withValues(alpha: 0.55),
+                    JColors.amber.withValues(alpha: 0.12),
+                    JColors.amber.withValues(alpha: 0),
+                  ],
+                  stops: const [0, 0.45, 1],
                 ),
               ),
             ),
-          );
-        },
+          ),
+        ),
       );
+    },
+  );
 }
 
 class _Finished extends StatelessWidget {
@@ -335,15 +373,22 @@ class _Centered extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text(title, textAlign: TextAlign.center, style: fraunces(30)),
-          if (subtitle != null) ...[
-            const SizedBox(height: 12),
-            Text(subtitle!, textAlign: TextAlign.center, style: inter(15, color: JColors.textMuted, height: 1.5)),
-          ],
-          const SizedBox(height: 28),
-          child,
-        ]),
-      );
+    padding: const EdgeInsets.all(32),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(title, textAlign: TextAlign.center, style: fraunces(30)),
+        if (subtitle != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            subtitle!,
+            textAlign: TextAlign.center,
+            style: inter(15, color: JColors.textMuted, height: 1.5),
+          ),
+        ],
+        const SizedBox(height: 28),
+        child,
+      ],
+    ),
+  );
 }

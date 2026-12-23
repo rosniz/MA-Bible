@@ -23,7 +23,9 @@ class BibleRepository {
 
   /// Traduction ouverte : LSG1910 (Louis Segond 1910) ou WEB (World English Bible).
   final String translation;
-  static const _dbVersion = 1;
+  /// À augmenter à chaque reconstruction des bases (tool/build_bible_db.py) :
+  /// la copie déjà installée sur le téléphone est alors remplacée.
+  static const _dbVersion = 2;
 
   final Database _db;
   final List<Book> _books;
@@ -49,7 +51,13 @@ class BibleRepository {
         if (name.startsWith(prefix) && name.endsWith('.db') && old.path != file.path) old.deleteSync();
       }
     }
-    final db = sqlite3.open(file.path, mode: OpenMode.readOnly);
+    var db = sqlite3.open(file.path, mode: OpenMode.readOnly);
+    // Copie incomplète (ancienne construction restée sous le même nom) : on la remplace.
+    if (db.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'verse_map'").isEmpty) {
+      db.close();
+      file.deleteSync();
+      return open(language);
+    }
     final books = db
         .select('SELECT id, name_fr, name_en, testament, chapter_count FROM books ORDER BY id')
         .map((r) => Book(

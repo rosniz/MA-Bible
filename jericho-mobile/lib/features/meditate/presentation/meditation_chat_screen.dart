@@ -354,7 +354,7 @@ class _GuideMessage extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(14),
                 onTap: () {
                   ref.read(readerPositionProvider.notifier).open(v.bookId, v.chapter);
-                  context.go('/bible');
+                  context.go('/bible/read');
                 },
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),

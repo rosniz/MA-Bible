@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme.dart';
+import '../../core/widgets/dawn_scene.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import 'onboarding_state.dart';
@@ -15,13 +16,13 @@ class JerichoLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          JerichoMark(size: size * 1.6),
-          SizedBox(width: size * 0.35),
-          Text(L10n.of(context).appName, style: fraunces(size)),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      JerichoMark(size: size * 1.6),
+      SizedBox(width: size * 0.35),
+      Text(L10n.of(context).appName, style: fraunces(size)),
+    ],
+  );
 }
 
 /// La marque seule : le soleil qui se lève derrière la muraille brisée.
@@ -32,9 +33,13 @@ class JerichoMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-        child: Image.asset('assets/brand/mark_transparent_512.png',
-            width: size, height: size, filterQuality: FilterQuality.medium),
-      );
+    child: Image.asset(
+      'assets/brand/mark_transparent_512.png',
+      width: size,
+      height: size,
+      filterQuality: FilterQuality.medium,
+    ),
+  );
 }
 
 // ── 1. Accueil ───────────────────────────────────────────────────────────────
@@ -46,30 +51,36 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const JerichoLogo(),
-              const Spacer(),
-              const Center(child: JerichoMark(size: 220)),
-              const SizedBox(height: 40),
-              Text(l10n.welcomeTagline, style: fraunces(36, height: 1.1)),
-              const SizedBox(height: 14),
-              Text(l10n.welcomeBody, style: inter(16, height: 1.5, color: JColors.textMuted)),
-              const Spacer(),
-              FilledButton(onPressed: () => context.push('/welcome/profile'), child: Text(l10n.start)),
-              const SizedBox(height: 8),
-              Center(
-                child: TextButton(
-                  onPressed: () => context.push('/welcome/account?mode=login'),
-                  style: TextButton.styleFrom(minimumSize: const Size(44, 48)),
-                  child: Text(l10n.haveAccount, style: inter(15, weight: FontWeight.w500, color: JColors.amber)),
+      body: _HorizonBackdrop(
+        height: 150,
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 96),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const JerichoLogo(),
+                const Spacer(),
+                const Center(child: JerichoMark(size: 220)),
+                const SizedBox(height: 40),
+                Text(l10n.welcomeTagline, style: fraunces(36, height: 1.1)),
+                const SizedBox(height: 14),
+                Text(l10n.welcomeBody, style: inter(16, height: 1.5, color: JColors.textMuted)),
+                const Spacer(),
+                FilledButton(onPressed: () => context.push('/welcome/profile'), child: Text(l10n.start)),
+                const SizedBox(height: 8),
+                Center(
+                  child: TextButton(
+                    onPressed: () => context.push('/welcome/account?mode=login'),
+                    style: TextButton.styleFrom(minimumSize: const Size(44, 48)),
+                    child: Text(
+                      l10n.haveAccount,
+                      style: inter(15, weight: FontWeight.w500, color: JColors.amber),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -123,6 +134,7 @@ class _ProfileStepScreenState extends ConsumerState<ProfileStepScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: _ChoiceTile(
+                  avatar: 'assets/illustrations/avatar_${value.name}.webp',
                   title: title,
                   detail: detail,
                   selected: value == _selected,
@@ -139,6 +151,7 @@ class _ProfileStepScreenState extends ConsumerState<ProfileStepScreen> {
 
 class _ChoiceTile extends StatelessWidget {
   const _ChoiceTile({
+    required this.avatar,
     required this.title,
     required this.detail,
     required this.selected,
@@ -146,6 +159,7 @@ class _ChoiceTile extends StatelessWidget {
     required this.onTap,
   });
 
+  final String avatar;
   final String title;
   final String detail;
   final bool selected;
@@ -154,34 +168,39 @@ class _ChoiceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: selected ? JColors.amberSurface : JColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: BorderSide(color: selected ? JColors.amber : JColors.border),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 6, 12),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: inter(16, weight: FontWeight.w600)),
-                      const SizedBox(height: 3),
-                      Text(detail, style: inter(13, color: JColors.textMuted, height: 1.35)),
-                    ],
-                  ),
-                ),
-                radio,
-              ],
+    color: selected ? JColors.amberSurface : JColors.surface,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(18),
+      side: BorderSide(color: selected ? JColors.amber : JColors.border),
+    ),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(18),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 6, 12),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Image.asset(avatar, width: 60, height: 60, fit: BoxFit.cover, excludeFromSemantics: true),
             ),
-          ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: fraunces(18, weight: FontWeight.w600)),
+                  const SizedBox(height: 3),
+                  Text(detail, style: inter(13, color: JColors.textMuted, height: 1.35)),
+                ],
+              ),
+            ),
+            radio,
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
 
 // ── 3. Compte (création ou connexion) ────────────────────────────────────────
@@ -260,18 +279,25 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
           FilledButton(
             onPressed: _busy ? null : _submit,
             child: _busy
-                ? const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: JColors.onAmber))
+                ? const SizedBox.square(
+                    dimension: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2.5, color: JColors.onAmber),
+                  )
                 : Text(_login ? l10n.login : l10n.createAccount),
           ),
           const SizedBox(height: 4),
           TextButton(
-            onPressed: _busy ? null : () => setState(() {
-              _login = !_login;
-              _error = null;
-            }),
+            onPressed: _busy
+                ? null
+                : () => setState(() {
+                    _login = !_login;
+                    _error = null;
+                  }),
             style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
-            child: Text(_login ? l10n.noAccountYet : l10n.alreadyAccount,
-                style: inter(14, weight: FontWeight.w500, color: JColors.amber)),
+            child: Text(
+              _login ? l10n.noAccountYet : l10n.alreadyAccount,
+              style: inter(14, weight: FontWeight.w500, color: JColors.amber),
+            ),
           ),
           TextButton(
             onPressed: _busy ? null : _finish,
@@ -317,7 +343,10 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
                 onSubmitted: (_) => _submit(),
                 suffix: IconButton(
                   tooltip: _obscure ? l10n.showPassword : l10n.hidePassword,
-                  icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined, color: JColors.textMuted),
+                  icon: Icon(
+                    _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                    color: JColors.textMuted,
+                  ),
                   onPressed: () => setState(() => _obscure = !_obscure),
                 ),
                 validator: (v) {
@@ -394,11 +423,26 @@ class _Field extends StatelessWidget {
         helperText: helper,
         helperStyle: inter(12, color: JColors.textMuted),
         suffixIcon: suffix,
-        border: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: JColors.border)),
-        enabledBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: JColors.border)),
-        focusedBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: JColors.amber)),
-        errorBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: Color(0xFFF08A7E))),
-        focusedErrorBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: Color(0xFFF08A7E))),
+        border: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: JColors.border),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: JColors.border),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: JColors.amber),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: Color(0xFFF08A7E)),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: radius,
+          borderSide: const BorderSide(color: Color(0xFFF08A7E)),
+        ),
       ),
     );
   }
@@ -424,50 +468,71 @@ class _StepScaffold extends StatelessWidget {
           if (step != null)
             Padding(
               padding: const EdgeInsets.only(right: 20),
-              child: Center(child: Text(l10n.stepOf(step!, 2), style: inter(13, color: JColors.textMuted))),
+              child: Center(
+                child: Text(l10n.stepOf(step!, 2), style: inter(13, color: JColors.textMuted)),
+              ),
             ),
         ],
       ),
-      body: SafeArea(
-        top: false,
-        child: Column(
-          children: [
-            if (step != null)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Row(
-                  children: [
-                    for (var i = 1; i <= 2; i++) ...[
-                      if (i > 1) const SizedBox(width: 6),
-                      Expanded(
-                        child: Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: i <= step! ? JColors.amber : JColors.border,
-                            borderRadius: BorderRadius.circular(4),
+      body: _HorizonBackdrop(
+        height: 110,
+        child: SafeArea(
+          top: false,
+          child: Column(
+            children: [
+              if (step != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Row(
+                    children: [
+                      for (var i = 1; i <= 2; i++) ...[
+                        if (i > 1) const SizedBox(width: 6),
+                        Expanded(
+                          child: Container(
+                            height: 4,
+                            decoration: BoxDecoration(
+                              color: i <= step! ? JColors.amber : JColors.border,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
                           ),
                         ),
-                      ),
+                      ],
                     ],
+                  ),
+                ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
+                  children: [
+                    Text(title, style: fraunces(32, height: 1.15)),
+                    const SizedBox(height: 10),
+                    Text(body, style: inter(15, height: 1.5, color: JColors.textMuted)),
+                    const SizedBox(height: 24),
+                    child,
                   ],
                 ),
               ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
-                children: [
-                  Text(title, style: fraunces(32, height: 1.15)),
-                  const SizedBox(height: 10),
-                  Text(body, style: inter(15, height: 1.5, color: JColors.textMuted)),
-                  const SizedBox(height: 24),
-                  child,
-                ],
-              ),
-            ),
-            Padding(padding: const EdgeInsets.fromLTRB(24, 8, 24, 16), child: footer),
-          ],
+              Padding(padding: const EdgeInsets.fromLTRB(24, 8, 24, 64), child: footer),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+/// Les collines à l'aube, au pied des écrans d'accueil.
+class _HorizonBackdrop extends StatelessWidget {
+  const _HorizonBackdrop({required this.height, required this.child});
+
+  final double height;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Positioned(left: 0, right: 0, bottom: 0, height: height, child: const DawnIllustration(DawnArt.horizon)),
+      Positioned.fill(child: child),
+    ],
+  );
 }

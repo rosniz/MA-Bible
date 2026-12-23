@@ -1689,6 +1689,90 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Crée un compte gratuit pour continuer à méditer, garder tes méditations et lancer tes combats. Sinon, reviens demain.'**
   String get guestLimitBody;
+
+  /// No description provided for @searchAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get searchAll;
+
+  /// No description provided for @oldTestamentShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'AT'**
+  String get oldTestamentShort;
+
+  /// No description provided for @newTestamentShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'NT'**
+  String get newTestamentShort;
+
+  /// No description provided for @todayBlessing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que le Seigneur fortifie ta foi aujourd’hui et te donne la victoire.'**
+  String get todayBlessing;
+
+  /// No description provided for @readPassage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire le passage'**
+  String get readPassage;
+
+  /// No description provided for @combatsHeroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes combats spirituels'**
+  String get combatsHeroTitle;
+
+  /// No description provided for @combatsHeroSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Engage-toi dans la prière avec un objectif clair et vois Dieu agir.'**
+  String get combatsHeroSubtitle;
+
+  /// No description provided for @combatsQuote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les armes avec lesquelles nous combattons ne sont pas charnelles ; mais elles sont puissantes, par la vertu de Dieu, pour renverser des forteresses.'**
+  String get combatsQuote;
+
+  /// No description provided for @combatsQuoteRef.
+  ///
+  /// In fr, this message translates to:
+  /// **'2 Corinthiens 10:4'**
+  String get combatsQuoteRef;
+
+  /// No description provided for @meditateHeaderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prends un temps avec Dieu'**
+  String get meditateHeaderTitle;
+
+  /// No description provided for @meditateHeaderSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médite la Parole, écoute Sa voix et laisse-la transformer ta vie.'**
+  String get meditateHeaderSubtitle;
+
+  /// No description provided for @chapterOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chapitre {chapter} sur {total}'**
+  String chapterOf(int chapter, int total);
+
+  /// No description provided for @selectedVerses.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{verset sélectionné} other{{count} versets sélectionnés}}'**
+  String selectedVerses(int count);
+
+  /// No description provided for @bibleBooks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livres de la Bible'**
+  String get bibleBooks;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

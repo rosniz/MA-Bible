@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme.dart';
+import '../../../core/widgets/dawn_scene.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/auth_controller.dart';
 import '../combat_providers.dart';
@@ -37,12 +38,7 @@ class CombatsScreen extends ConsumerWidget {
     } else if (combats.isLoading && combats.value == null) {
       body = const Center(child: CircularProgressIndicator());
     } else if (combats.hasError && combats.value == null) {
-      body = _Intro(
-        title: l10n.loadError,
-        text: '',
-        action: l10n.retry,
-        onTap: () => ref.invalidate(combatsProvider),
-      );
+      body = _Intro(title: l10n.loadError, text: '', action: l10n.retry, onTap: () => ref.invalidate(combatsProvider));
     } else if (active.isEmpty && victories.isEmpty) {
       body = _Intro(
         title: l10n.combatsEmptyTitle,
@@ -57,10 +53,7 @@ class CombatsScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
             if (offline) _OfflineBanner(text: l10n.offlineCopy),
-            for (final c in active) ...[
-              CombatCard(combat: c),
-              const SizedBox(height: 14),
-            ],
+            for (final c in active) ...[CombatCard(combat: c), const SizedBox(height: 14)],
             if (active.length < 3)
               OutlinedButton.icon(
                 onPressed: () => context.push('/combat/new'),
@@ -69,10 +62,33 @@ class CombatsScreen extends ConsumerWidget {
               ),
             if (victories.isNotEmpty) ...[
               const SizedBox(height: 28),
-              Text(l10n.victories.toUpperCase(), style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.amber)),
+              Text(
+                l10n.victories.toUpperCase(),
+                style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.amber),
+              ),
               const SizedBox(height: 10),
               for (final c in victories) _VictoryTile(combat: c),
             ],
+            const SizedBox(height: 24),
+            DawnCard(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('“', style: fraunces(40, height: 0.9, color: JColors.amber)),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.combatsQuote, style: fraunces(17, height: 1.4).copyWith(fontStyle: FontStyle.italic)),
+                        const SizedBox(height: 10),
+                        Text(l10n.combatsQuoteRef, style: inter(13, color: JColors.textMuted)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       );
@@ -83,10 +99,7 @@ class CombatsScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
-              child: Text(l10n.navCombats, style: fraunces(30)),
-            ),
+            DawnPageHeader(eyebrow: l10n.navCombats, title: l10n.combatsHeroTitle, subtitle: l10n.combatsHeroSubtitle),
             Expanded(child: body),
           ],
         ),
@@ -138,21 +151,31 @@ class CombatCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      c.streak > 1 ? '${l10n.stonesFallen(c.daysCompleted)} · ${l10n.streakDays(c.streak)}' : l10n.stonesFallen(c.daysCompleted),
+                      c.streak > 1
+                          ? '${l10n.stonesFallen(c.daysCompleted)} · ${l10n.streakDays(c.streak)}'
+                          : l10n.stonesFallen(c.daysCompleted),
                       style: inter(13, color: JColors.textMuted),
                     ),
                   ),
                   if (c.todayDone)
-                    Row(children: [
-                      const Icon(Icons.check_circle_rounded, size: 18, color: JColors.offlineGreen),
-                      const SizedBox(width: 6),
-                      Text(l10n.done, style: inter(14, weight: FontWeight.w600, color: JColors.offlineGreen)),
-                    ])
+                    Row(
+                      children: [
+                        const Icon(Icons.check_circle_rounded, size: 18, color: JColors.offlineGreen),
+                        const SizedBox(width: 6),
+                        Text(
+                          l10n.done,
+                          style: inter(14, weight: FontWeight.w600, color: JColors.offlineGreen),
+                        ),
+                      ],
+                    )
                   else
                     FilledButton(
                       onPressed: () => context.push('/combat/${c.id}/day/${c.currentDay}'),
                       // Taille compacte : le thème rend les boutons pleine largeur.
-                      style: FilledButton.styleFrom(minimumSize: const Size(0, 42), padding: const EdgeInsets.symmetric(horizontal: 18)),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(0, 42),
+                        padding: const EdgeInsets.symmetric(horizontal: 18),
+                      ),
                       child: Text(l10n.prayToday),
                     ),
                 ],
@@ -173,7 +196,9 @@ class _VictoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final date = combat.victoryAt == null ? '' : DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()).format(combat.victoryAt!);
+    final date = combat.victoryAt == null
+        ? ''
+        : DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()).format(combat.victoryAt!);
     return ListTile(
       contentPadding: EdgeInsets.zero,
       onTap: () => context.push('/combat/${combat.id}'),
@@ -191,7 +216,14 @@ class _VictoryTile extends StatelessWidget {
 }
 
 class _Intro extends StatelessWidget {
-  const _Intro({required this.title, required this.text, required this.action, required this.onTap, this.secondary, this.onSecondary});
+  const _Intro({
+    required this.title,
+    required this.text,
+    required this.action,
+    required this.onTap,
+    this.secondary,
+    this.onSecondary,
+  });
 
   final String title;
   final String text;
@@ -202,23 +234,27 @@ class _Intro extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
-        children: [
-          const JerichoWall(stones: 21, fallen: 6, seed: 3, height: 160),
-          const SizedBox(height: 28),
-          Text(title, textAlign: TextAlign.center, style: fraunces(24, height: 1.3)),
-          if (text.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Text(text, textAlign: TextAlign.center, style: inter(15, color: JColors.textMuted, height: 1.5)),
-          ],
-          const SizedBox(height: 28),
-          FilledButton(onPressed: onTap, child: Text(action)),
-          if (secondary != null) ...[
-            const SizedBox(height: 8),
-            TextButton(onPressed: onSecondary, child: Text(secondary!)),
-          ],
-        ],
-      );
+    padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+    children: [
+      const JerichoWall(stones: 21, fallen: 6, seed: 3, height: 160),
+      const SizedBox(height: 28),
+      Text(title, textAlign: TextAlign.center, style: fraunces(24, height: 1.3)),
+      if (text.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        Text(
+          text,
+          textAlign: TextAlign.center,
+          style: inter(15, color: JColors.textMuted, height: 1.5),
+        ),
+      ],
+      const SizedBox(height: 28),
+      FilledButton(onPressed: onTap, child: Text(action)),
+      if (secondary != null) ...[
+        const SizedBox(height: 8),
+        TextButton(onPressed: onSecondary, child: Text(secondary!)),
+      ],
+    ],
+  );
 }
 
 class _OfflineBanner extends StatelessWidget {
@@ -228,11 +264,15 @@ class _OfflineBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Row(children: [
-          const Icon(Icons.cloud_off_rounded, size: 16, color: JColors.textMuted),
-          const SizedBox(width: 8),
-          Expanded(child: Text(text, style: inter(13, color: JColors.textMuted))),
-        ]),
-      );
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Row(
+      children: [
+        const Icon(Icons.cloud_off_rounded, size: 16, color: JColors.textMuted),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(text, style: inter(13, color: JColors.textMuted)),
+        ),
+      ],
+    ),
+  );
 }

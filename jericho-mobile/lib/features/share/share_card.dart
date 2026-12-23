@@ -207,16 +207,10 @@ class _ShareSheetState extends State<_ShareSheet> {
     final maxPreview = MediaQuery.sizeOf(context).height * 0.52;
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(color: JColors.border, borderRadius: BorderRadius.circular(2)),
-            ),
-            const SizedBox(height: 16),
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: maxPreview),
               child: AnimatedSwitcher(
