@@ -1129,7 +1129,7 @@ abstract class L10n {
   /// No description provided for @seeAll.
   ///
   /// In fr, this message translates to:
-  /// **'Tout voir'**
+  /// **'Voir tout'**
   String get seeAll;
 
   /// No description provided for @statDay.
@@ -1773,6 +1773,30 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Livres de la Bible'**
   String get bibleBooks;
+
+  /// No description provided for @startNewCombat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer un nouveau combat'**
+  String get startNewCombat;
+
+  /// No description provided for @activeCombatsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes combats en cours ({count})'**
+  String activeCombatsCount(int count);
+
+  /// No description provided for @discoverCombats.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combats à découvrir'**
+  String get discoverCombats;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get statusActive;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

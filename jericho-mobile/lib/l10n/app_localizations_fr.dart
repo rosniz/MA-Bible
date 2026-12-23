@@ -608,7 +608,7 @@ class L10nFr extends L10n {
   String get dayLocked => 'Ce jour arrive bientôt';
 
   @override
-  String get seeAll => 'Tout voir';
+  String get seeAll => 'Voir tout';
 
   @override
   String get statDay => 'jour';
@@ -983,4 +983,18 @@ class L10nFr extends L10n {
 
   @override
   String get bibleBooks => 'Livres de la Bible';
+
+  @override
+  String get startNewCombat => 'Commencer un nouveau combat';
+
+  @override
+  String activeCombatsCount(int count) {
+    return 'Mes combats en cours ($count)';
+  }
+
+  @override
+  String get discoverCombats => 'Combats à découvrir';
+
+  @override
+  String get statusActive => 'En cours';
 }

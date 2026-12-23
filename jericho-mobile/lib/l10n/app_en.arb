@@ -279,5 +279,9 @@
   "meditateHeaderSubtitle": "Meditate on the Word, listen to His voice and let it transform your life.",
   "chapterOf": "Chapter {chapter} of {total}",
   "selectedVerses": "{count, plural, =1{verse selected} other{{count} verses selected}}",
-  "bibleBooks": "Books of the Bible"
+  "bibleBooks": "Books of the Bible",
+  "startNewCombat": "Start a new battle",
+  "activeCombatsCount": "My ongoing battles ({count})",
+  "discoverCombats": "Battles to discover",
+  "statusActive": "Ongoing"
 }

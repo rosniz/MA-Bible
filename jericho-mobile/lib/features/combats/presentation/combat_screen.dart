@@ -61,10 +61,12 @@ class CombatScreen extends ConsumerWidget {
                 ),
                 eyebrow: c.category.label(l10n),
                 title: c.title,
-                subtitle: c.intention.isEmpty ? null : c.intention,
               ),
             ),
-            const SizedBox(height: 4),
+            if (c.intention.isNotEmpty) ...[
+              Text(c.intention, style: inter(14, color: JColors.textMuted, height: 1.5)),
+              const SizedBox(height: 12),
+            ],
             JerichoWall(
               stones: c.durationDays,
               fallen: victory ? c.durationDays : c.daysCompleted,

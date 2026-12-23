@@ -975,4 +975,18 @@ class L10nEn extends L10n {
 
   @override
   String get bibleBooks => 'Books of the Bible';
+
+  @override
+  String get startNewCombat => 'Start a new battle';
+
+  @override
+  String activeCombatsCount(int count) {
+    return 'My ongoing battles ($count)';
+  }
+
+  @override
+  String get discoverCombats => 'Battles to discover';
+
+  @override
+  String get statusActive => 'Ongoing';
 }

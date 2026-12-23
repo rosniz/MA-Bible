@@ -50,6 +50,7 @@ void main() {
     // toute autre erreur (mise en page…) fait échouer le test.
     final error = tester.takeException();
     expect(error == null || '$error'.contains('localization delegates'), isTrue, reason: '$error');
-    expect(find.text('Prier aujourd\'hui'), findsOneWidget);
+    expect(find.text('Mes combats en cours (1)'), findsOneWidget);
+    expect(find.text('En cours'), findsOneWidget);
   });
 }

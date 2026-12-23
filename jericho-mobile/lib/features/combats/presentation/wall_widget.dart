@@ -17,15 +17,19 @@ class JerichoWall extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-        tween: Tween(end: fallen.toDouble()),
-        duration: const Duration(milliseconds: 1400),
-        curve: Curves.easeInCubic,
-        builder: (context, value, _) => SizedBox(
-          height: height,
-          width: double.infinity,
-          child: ClipRect(child: CustomPaint(painter: _WallPainter(stones: stones, fallen: value, seed: seed))),
+    tween: Tween(end: fallen.toDouble()),
+    duration: const Duration(milliseconds: 1400),
+    curve: Curves.easeInCubic,
+    builder: (context, value, _) => SizedBox(
+      height: height,
+      width: double.infinity,
+      child: ClipRect(
+        child: CustomPaint(
+          painter: _WallPainter(stones: stones, fallen: value, seed: seed),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _WallPainter extends CustomPainter {
@@ -57,10 +61,12 @@ class _WallPainter extends CustomPainter {
       glowCenter,
       size.width * (0.25 + 0.35 * progress),
       Paint()
-        ..shader = RadialGradient(colors: [
-          JColors.amber.withValues(alpha: 0.03 + 0.40 * progress),
-          JColors.amber.withValues(alpha: 0),
-        ]).createShader(Rect.fromCircle(center: glowCenter, radius: size.width * 0.6)),
+        ..shader = RadialGradient(
+          colors: [
+            JColors.amber.withValues(alpha: 0.03 + 0.40 * progress),
+            JColors.amber.withValues(alpha: 0),
+          ],
+        ).createShader(Rect.fromCircle(center: glowCenter, radius: size.width * 0.6)),
     );
 
     // Position de chaque pierre, de bas en haut ; la rangée du haut peut être

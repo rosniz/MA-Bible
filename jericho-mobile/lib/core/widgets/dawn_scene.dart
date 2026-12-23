@@ -412,6 +412,17 @@ class DawnHeader extends StatelessWidget {
             ),
           ),
         ),
+        // Voile sombre à gauche : le titre reste lisible devant le soleil.
+        Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [JColors.background.withValues(alpha: 0.8), JColors.background.withValues(alpha: 0)],
+                stops: const [0.2, 0.75],
+              ),
+            ),
+          ),
+        ),
         child,
       ],
     ),
@@ -495,7 +506,12 @@ class DawnPageHeader extends StatelessWidget {
             const SizedBox(height: 8),
             FractionallySizedBox(
               widthFactor: 0.7,
-              child: Text(subtitle!, style: inter(14, color: JColors.textMuted, height: 1.45)),
+              child: Text(
+                subtitle!,
+                maxLines: 3,
+                overflow: TextOverflow.ellipsis,
+                style: inter(14, color: JColors.textMuted, height: 1.45),
+              ),
             ),
           ],
         ],

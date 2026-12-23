@@ -7,6 +7,7 @@ import '../features/bible/presentation/search_screen.dart';
 import '../features/combats/presentation/combat_day_screen.dart';
 import '../features/combats/presentation/combat_screen.dart';
 import '../features/combats/presentation/combats_screen.dart';
+import '../features/combats/data/combat_models.dart';
 import '../features/combats/presentation/new_combat_screen.dart';
 import '../features/me/me_screen.dart';
 import '../features/meditate/data/meditation.dart';
@@ -69,7 +70,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       // Plein écran, au-dessus de la barre d'onglets.
       GoRoute(path: '/bible/search', builder: (_, _) => const BibleSearchScreen()),
-      GoRoute(path: '/combat/new', builder: (_, _) => const NewCombatScreen()),
+      GoRoute(
+        path: '/combat/new',
+        builder: (_, state) => NewCombatScreen(
+          initialCategory: switch (state.uri.queryParameters['category']) {
+            final key? => CombatCategory.parse(key),
+            null => null,
+          },
+        ),
+      ),
       GoRoute(path: '/plans', builder: (_, _) => const PlansScreen()),
       GoRoute(
         path: '/plan/:id',

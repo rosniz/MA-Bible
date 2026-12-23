@@ -265,7 +265,7 @@
   "abandonConfirm": "Abandonner ce combat ? Tu pourras en commencer un autre quand tu veux.",
   "cancel": "Annuler",
   "dayLocked": "Ce jour arrive bientôt",
-  "seeAll": "Tout voir",
+  "seeAll": "Voir tout",
   "statDay": "jour",
   "statStones": "pierres tombées",
   "statStreak": "jours d'affilée",
@@ -454,5 +454,16 @@
       }
     }
   },
-  "bibleBooks": "Livres de la Bible"
+  "bibleBooks": "Livres de la Bible",
+  "startNewCombat": "Commencer un nouveau combat",
+  "activeCombatsCount": "Mes combats en cours ({count})",
+  "discoverCombats": "Combats à découvrir",
+  "statusActive": "En cours",
+  "@activeCombatsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
