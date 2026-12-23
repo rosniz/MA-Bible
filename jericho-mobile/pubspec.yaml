@@ -51,6 +51,7 @@ dependencies:
   speech_to_text: ^7.5.0
   just_audio: ^0.10.6
   just_audio_background: ^0.0.1-beta.17
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:

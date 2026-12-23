@@ -11,6 +11,7 @@ import '../bible/data/bible_models.dart';
 import '../combats/combat_providers.dart';
 import '../combats/presentation/combats_screen.dart';
 import '../meditate/data/meditation.dart';
+import '../share/share_card.dart';
 
 /// Versets du jour : choisis pour encourager, fortifier et équiper au combat.
 /// Le verset change chaque jour, sans réseau.
@@ -142,6 +143,15 @@ class _VerseOfTheDayCard extends ConsumerWidget {
                   onTap: verse == null
                       ? null
                       : () => context.push('/meditation/new?${MeditationStart(bookId: verse.bookId, chapter: verse.chapter, verseStart: verse.number).toQuery()}'),
+                ),
+                const SizedBox(width: 8),
+                _RoundIconButton(
+                  icon: Icons.ios_share_rounded,
+                  tooltip: l10n.share,
+                  onTap: verse == null
+                      ? null
+                      : () => showShareSheet(
+                          context, ShareContent(eyebrow: l10n.verseOfTheDay, body: verse.text, reference: reference)),
                 ),
                 const SizedBox(width: 8),
                 _RoundIconButton(

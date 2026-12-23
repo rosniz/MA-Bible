@@ -1491,6 +1491,60 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Ton téléphone ne propose pas les fonds d\'écran animés.'**
   String get wallpaperUnavailable;
+
+  /// No description provided for @shareSquare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carré'**
+  String get shareSquare;
+
+  /// No description provided for @shareStory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Story'**
+  String get shareStory;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le partage n\'a pas pu se faire.'**
+  String get shareFailed;
+
+  /// No description provided for @shareEyebrowWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'La Parole'**
+  String get shareEyebrowWord;
+
+  /// No description provided for @shareEyebrowDeclaration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclaration'**
+  String get shareEyebrowDeclaration;
+
+  /// No description provided for @shareEyebrowVictory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Victoire'**
+  String get shareEyebrowVictory;
+
+  /// No description provided for @shareVictory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager ma victoire'**
+  String get shareVictory;
+
+  /// No description provided for @victoryShareHeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} jours de combat'**
+  String victoryShareHeadline(int days);
+
+  /// No description provided for @victoryShareBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La muraille est tombée. À Dieu soit la gloire !'**
+  String get victoryShareBody;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

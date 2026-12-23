@@ -798,4 +798,33 @@ class L10nEn extends L10n {
   @override
   String get wallpaperUnavailable =>
       'Your phone doesn\'t support live wallpapers.';
+
+  @override
+  String get shareSquare => 'Square';
+
+  @override
+  String get shareStory => 'Story';
+
+  @override
+  String get shareFailed => 'Sharing didn\'t work.';
+
+  @override
+  String get shareEyebrowWord => 'The Word';
+
+  @override
+  String get shareEyebrowDeclaration => 'Declaration';
+
+  @override
+  String get shareEyebrowVictory => 'Victory';
+
+  @override
+  String get shareVictory => 'Share my victory';
+
+  @override
+  String victoryShareHeadline(int days) {
+    return '$days days of battle';
+  }
+
+  @override
+  String get victoryShareBody => 'The wall has fallen. To God be the glory!';
 }

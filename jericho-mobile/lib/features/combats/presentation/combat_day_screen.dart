@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../share/share_card.dart';
 import '../../bible/bible_providers.dart';
 import '../combat_providers.dart';
 import '../data/combat_models.dart';
@@ -170,9 +171,22 @@ class _DayContent extends ConsumerWidget {
               border: Border.all(color: JColors.amberBorder),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(l10n.declaration.toUpperCase(),
-                  style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.amber)),
-              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(
+                  child: Text(l10n.declaration.toUpperCase(),
+                      style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.amber)),
+                ),
+                IconButton(
+                  tooltip: l10n.share,
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(Icons.ios_share_rounded, size: 20, color: JColors.amber),
+                  onPressed: () => showShareSheet(
+                    context,
+                    ShareContent(eyebrow: l10n.shareEyebrowDeclaration, body: day.declaration, reference: day.theme),
+                  ),
+                ),
+              ]),
+              const SizedBox(height: 4),
               Text(day.declaration, style: fraunces(21, height: 1.4)),
             ]),
           ),

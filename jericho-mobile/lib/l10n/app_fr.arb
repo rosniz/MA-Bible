@@ -342,5 +342,21 @@
   "widgetDone": "✓ Fait",
   "wallpaperTitle": "Fond d'écran Jéricho",
   "wallpaperBody": "Les versets défilent sur ton écran verrouillé",
-  "wallpaperUnavailable": "Ton téléphone ne propose pas les fonds d'écran animés."
+  "wallpaperUnavailable": "Ton téléphone ne propose pas les fonds d'écran animés.",
+  "shareSquare": "Carré",
+  "shareStory": "Story",
+  "shareFailed": "Le partage n'a pas pu se faire.",
+  "shareEyebrowWord": "La Parole",
+  "shareEyebrowDeclaration": "Déclaration",
+  "shareEyebrowVictory": "Victoire",
+  "shareVictory": "Partager ma victoire",
+  "victoryShareHeadline": "{days} jours de combat",
+  "@victoryShareHeadline": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "victoryShareBody": "La muraille est tombée. À Dieu soit la gloire !"
 }

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../meditate/data/meditation.dart';
+import '../../share/share_card.dart';
 import '../bible_providers.dart';
 import '../data/bible_models.dart';
 import 'book_picker_sheet.dart';
@@ -397,7 +398,14 @@ class _SelectionPanel extends ConsumerWidget {
       }
     }
 
-    void soon() => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
+    Future<void> share() async {
+      final repo = await ref.read(bibleRepositoryProvider.future);
+      final sorted = [...selection]..sort((a, b) => a.verse.compareTo(b.verse));
+      final text = sorted.map((r) => repo.verse(r)?.text ?? '').join(' ');
+      if (!context.mounted) return;
+      onDone();
+      await showShareSheet(context, ShareContent(eyebrow: l10n.shareEyebrowWord, body: text, reference: label));
+    }
 
     void toggleFavorite() {
       ref.read(favoritesProvider.notifier).toggle(selection);
@@ -488,7 +496,7 @@ class _SelectionPanel extends ConsumerWidget {
               ),
               _ActionButton(icon: Icons.edit_note_rounded, label: l10n.note, onTap: editNote),
               _ActionButton(icon: Icons.copy_rounded, label: l10n.copy, onTap: copy),
-              _ActionButton(icon: Icons.ios_share_rounded, label: l10n.share, onTap: soon),
+              _ActionButton(icon: Icons.ios_share_rounded, label: l10n.share, onTap: share),
             ],
           ),
         ],

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../share/share_card.dart';
 import '../combat_providers.dart';
 import '../data/combat_models.dart';
 import 'wall_widget.dart';
@@ -195,6 +196,21 @@ class _VictoryBanner extends StatelessWidget {
           const SizedBox(height: 14),
           Text('« ${combat.testimony} »', style: fraunces(17, weight: FontWeight.w400, height: 1.5)),
         ],
+        const SizedBox(height: 12),
+        TextButton.icon(
+          onPressed: () => showShareSheet(
+            context,
+            ShareContent(
+              eyebrow: l10n.shareEyebrowVictory,
+              headline: l10n.victoryShareHeadline(combat.durationDays),
+              body: combat.testimony.isNotEmpty ? combat.testimony : l10n.victoryShareBody,
+              reference: combat.title,
+              wall: (stones: combat.durationDays, seed: combat.id),
+            ),
+          ),
+          icon: const Icon(Icons.ios_share_rounded, size: 18),
+          label: Text(l10n.shareVictory, style: inter(14, weight: FontWeight.w600, color: JColors.amber)),
+        ),
       ]),
     );
   }

@@ -232,5 +232,14 @@
   "widgetDone": "✓ Done",
   "wallpaperTitle": "Jéricho wallpaper",
   "wallpaperBody": "Verses scroll on your lock screen",
-  "wallpaperUnavailable": "Your phone doesn't support live wallpapers."
+  "wallpaperUnavailable": "Your phone doesn't support live wallpapers.",
+  "shareSquare": "Square",
+  "shareStory": "Story",
+  "shareFailed": "Sharing didn't work.",
+  "shareEyebrowWord": "The Word",
+  "shareEyebrowDeclaration": "Declaration",
+  "shareEyebrowVictory": "Victory",
+  "shareVictory": "Share my victory",
+  "victoryShareHeadline": "{days} days of battle",
+  "victoryShareBody": "The wall has fallen. To God be the glory!"
 }

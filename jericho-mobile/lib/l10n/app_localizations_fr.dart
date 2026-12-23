@@ -803,4 +803,34 @@ class L10nFr extends L10n {
   @override
   String get wallpaperUnavailable =>
       'Ton téléphone ne propose pas les fonds d\'écran animés.';
+
+  @override
+  String get shareSquare => 'Carré';
+
+  @override
+  String get shareStory => 'Story';
+
+  @override
+  String get shareFailed => 'Le partage n\'a pas pu se faire.';
+
+  @override
+  String get shareEyebrowWord => 'La Parole';
+
+  @override
+  String get shareEyebrowDeclaration => 'Déclaration';
+
+  @override
+  String get shareEyebrowVictory => 'Victoire';
+
+  @override
+  String get shareVictory => 'Partager ma victoire';
+
+  @override
+  String victoryShareHeadline(int days) {
+    return '$days jours de combat';
+  }
+
+  @override
+  String get victoryShareBody =>
+      'La muraille est tombée. À Dieu soit la gloire !';
 }
