@@ -9,7 +9,9 @@ import os
 
 
 class Command(BaseCommand):
-    help = 'Charge la Bible depuis le fichier fr_apee.json'
+    help = 'Charge la Bible (Louis Segond 1910). Recharge seule si une autre traduction est en base.'
+
+    VERSION = 'LSG1910'
 
     # Mapping des abréviations vers les noms complets en français
     BOOK_NAMES = {
@@ -56,7 +58,7 @@ class Command(BaseCommand):
         parser.add_argument(
             '--file',
             type=str,
-            default='apps/bible/data/fr_apee.json',
+            default='apps/bible/data/fr_lsg1910.json',
             help='Chemin vers le fichier JSON de la Bible',
         )
 
@@ -64,8 +66,13 @@ class Command(BaseCommand):
         self.stdout.write(self.style.WARNING('📖 Chargement de la Bible...'))
         
         # Vérifier si les données existent déjà
+        reload = False
         if Book.objects.exists():
-            if not options['force']:
+            other = Verse.objects.exclude(version=self.VERSION).exists()
+            if other:
+                self.stdout.write(self.style.WARNING(
+                    f'🔁 Autre traduction en base : passage à la {self.VERSION}.'))
+            elif not options['force']:
                 self.stdout.write(
                     self.style.WARNING(
                         '⚠️  Des données bibliques existent déjà.\n'
@@ -74,10 +81,7 @@ class Command(BaseCommand):
                 )
                 return
             
-            self.stdout.write(self.style.WARNING('🗑️  Suppression des anciennes données...'))
-            Verse.objects.all().delete()
-            Chapter.objects.all().delete()
-            Book.objects.all().delete()
+            reload = True
         
         # Charger le fichier JSON
         fixture_path = options['file']
@@ -105,7 +109,13 @@ class Command(BaseCommand):
             verses_created = 0
             
             # Utiliser une transaction pour la performance
+            # Une seule transaction : l'API garde l'ancienne Bible jusqu'au dernier verset.
             with transaction.atomic():
+                if reload:
+                    self.stdout.write(self.style.WARNING('🗑️  Remplacement des anciennes données...'))
+                    Verse.objects.all().delete()
+                    Chapter.objects.all().delete()
+                    Book.objects.all().delete()
                 for order, book_entry in enumerate(raw_data, 1):
                     # Récupérer les informations du livre
                     abbrev = book_entry.get('abbrev', '').lower()
@@ -148,7 +158,7 @@ class Command(BaseCommand):
                                 chapter=chapter,
                                 number=verse_num,
                                 text=verse_text.strip(),
-                                version='APEE'
+                                version=self.VERSION
                             )
                             for verse_num, verse_text in enumerate(verses_list, 1)
                         ]
@@ -162,17 +172,13 @@ class Command(BaseCommand):
                     f'   📖 {books_created} livres\n'
                     f'   📑 {chapters_created} chapitres\n'
                     f'   ✍️  {verses_created} versets\n'
-                    f'   📚 Version: APEE (Assemblées Protestantes Évangéliques)'
+                    f'   📚 Version : Louis Segond 1910 (domaine public)'
                 )
             )
         
         except json.JSONDecodeError as e:
-            self.stdout.write(
-                self.style.ERROR(f'❌ Erreur JSON: {str(e)}')
-            )
+            self.stdout.write(self.style.ERROR(f'❌ Erreur JSON: {str(e)}'))
+            raise
         except Exception as e:
-            self.stdout.write(
-                self.style.ERROR(f'❌ Erreur: {str(e)}')
-            )
-            import traceback
-            traceback.print_exc()
+            self.stdout.write(self.style.ERROR(f'❌ Erreur: {str(e)}'))
+            raise

@@ -3,7 +3,7 @@ import '../bible/data/bible_models.dart';
 /// 365 versets du jour, choisis pour encourager, fortifier et équiper au combat.
 /// Les thèmes alternent d'un jour à l'autre (courage, victoire, paix, provision, guérison,
 /// amour, foi, direction, grâce, espérance, prière, louange, identité, Saint-Esprit, famille).
-/// Numérotation de la Bible de l'app (Psaumes « à l'anglaise » : titre fusionné au verset 1).
+/// Numérotation de la Louis Segond 1910 (Psaumes : le titre compte comme verset 1).
 const dailyVerses = <VerseRef>[
   (bookId: 6, chapter: 1, verse: 9), // courage · Josué 1:9
   (bookId: 6, chapter: 6, verse: 20), // victoire · Josué 6:20
@@ -16,7 +16,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 62, chapter: 1, verse: 9), // grace · 1 Jean 1:9
   (bookId: 45, chapter: 8, verse: 28), // esperance · Romains 8:28
   (bookId: 52, chapter: 5, verse: 17), // priere · 1 Thessaloniciens 5:17
-  (bookId: 19, chapter: 34, verse: 3), // louange · Psaumes 34:3
+  (bookId: 19, chapter: 34, verse: 2), // louange · Psaumes 34:2
   (bookId: 47, chapter: 5, verse: 17), // identite · 2 Corinthiens 5:17
   (bookId: 44, chapter: 1, verse: 8), // esprit · Actes 1:8
   (bookId: 6, chapter: 24, verse: 15), // famille · Josué 24:15
@@ -28,7 +28,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 45, chapter: 5, verse: 8), // amour · Romains 5:8
   (bookId: 58, chapter: 11, verse: 6), // foi · Hébreux 11:6
   (bookId: 19, chapter: 119, verse: 105), // direction · Psaumes 119:105
-  (bookId: 19, chapter: 32, verse: 7), // grace · Psaumes 32:7
+  (bookId: 19, chapter: 32, verse: 1), // grace · Psaumes 32:1
   (bookId: 45, chapter: 5, verse: 5), // esperance · Romains 5:5
   (bookId: 52, chapter: 5, verse: 18), // priere · 1 Thessaloniciens 5:18
   (bookId: 19, chapter: 100, verse: 4), // louange · Psaumes 100:4
@@ -58,7 +58,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 45, chapter: 8, verse: 39), // amour · Romains 8:39
   (bookId: 41, chapter: 11, verse: 22), // foi · Marc 11:22
   (bookId: 19, chapter: 25, verse: 5), // direction · Psaumes 25:5
-  (bookId: 19, chapter: 51, verse: 10), // grace · Psaumes 51:10
+  (bookId: 19, chapter: 51, verse: 3), // grace · Psaumes 51:3
   (bookId: 45, chapter: 15, verse: 4), // esperance · Romains 15:4
   (bookId: 40, chapter: 18, verse: 20), // priere · Matthieu 18:20
   (bookId: 19, chapter: 103, verse: 1), // louange · Psaumes 103:1
@@ -98,7 +98,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 19, chapter: 27, verse: 14), // courage · Psaumes 27:14
   (bookId: 9, chapter: 17, verse: 47), // victoire · 1 Samuel 17:47
   (bookId: 40, chapter: 6, verse: 34), // paix · Matthieu 6:34
-  (bookId: 19, chapter: 34, verse: 10), // provision · Psaumes 34:10
+  (bookId: 19, chapter: 34, verse: 11), // provision · Psaumes 34:11
   (bookId: 19, chapter: 147, verse: 3), // guerison · Psaumes 147:3
   (bookId: 62, chapter: 4, verse: 16), // amour · 1 Jean 4:16
   (bookId: 41, chapter: 9, verse: 23), // foi · Marc 9:23
@@ -110,39 +110,39 @@ const dailyVerses = <VerseRef>[
   (bookId: 45, chapter: 8, verse: 17), // identite · Romains 8:17
   (bookId: 45, chapter: 8, verse: 11), // esprit · Romains 8:11
   (bookId: 20, chapter: 14, verse: 1), // famille · Proverbes 14:1
-  (bookId: 19, chapter: 31, verse: 24), // courage · Psaumes 31:24
+  (bookId: 19, chapter: 31, verse: 25), // courage · Psaumes 31:25
   (bookId: 19, chapter: 18, verse: 30), // victoire · Psaumes 18:30
   (bookId: 60, chapter: 5, verse: 7), // paix · 1 Pierre 5:7
   (bookId: 19, chapter: 37, verse: 25), // provision · Psaumes 37:25
-  (bookId: 19, chapter: 30, verse: 2), // guerison · Psaumes 30:2
+  (bookId: 19, chapter: 30, verse: 3), // guerison · Psaumes 30:3
   (bookId: 62, chapter: 4, verse: 19), // amour · 1 Jean 4:19
   (bookId: 40, chapter: 17, verse: 20), // foi · Matthieu 17:20
   (bookId: 20, chapter: 19, verse: 21), // direction · Proverbes 19:21
   (bookId: 23, chapter: 1, verse: 18), // grace · Ésaïe 1:18
-  (bookId: 19, chapter: 42, verse: 11), // esperance · Psaumes 42:11
+  (bookId: 19, chapter: 42, verse: 12), // esperance · Psaumes 42:12
   (bookId: 43, chapter: 15, verse: 7), // priere · Jean 15:7
   (bookId: 19, chapter: 150, verse: 6), // louange · Psaumes 150:6
   (bookId: 43, chapter: 1, verse: 12), // identite · Jean 1:12
   (bookId: 45, chapter: 8, verse: 14), // esprit · Romains 8:14
   (bookId: 20, chapter: 31, verse: 10), // famille · Proverbes 31:10
-  (bookId: 19, chapter: 56, verse: 3), // courage · Psaumes 56:3
+  (bookId: 19, chapter: 56, verse: 4), // courage · Psaumes 56:4
   (bookId: 19, chapter: 44, verse: 6), // victoire · Psaumes 44:6
-  (bookId: 19, chapter: 4, verse: 8), // paix · Psaumes 4:8
-  (bookId: 19, chapter: 84, verse: 11), // provision · Psaumes 84:11
-  (bookId: 19, chapter: 41, verse: 3), // guerison · Psaumes 41:3
+  (bookId: 19, chapter: 4, verse: 9), // paix · Psaumes 4:9
+  (bookId: 19, chapter: 84, verse: 12), // provision · Psaumes 84:12
+  (bookId: 19, chapter: 41, verse: 4), // guerison · Psaumes 41:4
   (bookId: 62, chapter: 3, verse: 1), // amour · 1 Jean 3:1
   (bookId: 20, chapter: 3, verse: 5), // foi · Proverbes 3:5
   (bookId: 23, chapter: 30, verse: 21), // direction · Ésaïe 30:21
   (bookId: 23, chapter: 43, verse: 25), // grace · Ésaïe 43:25
-  (bookId: 19, chapter: 39, verse: 7), // esperance · Psaumes 39:7
+  (bookId: 19, chapter: 39, verse: 8), // esperance · Psaumes 39:8
   (bookId: 43, chapter: 16, verse: 24), // priere · Jean 16:24
   (bookId: 19, chapter: 95, verse: 1), // louange · Psaumes 95:1
   (bookId: 43, chapter: 15, verse: 16), // identite · Jean 15:16
   (bookId: 45, chapter: 14, verse: 17), // esprit · Romains 14:17
   (bookId: 20, chapter: 31, verse: 30), // famille · Proverbes 31:30
   (bookId: 19, chapter: 118, verse: 6), // courage · Psaumes 118:6
-  (bookId: 19, chapter: 60, verse: 12), // victoire · Psaumes 60:12
-  (bookId: 19, chapter: 55, verse: 22), // paix · Psaumes 55:22
+  (bookId: 19, chapter: 60, verse: 14), // victoire · Psaumes 60:14
+  (bookId: 19, chapter: 55, verse: 23), // paix · Psaumes 55:23
   (bookId: 39, chapter: 3, verse: 10), // provision · Malachie 3:10
   (bookId: 19, chapter: 107, verse: 20), // guerison · Psaumes 107:20
   (bookId: 24, chapter: 31, verse: 3), // amour · Jérémie 31:3
@@ -155,7 +155,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 43, chapter: 15, verse: 15), // identite · Jean 15:15
   (bookId: 48, chapter: 5, verse: 22), // esprit · Galates 5:22
   (bookId: 20, chapter: 17, verse: 6), // famille · Proverbes 17:6
-  (bookId: 19, chapter: 46, verse: 10), // courage · Psaumes 46:10
+  (bookId: 19, chapter: 46, verse: 2), // courage · Psaumes 46:2
   (bookId: 19, chapter: 91, verse: 1), // victoire · Psaumes 91:1
   (bookId: 19, chapter: 94, verse: 19), // paix · Psaumes 94:19
   (bookId: 5, chapter: 8, verse: 18), // provision · Deutéronome 8:18
@@ -172,7 +172,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 23, chapter: 54, verse: 13), // famille · Ésaïe 54:13
   (bookId: 19, chapter: 23, verse: 4), // courage · Psaumes 23:4
   (bookId: 19, chapter: 91, verse: 2), // victoire · Psaumes 91:2
-  (bookId: 19, chapter: 34, verse: 4), // paix · Psaumes 34:4
+  (bookId: 19, chapter: 34, verse: 5), // paix · Psaumes 34:5
   (bookId: 5, chapter: 28, verse: 12), // provision · Deutéronome 28:12
   (bookId: 59, chapter: 5, verse: 16), // guerison · Jacques 5:16
   (bookId: 19, chapter: 136, verse: 1), // amour · Psaumes 136:1
@@ -187,7 +187,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 23, chapter: 59, verse: 21), // famille · Ésaïe 59:21
   (bookId: 23, chapter: 43, verse: 1), // courage · Ésaïe 43:1
   (bookId: 19, chapter: 91, verse: 4), // victoire · Psaumes 91:4
-  (bookId: 19, chapter: 62, verse: 5), // paix · Psaumes 62:5
+  (bookId: 19, chapter: 62, verse: 2), // paix · Psaumes 62:2
   (bookId: 20, chapter: 3, verse: 9), // provision · Proverbes 3:9
   (bookId: 60, chapter: 2, verse: 24), // guerison · 1 Pierre 2:24
   (bookId: 49, chapter: 2, verse: 4), // amour · Éphésiens 2:4
@@ -196,7 +196,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 45, chapter: 8, verse: 1), // grace · Romains 8:1
   (bookId: 20, chapter: 23, verse: 18), // esperance · Proverbes 23:18
   (bookId: 49, chapter: 6, verse: 18), // priere · Éphésiens 6:18
-  (bookId: 19, chapter: 63, verse: 4), // louange · Psaumes 63:4
+  (bookId: 19, chapter: 63, verse: 5), // louange · Psaumes 63:5
   (bookId: 46, chapter: 3, verse: 16), // identite · 1 Corinthiens 3:16
   (bookId: 48, chapter: 5, verse: 25), // esprit · Galates 5:25
   (bookId: 19, chapter: 103, verse: 17), // famille · Psaumes 103:17
@@ -206,7 +206,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 20, chapter: 3, verse: 10), // provision · Proverbes 3:10
   (bookId: 39, chapter: 4, verse: 2), // guerison · Malachie 4:2
   (bookId: 49, chapter: 2, verse: 5), // amour · Éphésiens 2:5
-  (bookId: 19, chapter: 9, verse: 10), // foi · Psaumes 9:10
+  (bookId: 19, chapter: 9, verse: 11), // foi · Psaumes 9:11
   (bookId: 59, chapter: 1, verse: 5), // direction · Jacques 1:5
   (bookId: 45, chapter: 3, verse: 23), // grace · Romains 3:23
   (bookId: 20, chapter: 24, verse: 14), // esperance · Proverbes 24:14
@@ -221,7 +221,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 20, chapter: 10, verse: 22), // provision · Proverbes 10:22
   (bookId: 40, chapter: 8, verse: 17), // guerison · Matthieu 8:17
   (bookId: 49, chapter: 3, verse: 18), // amour · Éphésiens 3:18
-  (bookId: 19, chapter: 20, verse: 7), // foi · Psaumes 20:7
+  (bookId: 19, chapter: 20, verse: 8), // foi · Psaumes 20:8
   (bookId: 20, chapter: 2, verse: 6), // direction · Proverbes 2:6
   (bookId: 45, chapter: 3, verse: 24), // grace · Romains 3:24
   (bookId: 33, chapter: 7, verse: 7), // esperance · Michée 7:7
@@ -240,7 +240,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 20, chapter: 4, verse: 7), // direction · Proverbes 4:7
   (bookId: 45, chapter: 6, verse: 23), // grace · Romains 6:23
   (bookId: 58, chapter: 6, verse: 19), // esperance · Hébreux 6:19
-  (bookId: 19, chapter: 34, verse: 15), // priere · Psaumes 34:15
+  (bookId: 19, chapter: 34, verse: 16), // priere · Psaumes 34:16
   (bookId: 19, chapter: 47, verse: 2), // louange · Psaumes 47:2
   (bookId: 19, chapter: 139, verse: 14), // identite · Psaumes 139:14
   (bookId: 49, chapter: 5, verse: 18), // esprit · Éphésiens 5:18
@@ -255,7 +255,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 20, chapter: 9, verse: 10), // direction · Proverbes 9:10
   (bookId: 49, chapter: 1, verse: 7), // grace · Éphésiens 1:7
   (bookId: 60, chapter: 1, verse: 3), // esperance · 1 Pierre 1:3
-  (bookId: 19, chapter: 34, verse: 17), // priere · Psaumes 34:17
+  (bookId: 19, chapter: 34, verse: 18), // priere · Psaumes 34:18
   (bookId: 19, chapter: 57, verse: 10), // louange · Psaumes 57:10
   (bookId: 19, chapter: 139, verse: 13), // identite · Psaumes 139:13
   (bookId: 46, chapter: 2, verse: 9), // esprit · 1 Corinthiens 2:9
@@ -316,7 +316,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 58, chapter: 8, verse: 12), // grace · Hébreux 8:12
   (bookId: 50, chapter: 1, verse: 6), // esperance · Philippiens 1:6
   (bookId: 19, chapter: 116, verse: 1), // priere · Psaumes 116:1
-  (bookId: 19, chapter: 22, verse: 3), // louange · Psaumes 22:3
+  (bookId: 19, chapter: 22, verse: 4), // louange · Psaumes 22:4
   (bookId: 48, chapter: 3, verse: 26), // identite · Galates 3:26
   (bookId: 42, chapter: 11, verse: 13), // esprit · Luc 11:13
   (bookId: 49, chapter: 4, verse: 3), // famille · Éphésiens 4:3
@@ -335,14 +335,14 @@ const dailyVerses = <VerseRef>[
   (bookId: 48, chapter: 4, verse: 7), // identite · Galates 4:7
   (bookId: 26, chapter: 36, verse: 26), // esprit · Ézéchiel 36:26
   (bookId: 51, chapter: 3, verse: 14), // famille · Colossiens 3:14
-  (bookId: 19, chapter: 18, verse: 32), // courage · Psaumes 18:32
+  (bookId: 19, chapter: 18, verse: 33), // courage · Psaumes 18:33
   (bookId: 49, chapter: 6, verse: 11), // victoire · Éphésiens 6:11
   (bookId: 51, chapter: 3, verse: 15), // paix · Colossiens 3:15
-  (bookId: 19, chapter: 65, verse: 11), // provision · Psaumes 65:11
+  (bookId: 19, chapter: 65, verse: 12), // provision · Psaumes 65:12
   (bookId: 23, chapter: 58, verse: 8), // guerison · Ésaïe 58:8
   (bookId: 25, chapter: 3, verse: 23), // amour · Lamentations 3:23
   (bookId: 48, chapter: 2, verse: 16), // foi · Galates 2:16
-  (bookId: 19, chapter: 48, verse: 14), // direction · Psaumes 48:14
+  (bookId: 19, chapter: 48, verse: 15), // direction · Psaumes 48:15
   (bookId: 42, chapter: 15, verse: 20), // grace · Luc 15:20
   (bookId: 50, chapter: 3, verse: 14), // esperance · Philippiens 3:14
   (bookId: 42, chapter: 18, verse: 1), // priere · Luc 18:1
@@ -355,7 +355,7 @@ const dailyVerses = <VerseRef>[
   (bookId: 53, chapter: 3, verse: 16), // paix · 2 Thessaloniciens 3:16
   (bookId: 29, chapter: 2, verse: 26), // provision · Joël 2:26
   (bookId: 24, chapter: 33, verse: 6), // guerison · Jérémie 33:6
-  (bookId: 19, chapter: 36, verse: 7), // amour · Psaumes 36:7
+  (bookId: 19, chapter: 36, verse: 8), // amour · Psaumes 36:8
   (bookId: 49, chapter: 2, verse: 8), // foi · Éphésiens 2:8
   (bookId: 51, chapter: 3, verse: 16), // direction · Colossiens 3:16
   (bookId: 47, chapter: 12, verse: 9), // grace · 2 Corinthiens 12:9
@@ -368,6 +368,6 @@ const dailyVerses = <VerseRef>[
   (bookId: 19, chapter: 73, verse: 26), // courage · Psaumes 73:26
   (bookId: 59, chapter: 4, verse: 7), // victoire · Jacques 4:7
   (bookId: 19, chapter: 37, verse: 7), // paix · Psaumes 37:7
-  (bookId: 19, chapter: 68, verse: 19), // provision · Psaumes 68:19
-  (bookId: 19, chapter: 6, verse: 2), // guerison · Psaumes 6:2
+  (bookId: 19, chapter: 68, verse: 20), // provision · Psaumes 68:20
+  (bookId: 19, chapter: 6, verse: 3), // guerison · Psaumes 6:3
 ];

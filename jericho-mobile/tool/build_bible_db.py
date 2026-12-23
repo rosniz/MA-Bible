@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Construit la base SQLite de la Bible embarquée dans l'app (lecture hors ligne).
 
-Source : bible-ai-backend/apps/bible/data/fr_apee.json (66 livres, ordre canonique).
-Sortie : assets/bible/bible_fr_apee.db
+Source : bible-ai-backend/apps/bible/data/fr_lsg1910.json (Louis Segond 1910, domaine public).
+Sortie : assets/bible/bible_fr_lsg1910.db
+
+La table apee_map garde la correspondance des anciens numéros (Bible APEE) pour
+déplacer les surlignages, notes et favoris (voir tool/build_apee_map.py).
 
     python3 tool/build_bible_db.py
 """
@@ -11,8 +14,9 @@ import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT.parent / "bible-ai-backend" / "apps" / "bible" / "data" / "fr_apee.json"
-OUT = ROOT / "assets" / "bible" / "bible_fr_apee.db"
+SRC = ROOT.parent / "bible-ai-backend" / "apps" / "bible" / "data" / "fr_lsg1910.json"
+OUT = ROOT / "assets" / "bible" / "bible_fr_lsg1910.db"
+MAP = ROOT / "tool" / "apee_to_lsg1910.json"
 SCHEMA_VERSION = 1
 
 # Même liste que le backend (load_bible_data.BOOK_NAMES_ORDERED).
@@ -57,6 +61,11 @@ def main() -> None:
             text TEXT NOT NULL,
             UNIQUE (book_id, chapter, verse)
         );
+        CREATE TABLE apee_map (
+            book_id INTEGER NOT NULL, chapter INTEGER NOT NULL, verse INTEGER NOT NULL,
+            new_chapter INTEGER NOT NULL, new_verse INTEGER NOT NULL,
+            PRIMARY KEY (book_id, chapter, verse)
+        );
         CREATE VIRTUAL TABLE verses_fts USING fts5(
             text, content='verses', content_rowid='id',
             tokenize='unicode61 remove_diacritics 2'
@@ -79,10 +88,11 @@ def main() -> None:
             )
             verse_count += len(rows)
 
+    db.executemany("INSERT INTO apee_map VALUES (?, ?, ?, ?, ?)", json.loads(MAP.read_text()))
     db.execute("INSERT INTO verses_fts(verses_fts) VALUES ('rebuild')")
     db.executemany(
         "INSERT INTO meta VALUES (?, ?)",
-        [("schema_version", str(SCHEMA_VERSION)), ("translation", "APEE"),
+        [("schema_version", str(SCHEMA_VERSION)), ("translation", "LSG1910"),
          ("language", "fr"), ("verse_count", str(verse_count))],
     )
     db.commit()

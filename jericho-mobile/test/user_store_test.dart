@@ -51,4 +51,17 @@ void main() {
     c.read(favoritesProvider.notifier).toggle([v1, v2]); // v2 manquant → tout ajouter
     expect(c.read(favoritesProvider), {v1, v2});
   });
+
+  test('changement de traduction : surlignages, notes et favoris suivent les nouveaux numéros', () {
+    final store = UserStore.inMemory();
+    const old46 = (bookId: 19, chapter: 46, verse: 1), new46 = (bookId: 19, chapter: 46, verse: 2);
+    const old23 = (bookId: 19, chapter: 23, verse: 1); // inchangé
+    store.setHighlights([old46, old23], 'gold');
+    store.setNote(old46, 'Mon refuge');
+    store.setFavorite(old46, true);
+    store.remapVerses({old46: new46});
+    expect(store.highlights(), {new46: 'gold', old23: 'gold'});
+    expect(store.notes(), {new46: 'Mon refuge'});
+    expect(store.favorites(), {new46});
+  });
 }

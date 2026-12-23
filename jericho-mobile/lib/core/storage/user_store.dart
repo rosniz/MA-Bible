@@ -69,6 +69,48 @@ class UserStore {
 
   static int _now() => DateTime.now().millisecondsSinceEpoch;
 
+  /// Déplace surlignages, notes et favoris vers de nouveaux numéros de versets
+  /// (changement de traduction). Une cible déjà occupée est remplacée.
+  void remapVerses(Map<VerseRef, VerseRef> map) {
+    if (map.isEmpty) return;
+    _db.execute('BEGIN');
+    try {
+      for (final table in const ['highlights', 'notes', 'favorites']) {
+        final rows = _db.select('SELECT * FROM $table');
+        final moving = [
+          for (final r in rows)
+            if (map[(bookId: r['book_id'] as int, chapter: r['chapter'] as int, verse: r['verse'] as int)]
+                case final to?)
+              (row: r, to: to),
+        ];
+        for (final m in moving) {
+          _db.execute('DELETE FROM $table WHERE book_id = ? AND chapter = ? AND verse = ?',
+              [m.row['book_id'], m.row['chapter'], m.row['verse']]);
+        }
+        for (final m in moving) {
+          final cols = rows.columnNames;
+          final values = [
+            for (final c in cols)
+              switch (c) {
+                'book_id' => m.to.bookId,
+                'chapter' => m.to.chapter,
+                'verse' => m.to.verse,
+                _ => m.row[c],
+              },
+          ];
+          _db.execute(
+            'INSERT OR REPLACE INTO $table (${cols.join(', ')}) VALUES (${List.filled(cols.length, '?').join(', ')})',
+            values,
+          );
+        }
+      }
+      _db.execute('COMMIT');
+    } catch (_) {
+      _db.execute('ROLLBACK');
+      rethrow;
+    }
+  }
+
   // ── Réglages ────────────────────────────────────────────────────────────
 
   String? getSetting(String key) {

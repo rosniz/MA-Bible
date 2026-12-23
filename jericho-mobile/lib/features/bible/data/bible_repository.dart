@@ -15,7 +15,9 @@ import 'bible_models.dart';
 class BibleRepository {
   BibleRepository._(this._db, this._books);
 
-  static const _asset = 'assets/bible/bible_fr_apee.db';
+  /// Louis Segond 1910 (domaine public), construite par tool/build_bible_db.py.
+  static const _asset = 'assets/bible/bible_fr_lsg1910.db';
+  static const translation = 'LSG1910';
   static const _dbVersion = 1;
 
   final Database _db;
@@ -27,7 +29,7 @@ class BibleRepository {
 
   static Future<BibleRepository> open() async {
     final dir = await getApplicationSupportDirectory();
-    final file = File(p.join(dir.path, 'bible_fr_apee_v$_dbVersion.db'));
+    final file = File(p.join(dir.path, 'bible_fr_lsg1910_v$_dbVersion.db'));
     if (!file.existsSync()) {
       final data = await rootBundle.load(_asset);
       final tmp = File('${file.path}.tmp');
@@ -36,7 +38,8 @@ class BibleRepository {
       // Nettoie les anciennes versions de la base.
       for (final old in dir.listSync().whereType<File>()) {
         final name = p.basename(old.path);
-        if (name.startsWith('bible_fr_apee_v') && old.path != file.path) old.deleteSync();
+        // Anciennes versions, et l'ancienne traduction (APEE).
+        if (name.startsWith('bible_fr_') && name.endsWith('.db') && old.path != file.path) old.deleteSync();
       }
     }
     final db = sqlite3.open(file.path, mode: OpenMode.readOnly);
@@ -60,6 +63,16 @@ class BibleRepository {
       )
       .map((r) => Verse(bookId: bookId, chapter: chapter, number: r['verse'] as int, text: r['text'] as String))
       .toList(growable: false);
+
+  /// Anciens numéros (Bible APEE) -> numéros Segond, là où ils diffèrent.
+  Map<VerseRef, VerseRef> apeeMap() => {
+        for (final r in _db.select('SELECT book_id, chapter, verse, new_chapter, new_verse FROM apee_map'))
+          (bookId: r['book_id'] as int, chapter: r['chapter'] as int, verse: r['verse'] as int): (
+            bookId: r['book_id'] as int,
+            chapter: r['new_chapter'] as int,
+            verse: r['new_verse'] as int,
+          ),
+      };
 
   Verse? verse(VerseRef ref) {
     final rows = _db.select(

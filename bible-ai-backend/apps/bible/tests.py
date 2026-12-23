@@ -6,7 +6,7 @@ from apps.bible.models import Book, Verse
 
 
 class LoadBibleDataTests(TestCase):
-    """Le chargement du JSON produit les 66 livres avec leurs noms français."""
+    """Le chargement de la Segond 1910 produit les 66 livres avec leurs noms français."""
 
     @classmethod
     def setUpTestData(cls):
@@ -15,7 +15,19 @@ class LoadBibleDataTests(TestCase):
     def test_counts(self):
         self.assertEqual(Book.objects.count(), 66)
         self.assertEqual(Book.objects.filter(testament='OT').count(), 39)
-        self.assertEqual(Verse.objects.count(), 30975)
+        self.assertEqual(Verse.objects.count(), 31170)
+        self.assertEqual(set(Verse.objects.values_list('version', flat=True)), {'LSG1910'})
+        # Segond 1910 : « le monde », et les titres des Psaumes comptent comme verset 1.
+        jn316 = Verse.objects.get(chapter__book__order=43, chapter__number=3, number=16)
+        self.assertIn('tant aimé le monde', jn316.text)
+        ps46 = Verse.objects.get(chapter__book__order=19, chapter__number=46, number=2)
+        self.assertTrue(ps46.text.startswith('Dieu est pour nous un refuge'))
+
+    def test_switches_from_another_translation(self):
+        Verse.objects.update(version='APEE')
+        call_command('load_bible_data', stdout=open('/dev/null', 'w'))
+        self.assertEqual(set(Verse.objects.values_list('version', flat=True)), {'LSG1910'})
+        self.assertEqual(Book.objects.count(), 66)
 
     def test_french_book_names(self):
         names = dict(Book.objects.values_list('order', 'name'))

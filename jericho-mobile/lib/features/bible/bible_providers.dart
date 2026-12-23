@@ -4,7 +4,18 @@ import '../../core/storage/user_store_provider.dart';
 import 'data/bible_models.dart';
 import 'data/bible_repository.dart';
 
-final bibleRepositoryProvider = FutureProvider<BibleRepository>((ref) => BibleRepository.open());
+final bibleRepositoryProvider = FutureProvider<BibleRepository>((ref) async {
+  final repo = await BibleRepository.open();
+  // Passage de l'APEE à la Segond 1910 : surlignages, notes et favoris suivent
+  // les nouveaux numéros de versets (une seule fois).
+  final store = ref.read(userStoreProvider);
+  const key = 'bible.translation';
+  if (store.getSetting(key) != BibleRepository.translation) {
+    store.remapVerses(repo.apeeMap());
+    store.setSetting(key, BibleRepository.translation);
+  }
+  return repo;
+});
 
 final chapterVersesProvider = FutureProvider.family<List<Verse>, ChapterRef>((ref, c) async {
   final repo = await ref.watch(bibleRepositoryProvider.future);
