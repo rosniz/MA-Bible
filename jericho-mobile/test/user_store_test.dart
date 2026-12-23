@@ -10,7 +10,7 @@ void main() {
 
   test('le schéma est créé et versionné', () {
     final store = UserStore.inMemory();
-    expect(store.schemaVersion, 1);
+    expect(store.schemaVersion, 2);
   });
 
   test('les données survivent à un redémarrage de l\'app', () {
@@ -63,5 +63,40 @@ void main() {
     expect(store.highlights(), {new46: 'gold', old23: 'gold'});
     expect(store.notes(), {new46: 'Mon refuge'});
     expect(store.favorites(), {new46});
+  });
+
+  test('les changements sont notés pour le compte, puis oubliés une fois envoyés', () {
+    final store = UserStore.inMemory();
+    store.setHighlights([v1], 'gold');
+    store.setNote(v2, 'Dieu a tant aimé');
+    store.setFavorite(v2, true);
+    store.setFavorite(v2, false);
+    final pending = {for (final c in store.pendingChanges()) (c.kind, c.ref): c.value};
+    expect(pending, {('highlight', v1): 'gold', ('note', v2): 'Dieu a tant aimé', ('favorite', v2): null});
+
+    store.clearSent(store.pendingChanges());
+    expect(store.pendingChanges(), isEmpty);
+    expect(store.allAnnotations().map((c) => c.kind).toSet(), {'highlight', 'note'});
+  });
+
+  test('les changements du compte s\'appliquent sans repartir, sauf si le téléphone est plus récent', () {
+    final store = UserStore.inMemory();
+    store.applyRemote([
+      (kind: 'highlight', ref: v1, value: 'blue', changedAt: 10),
+      (kind: 'favorite', ref: v1, value: '', changedAt: 10),
+      (kind: 'note', ref: v2, value: 'du compte', changedAt: 10),
+    ]);
+    expect(store.highlights(), {v1: 'blue'});
+    expect(store.favorites(), {v1});
+    expect(store.notes(), {v2: 'du compte'});
+    expect(store.pendingChanges(), isEmpty);
+
+    store.setNote(v2, 'écrit sur le téléphone'); // plus récent, pas encore envoyé
+    store.applyRemote([
+      (kind: 'note', ref: v2, value: 'ancien', changedAt: 20),
+      (kind: 'favorite', ref: v1, value: null, changedAt: 20),
+    ]);
+    expect(store.notes(), {v2: 'écrit sur le téléphone'});
+    expect(store.favorites(), isEmpty);
   });
 }

@@ -65,3 +65,65 @@ class LoadBibleDataTests(TestCase):
     def test_books_endpoint_is_public(self):
         response = APIClient().get('/api/v1/bible/books/')
         self.assertEqual(response.status_code, 200)
+
+
+class AnnotationSyncTests(TestCase):
+    """Surlignages, notes et favoris partagés entre deux appareils du même compte."""
+
+    url = '/api/v1/bible/annotations/sync/'
+
+    def setUp(self):
+        from apps.users.models import User
+        self.user = User.objects.create_user(email='sync@example.com', password='Synchro-Mot-42', first_name='Ana')
+        self.phone = APIClient()
+        self.phone.force_authenticate(self.user)
+        self.tablet = APIClient()
+        self.tablet.force_authenticate(self.user)
+
+    def _sync(self, client, since=None, changes=()):
+        r = client.post(self.url, {'since': since, 'changes': list(changes)}, format='json')
+        self.assertEqual(r.status_code, 200, r.content)
+        return r.data
+
+    @staticmethod
+    def _change(kind, verse, value='', deleted=False, at=1000):
+        return {'kind': kind, 'book_id': 43, 'chapter': 3, 'verse': verse, 'value': value,
+                'deleted': deleted, 'changed_at': at}
+
+    def test_changes_reach_other_device(self):
+        first = self._sync(self.tablet)
+        self._sync(self.phone, changes=[
+            self._change('highlight', 16, 'gold'), self._change('note', 16, 'Dieu a tant aimé'),
+            self._change('favorite', 16, 'ignoré'),
+        ])
+        got = self._sync(self.tablet, since=first['cursor'])
+        items = {(i['kind'], i['verse']): i for i in got['items']}
+        self.assertEqual(items[('highlight', 16)]['value'], 'gold')
+        self.assertEqual(items[('note', 16)]['value'], 'Dieu a tant aimé')
+        self.assertEqual(items[('favorite', 16)]['value'], '')
+
+    def test_deletion_propagates_and_first_sync_skips_deleted(self):
+        self._sync(self.phone, changes=[self._change('favorite', 1, at=1000)])
+        cursor = self._sync(self.tablet)['cursor']
+        self._sync(self.phone, changes=[self._change('favorite', 1, deleted=True, at=2000)])
+        got = self._sync(self.tablet, since=cursor)
+        self.assertTrue(got['items'][0]['deleted'])
+        self.assertEqual(self._sync(self.tablet)['items'], [])
+
+    def test_latest_change_wins(self):
+        self._sync(self.phone, changes=[self._change('note', 2, 'récent', at=3000)])
+        self._sync(self.tablet, changes=[self._change('note', 2, 'ancien', at=2000)])
+        got = self._sync(self.tablet)
+        self.assertEqual(got['items'][0]['value'], 'récent')
+
+    def test_users_are_isolated(self):
+        from apps.users.models import User
+        other = APIClient()
+        other.force_authenticate(User.objects.create_user(email='o@example.com', password='Autre-Mot-42', first_name='O'))
+        self._sync(self.phone, changes=[self._change('note', 3, 'privé')])
+        self.assertEqual(self._sync(other)['items'], [])
+
+    def test_requires_auth_and_validates(self):
+        self.assertEqual(APIClient().post(self.url, {}, format='json').status_code, 401)
+        r = self.phone.post(self.url, {'changes': [self._change('bookmark', 1)]}, format='json')
+        self.assertEqual(r.status_code, 400)

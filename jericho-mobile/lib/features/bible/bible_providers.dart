@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/language.dart';
 import '../../core/storage/user_store_provider.dart';
 import 'data/bible_models.dart';
+import '../sync/annotation_sync.dart';
 import 'data/bible_repository.dart';
 
 final bibleRepositoryProvider = FutureProvider<BibleRepository>((ref) async {
@@ -94,15 +95,15 @@ class ReaderTextScale extends Notifier<double> {
 enum HighlightColor { gold, blue, rose, green }
 
 /// Surlignages de l'utilisateur, enregistrés sur le téléphone.
-// TODO(sync) : synchroniser avec l'API quand l'utilisateur est connecté.
+// Chaque changement part aussi vers le compte (annotation_sync.dart).
 final highlightsProvider = NotifierProvider<Highlights, Map<VerseRef, HighlightColor>>(Highlights.new);
 
 class Highlights extends Notifier<Map<VerseRef, HighlightColor>> {
   @override
   Map<VerseRef, HighlightColor> build() => {
-        for (final e in ref.read(userStoreProvider).highlights().entries)
-          e.key: ?HighlightColor.values.asNameMap()[e.value],
-      };
+    for (final e in ref.read(userStoreProvider).highlights().entries)
+      e.key: ?HighlightColor.values.asNameMap()[e.value],
+  };
 
   void set(Iterable<VerseRef> refs, HighlightColor? color) {
     final list = refs.toList();
@@ -112,6 +113,7 @@ class Highlights extends Notifier<Map<VerseRef, HighlightColor>> {
       color == null ? next.remove(r) : next[r] = color;
     }
     state = next;
+    ref.read(annotationSyncProvider.notifier).schedule();
   }
 }
 
@@ -128,6 +130,7 @@ class Notes extends Notifier<Map<VerseRef, String>> {
     final text = body?.trim() ?? '';
     text.isEmpty ? next.remove(verse) : next[verse] = text;
     state = next;
+    ref.read(annotationSyncProvider.notifier).schedule();
   }
 }
 
@@ -147,5 +150,6 @@ class Favorites extends Notifier<Set<VerseRef>> {
       store.setFavorite(v, add);
     }
     state = add ? {...state, ...list} : state.difference(list.toSet());
+    ref.read(annotationSyncProvider.notifier).schedule();
   }
 }

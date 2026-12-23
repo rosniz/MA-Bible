@@ -95,6 +95,11 @@ class BibleRepository {
   /// Une référence notée en numérotation Segond (versets du jour), dans cette traduction.
   VerseRef fromLsg(VerseRef ref) => _fromLsg[ref] ?? ref;
 
+  late final Map<VerseRef, VerseRef> _toLsg = {for (final e in _fromLsg.entries) e.value: e.key};
+
+  /// Numéro Segond d'un verset de la traduction ouverte (celui que garde le compte).
+  VerseRef toLsg(VerseRef ref) => _toLsg[ref] ?? ref;
+
   Verse? verse(VerseRef ref) {
     final rows = _db.select(
       'SELECT text FROM verses WHERE book_id = ? AND chapter = ? AND verse = ?',
