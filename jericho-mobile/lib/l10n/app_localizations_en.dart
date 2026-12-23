@@ -1051,4 +1051,52 @@ class L10nEn extends L10n {
   String stonesToFall(int count) {
     return '$count stones to bring down';
   }
+
+  @override
+  String meditateTopicPrompt(String topic) {
+    return 'Help me meditate on $topic.';
+  }
+
+  @override
+  String get keyVerse => 'Key verse';
+
+  @override
+  String get meditationIdeas => 'Meditation ideas';
+
+  @override
+  String get myMeditations => 'My meditations';
+
+  @override
+  String get guidedTitle => 'Start a guided meditation';
+
+  @override
+  String get guidedSubtitle =>
+      'Let God lead you on a topic that matters to you.';
+
+  @override
+  String get ideaFaith => 'faith';
+
+  @override
+  String get ideaPatience => 'patience';
+
+  @override
+  String get ideaDeliverance => 'deliverance';
+
+  @override
+  String get ideaFamily => 'my family';
+
+  @override
+  String get ideaForgiveness => 'forgiveness';
+
+  @override
+  String get ideaDirection => 'God’s guidance';
+
+  @override
+  String get ideaPeace => 'peace';
+
+  @override
+  String get ideaFear => 'fear';
+
+  @override
+  String get pray => 'Pray';
 }

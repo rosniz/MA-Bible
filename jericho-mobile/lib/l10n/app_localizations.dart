@@ -1911,6 +1911,96 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'{count} pierres à faire tomber'**
   String stonesToFall(int count);
+
+  /// No description provided for @meditateTopicPrompt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide-moi à méditer sur {topic}.'**
+  String meditateTopicPrompt(String topic);
+
+  /// No description provided for @keyVerse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verset clé'**
+  String get keyVerse;
+
+  /// No description provided for @meditationIdeas.
+  ///
+  /// In fr, this message translates to:
+  /// **'Idées de méditation'**
+  String get meditationIdeas;
+
+  /// No description provided for @myMeditations.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes méditations'**
+  String get myMeditations;
+
+  /// No description provided for @guidedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer une méditation guidée'**
+  String get guidedTitle;
+
+  /// No description provided for @guidedSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisse-toi conduire par Dieu sur un sujet qui te concerne.'**
+  String get guidedSubtitle;
+
+  /// No description provided for @ideaFaith.
+  ///
+  /// In fr, this message translates to:
+  /// **'la foi'**
+  String get ideaFaith;
+
+  /// No description provided for @ideaPatience.
+  ///
+  /// In fr, this message translates to:
+  /// **'la patience'**
+  String get ideaPatience;
+
+  /// No description provided for @ideaDeliverance.
+  ///
+  /// In fr, this message translates to:
+  /// **'la délivrance'**
+  String get ideaDeliverance;
+
+  /// No description provided for @ideaFamily.
+  ///
+  /// In fr, this message translates to:
+  /// **'ma famille'**
+  String get ideaFamily;
+
+  /// No description provided for @ideaForgiveness.
+  ///
+  /// In fr, this message translates to:
+  /// **'le pardon'**
+  String get ideaForgiveness;
+
+  /// No description provided for @ideaDirection.
+  ///
+  /// In fr, this message translates to:
+  /// **'la direction de Dieu'**
+  String get ideaDirection;
+
+  /// No description provided for @ideaPeace.
+  ///
+  /// In fr, this message translates to:
+  /// **'la paix'**
+  String get ideaPeace;
+
+  /// No description provided for @ideaFear.
+  ///
+  /// In fr, this message translates to:
+  /// **'la peur'**
+  String get ideaFear;
+
+  /// No description provided for @pray.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prier'**
+  String get pray;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

@@ -73,7 +73,10 @@ class _MicButtonState extends State<MicButton> with SingleTickerProviderStateMix
     await _speech.listen(
       onResult: (r) {
         final text = [if (_before.isNotEmpty) _before, r.recognizedWords].join(' ');
-        widget.controller.value = TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
+        widget.controller.value = TextEditingValue(
+          text: text,
+          selection: TextSelection.collapsed(offset: text.length),
+        );
         if (r.finalResult) _setListening(false);
       },
       listenOptions: SpeechListenOptions(
@@ -98,7 +101,12 @@ class _MicButtonState extends State<MicButton> with SingleTickerProviderStateMix
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             boxShadow: _listening
-                ? [BoxShadow(color: JColors.amber.withValues(alpha: 0.25 + 0.25 * _pulse.value), blurRadius: 8 + 10 * _pulse.value)]
+                ? [
+                    BoxShadow(
+                      color: JColors.amber.withValues(alpha: 0.25 + 0.25 * _pulse.value),
+                      blurRadius: 8 + 10 * _pulse.value,
+                    ),
+                  ]
                 : null,
           ),
           child: child,

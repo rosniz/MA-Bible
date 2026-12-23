@@ -302,5 +302,20 @@
   "chooseDuration": "Choose the length of the battle",
   "chooseDurationHint": "Commit to a season of prayer and perseverance.",
   "confirmCombatTitle": "Ready for battle?",
-  "stonesToFall": "{count} stones to bring down"
+  "stonesToFall": "{count} stones to bring down",
+  "meditateTopicPrompt": "Help me meditate on {topic}.",
+  "keyVerse": "Key verse",
+  "meditationIdeas": "Meditation ideas",
+  "myMeditations": "My meditations",
+  "guidedTitle": "Start a guided meditation",
+  "guidedSubtitle": "Let God lead you on a topic that matters to you.",
+  "ideaFaith": "faith",
+  "ideaPatience": "patience",
+  "ideaDeliverance": "deliverance",
+  "ideaFamily": "my family",
+  "ideaForgiveness": "forgiveness",
+  "ideaDirection": "God’s guidance",
+  "ideaPeace": "peace",
+  "ideaFear": "fear",
+  "pray": "Pray"
 }

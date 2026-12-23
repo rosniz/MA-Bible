@@ -1060,4 +1060,52 @@ class L10nFr extends L10n {
   String stonesToFall(int count) {
     return '$count pierres à faire tomber';
   }
+
+  @override
+  String meditateTopicPrompt(String topic) {
+    return 'Aide-moi à méditer sur $topic.';
+  }
+
+  @override
+  String get keyVerse => 'Verset clé';
+
+  @override
+  String get meditationIdeas => 'Idées de méditation';
+
+  @override
+  String get myMeditations => 'Mes méditations';
+
+  @override
+  String get guidedTitle => 'Commencer une méditation guidée';
+
+  @override
+  String get guidedSubtitle =>
+      'Laisse-toi conduire par Dieu sur un sujet qui te concerne.';
+
+  @override
+  String get ideaFaith => 'la foi';
+
+  @override
+  String get ideaPatience => 'la patience';
+
+  @override
+  String get ideaDeliverance => 'la délivrance';
+
+  @override
+  String get ideaFamily => 'ma famille';
+
+  @override
+  String get ideaForgiveness => 'le pardon';
+
+  @override
+  String get ideaDirection => 'la direction de Dieu';
+
+  @override
+  String get ideaPeace => 'la paix';
+
+  @override
+  String get ideaFear => 'la peur';
+
+  @override
+  String get pray => 'Prier';
 }

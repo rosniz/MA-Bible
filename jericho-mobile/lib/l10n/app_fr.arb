@@ -491,5 +491,27 @@
         "type": "int"
       }
     }
-  }
+  },
+  "meditateTopicPrompt": "Aide-moi à méditer sur {topic}.",
+  "keyVerse": "Verset clé",
+  "meditationIdeas": "Idées de méditation",
+  "myMeditations": "Mes méditations",
+  "guidedTitle": "Commencer une méditation guidée",
+  "guidedSubtitle": "Laisse-toi conduire par Dieu sur un sujet qui te concerne.",
+  "ideaFaith": "la foi",
+  "ideaPatience": "la patience",
+  "ideaDeliverance": "la délivrance",
+  "ideaFamily": "ma famille",
+  "ideaForgiveness": "le pardon",
+  "ideaDirection": "la direction de Dieu",
+  "ideaPeace": "la paix",
+  "ideaFear": "la peur",
+  "@meditateTopicPrompt": {
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "pray": "Prier"
 }

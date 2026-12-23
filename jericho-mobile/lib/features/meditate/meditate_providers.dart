@@ -25,8 +25,9 @@ final deviceIdProvider = Provider<String>((ref) {
 });
 
 /// Méditation sans compte.
-final guestMeditationProvider =
-    Provider<GuestMeditation>((ref) => GuestMeditation(ref.watch(apiClientProvider), ref.watch(deviceIdProvider)));
+final guestMeditationProvider = Provider<GuestMeditation>(
+  (ref) => GuestMeditation(ref.watch(apiClientProvider), ref.watch(deviceIdProvider)),
+);
 
 /// Les méditations récentes (vide sans compte).
 final meditationsProvider = FutureProvider<List<MeditationSummary>>((ref) async {

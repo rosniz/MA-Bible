@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/api/api_client.dart';
 import '../../../core/theme.dart';
+import '../../../core/widgets/dawn_scene.dart';
+import '../../onboarding/onboarding_screens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../bible/bible_providers.dart';
 import '../../combats/combat_providers.dart';
@@ -50,6 +52,12 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
     _id = widget.sessionId;
     if (_id != null) _load();
     _input.addListener(() => setState(() {}));
+    // Sujet choisi depuis l'onglet Méditer : la conversation démarre seule.
+    if (_id == null && widget.start.topic != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _send(L10n.of(context).meditateTopicPrompt(widget.start.topic!));
+      });
+    }
   }
 
   @override
@@ -86,10 +94,14 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
   }
 
   void _toBottom() => WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_scroll.hasClients) {
-          _scroll.animateTo(_scroll.position.maxScrollExtent, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
-        }
-      });
+    if (_scroll.hasClients) {
+      _scroll.animateTo(
+        _scroll.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
+  });
 
   Future<void> _send([String? preset]) async {
     final text = (preset ?? _input.text).trim();
@@ -103,13 +115,15 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
     _toBottom();
     try {
       if (_guest) {
-        final r = await ref.read(guestMeditationProvider).send(
-          widget.start,
-          text,
-          _messages,
-          profile: (ref.read(userProfileProvider) ?? UserProfile.adult).name,
-          language: Localizations.localeOf(context).languageCode == 'en' ? 'en' : 'fr',
-        );
+        final r = await ref
+            .read(guestMeditationProvider)
+            .send(
+              widget.start,
+              text,
+              _messages,
+              profile: (ref.read(userProfileProvider) ?? UserProfile.adult).name,
+              language: Localizations.localeOf(context).languageCode == 'en' ? 'en' : 'fr',
+            );
         _messages.addAll([MeditationMessage(fromGuide: false, text: text), r.reply]);
         if (_title.isEmpty) _title = r.title;
         _passage ??= r.passage;
@@ -187,12 +201,17 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
     final l10n = L10n.of(context);
     final suggestions = _pending != null
         ? const <String>[]
-        : (_messages.isEmpty ? _starters(l10n) : (_messages.last.fromGuide ? _messages.last.suggestions : const <String>[]));
+        : (_messages.isEmpty
+              ? _starters(l10n)
+              : (_messages.last.fromGuide ? _messages.last.suggestions : const <String>[]));
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_title.isEmpty ? l10n.newMeditation : _title,
-            overflow: TextOverflow.ellipsis, style: inter(16, weight: FontWeight.w600)),
+        title: Text(
+          _title.isEmpty ? l10n.newMeditation : _title,
+          overflow: TextOverflow.ellipsis,
+          style: inter(16, weight: FontWeight.w600),
+        ),
         actions: [
           if (_id != null)
             PopupMenuButton<String>(
@@ -218,16 +237,18 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
                       if (_guest && !_limitReached)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 16),
-                          child: Row(children: [
-                            const Icon(Icons.person_outline_rounded, size: 16, color: JColors.amber),
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                _remaining == null ? l10n.guestBannerStart : l10n.guestBanner(_remaining!),
-                                style: inter(12, color: JColors.amber),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.person_outline_rounded, size: 16, color: JColors.amber),
+                              const SizedBox(width: 6),
+                              Expanded(
+                                child: Text(
+                                  _remaining == null ? l10n.guestBannerStart : l10n.guestBanner(_remaining!),
+                                  style: inter(12, color: JColors.amber),
+                                ),
                               ),
-                            ),
-                          ]),
+                            ],
+                          ),
                         ),
                       if (_messages.isEmpty && _pending == null)
                         Padding(
@@ -235,19 +256,20 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
                           child: Text(l10n.meditateHeroTitle, style: fraunces(24, height: 1.25)),
                         ),
                       for (final m in _messages) m.fromGuide ? _GuideMessage(message: m) : _UserMessage(text: m.text),
-                      if (_pending != null) ...[
-                        _UserMessage(text: _pending!),
-                        const _Thinking(),
-                      ],
+                      if (_pending != null) ...[_UserMessage(text: _pending!), const _Thinking()],
                       if (_limitReached) const _GuestLimitCard(),
                       if (_error != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
-                          child: Row(children: [
-                            Icon(Icons.error_outline_rounded, size: 18, color: Theme.of(context).colorScheme.error),
-                            const SizedBox(width: 8),
-                            Expanded(child: Text(_error!, style: inter(14, color: Theme.of(context).colorScheme.error))),
-                          ]),
+                          child: Row(
+                            children: [
+                              Icon(Icons.error_outline_rounded, size: 18, color: Theme.of(context).colorScheme.error),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(_error!, style: inter(14, color: Theme.of(context).colorScheme.error)),
+                              ),
+                            ],
+                          ),
                         ),
                     ],
                   ),
@@ -290,7 +312,8 @@ class _ContextCard extends ConsumerWidget {
       text = passage!.text;
       reference = '${repo?.book(passage!.bookId).name(locale) ?? ''} ${passage!.chapter}:${passage!.span}';
     } else if (start.hasPassage) {
-      final verses = ref.watch(chapterVersesProvider((bookId: start.bookId!, chapter: start.chapter!))).value ?? const [];
+      final verses =
+          ref.watch(chapterVersesProvider((bookId: start.bookId!, chapter: start.chapter!))).value ?? const [];
       final end = start.verseEnd ?? start.verseStart!;
       final picked = verses.where((v) => v.number >= start.verseStart! && v.number <= end).toList();
       text = picked.map((v) => v.text).join(' ');
@@ -311,16 +334,21 @@ class _ContextCard extends ConsumerWidget {
         border: Border.all(color: JColors.border),
       ),
       child: text != null
-          ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('« $text »', style: fraunces(18, weight: FontWeight.w500, height: 1.5)),
-              const SizedBox(height: 10),
-              Text(reference ?? '', style: inter(13, color: JColors.textMuted)),
-            ])
-          : Row(children: [
-              Icon(combat!.category.icon, color: JColors.amber, size: 20),
-              const SizedBox(width: 12),
-              Expanded(child: Text(combat.title, style: fraunces(18, height: 1.3))),
-            ]),
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('« $text »', style: fraunces(18, weight: FontWeight.w500, height: 1.5)),
+                const SizedBox(height: 10),
+                Text(reference ?? '', style: inter(13, color: JColors.textMuted)),
+              ],
+            )
+          : Row(
+              children: [
+                Icon(combat!.category.icon, color: JColors.amber, size: 20),
+                const SizedBox(width: 12),
+                Expanded(child: Text(combat.title, style: fraunces(18, height: 1.3))),
+              ],
+            ),
     );
   }
 }
@@ -334,46 +362,76 @@ class _GuideMessage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = Localizations.localeOf(context);
     final repo = ref.watch(bibleRepositoryProvider).value;
+    final l10n = L10n.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20, right: 12),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          const Icon(Icons.auto_awesome_rounded, size: 14, color: JColors.amber),
-          const SizedBox(width: 6),
-          Text(L10n.of(context).appName, style: inter(12, weight: FontWeight.w600, color: JColors.amber, letterSpacing: 0.6)),
-        ]),
-        const SizedBox(height: 8),
-        SelectableText(message.text, style: fraunces(17, weight: FontWeight.w400, height: 1.6)),
-        for (final v in message.verses)
-          Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Material(
-              color: JColors.amberSurface,
-              borderRadius: BorderRadius.circular(14),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () {
-                  ref.read(readerPositionProvider.notifier).open(v.bookId, v.chapter);
-                  context.go('/bible/read');
-                },
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(v.text, style: inter(14, height: 1.5)),
-                    const SizedBox(height: 6),
-                    Row(children: [
-                      Expanded(
-                        child: Text('${repo?.book(v.bookId).name(locale) ?? ''} ${v.chapter}:${v.span}',
-                            style: inter(12, weight: FontWeight.w600, color: JColors.amber)),
-                      ),
-                      const Icon(Icons.menu_book_outlined, size: 16, color: JColors.amber),
-                    ]),
-                  ]),
+      padding: const EdgeInsets.only(bottom: 18, right: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            padding: const EdgeInsets.all(4),
+            decoration: const BoxDecoration(color: JColors.surfaceHigh, shape: BoxShape.circle),
+            child: const JerichoMark(size: 26),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+              decoration: BoxDecoration(
+                color: JColors.surface,
+                border: Border.all(color: JColors.border),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(4),
+                  topRight: Radius.circular(18),
+                  bottomLeft: Radius.circular(18),
+                  bottomRight: Radius.circular(18),
                 ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SelectableText(message.text, style: inter(15, height: 1.55)),
+                  for (final v in message.verses)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: DawnCard(
+                        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+                        onTap: () {
+                          ref.read(readerPositionProvider.notifier).open(v.bookId, v.chapter);
+                          context.go('/bible/read');
+                        },
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(Icons.menu_book_outlined, size: 16, color: JColors.amber),
+                                const SizedBox(width: 6),
+                                Text(
+                                  l10n.keyVerse.toUpperCase(),
+                                  style: inter(11, weight: FontWeight.w700, letterSpacing: 1.4, color: JColors.amber),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                            Text('« ${v.text} »', style: fraunces(17, weight: FontWeight.w600, height: 1.35)),
+                            const SizedBox(height: 8),
+                            Text(
+                              '${repo?.book(v.bookId).name(locale) ?? ''} ${v.chapter}:${v.span}',
+                              style: inter(13, color: JColors.textMuted),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
           ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -385,23 +443,24 @@ class _UserMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Align(
-        alignment: Alignment.centerRight,
-        child: Container(
-          constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.78),
-          margin: const EdgeInsets.only(bottom: 20),
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          decoration: const BoxDecoration(
-            color: JColors.surfaceHigh,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(18),
-              topRight: Radius.circular(18),
-              bottomLeft: Radius.circular(18),
-              bottomRight: Radius.circular(4),
-            ),
-          ),
-          child: Text(text, style: inter(15, height: 1.45)),
+    alignment: Alignment.centerRight,
+    child: Container(
+      constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.78),
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      decoration: BoxDecoration(
+        color: JColors.amberSurface,
+        border: Border.all(color: JColors.amberBorder),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(18),
+          topRight: Radius.circular(18),
+          bottomLeft: Radius.circular(18),
+          bottomRight: Radius.circular(4),
         ),
-      );
+      ),
+      child: Text(text, style: inter(15, height: 1.45)),
+    ),
+  );
 }
 
 class _Thinking extends StatelessWidget {
@@ -409,13 +468,15 @@ class _Thinking extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Row(children: [
-          const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-          const SizedBox(width: 12),
-          Text(L10n.of(context).guideThinking, style: inter(14, color: JColors.textMuted)),
-        ]),
-      );
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Row(
+      children: [
+        const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+        const SizedBox(width: 12),
+        Text(L10n.of(context).guideThinking, style: inter(14, color: JColors.textMuted)),
+      ],
+    ),
+  );
 }
 
 class _InputBar extends StatelessWidget {
@@ -433,31 +494,40 @@ class _InputBar extends StatelessWidget {
       top: false,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          MicButton(controller: controller),
-          const SizedBox(width: 8),
-          Expanded(
-            child: TextField(
-              controller: controller,
-              minLines: 1,
-              maxLines: 5,
-              maxLength: 2000,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(
-                hintText: l10n.messageHint,
-                counterText: '',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: JColors.border)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: JColors.border)),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            MicButton(controller: controller),
+            const SizedBox(width: 8),
+            Expanded(
+              child: TextField(
+                controller: controller,
+                minLines: 1,
+                maxLines: 5,
+                maxLength: 2000,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  hintText: l10n.messageHint,
+                  counterText: '',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(24),
+                    borderSide: const BorderSide(color: JColors.border),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(24),
+                    borderSide: const BorderSide(color: JColors.border),
+                  ),
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 8),
-          IconButton.filled(
-            tooltip: l10n.send,
-            onPressed: canSend ? onSend : null,
-            icon: const Icon(Icons.arrow_upward_rounded),
-          ),
-        ]),
+            const SizedBox(width: 8),
+            IconButton.filled(
+              tooltip: l10n.send,
+              onPressed: canSend ? onSend : null,
+              icon: const Icon(Icons.arrow_upward_rounded),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -478,17 +548,19 @@ class _GuestLimitCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: JColors.amberBorder),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const Icon(Icons.auto_awesome_rounded, color: JColors.amber),
-        const SizedBox(height: 10),
-        Text(l10n.guestLimitTitle, style: fraunces(20, height: 1.3)),
-        const SizedBox(height: 8),
-        Text(l10n.guestLimitBody, style: inter(14, color: JColors.textMuted, height: 1.5)),
-        const SizedBox(height: 16),
-        FilledButton(onPressed: () => context.push('/welcome/account'), child: Text(l10n.createAccount)),
-        TextButton(onPressed: () => context.push('/welcome/account?mode=login'), child: Text(l10n.login)),
-      ]),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Icon(Icons.auto_awesome_rounded, color: JColors.amber),
+          const SizedBox(height: 10),
+          Text(l10n.guestLimitTitle, style: fraunces(20, height: 1.3)),
+          const SizedBox(height: 8),
+          Text(l10n.guestLimitBody, style: inter(14, color: JColors.textMuted, height: 1.5)),
+          const SizedBox(height: 16),
+          FilledButton(onPressed: () => context.push('/welcome/account'), child: Text(l10n.createAccount)),
+          TextButton(onPressed: () => context.push('/welcome/account?mode=login'), child: Text(l10n.login)),
+        ],
+      ),
     );
   }
 }
-

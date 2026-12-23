@@ -13,6 +13,7 @@ import '../bible/data/bible_repository.dart';
 import 'daily_verse.dart';
 import 'daily_verses.dart';
 import '../combats/combat_providers.dart';
+import '../combats/data/combat_models.dart';
 import '../combats/presentation/combats_screen.dart';
 import '../plans/data/reading_plans.dart';
 import '../plans/plan_providers.dart';
@@ -69,7 +70,7 @@ class TodayScreen extends ConsumerWidget {
           children: [
             DawnHeader(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 28, 20, 26),
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -78,11 +79,11 @@ class TodayScreen extends ConsumerWidget {
                       style: inter(12, weight: FontWeight.w600, letterSpacing: 1.6, color: JColors.amber),
                     ),
                     const SizedBox(height: 8),
-                    Text(greeting, style: fraunces(30, height: 1.15)),
+                    Text(greeting, style: fraunces(26, height: 1.15)),
                     const SizedBox(height: 8),
                     FractionallySizedBox(
                       widthFactor: 0.72,
-                      child: Text(l10n.todayBlessing, style: inter(14, color: JColors.textMuted, height: 1.45)),
+                      child: Text(l10n.todayBlessing, style: inter(13, color: JColors.textMuted, height: 1.4)),
                     ),
                   ],
                 ),
@@ -94,22 +95,14 @@ class TodayScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 4),
-                  if (combat != null) ...[
-                    Text(
-                      l10n.myCombat.toUpperCase(),
-                      style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.textMuted),
-                    ),
-                    const SizedBox(height: 10),
-                    CombatCard(combat: combat, compact: true),
-                    const SizedBox(height: 16),
-                  ],
+                  if (combat != null) ...[_TodayCombatCard(combat: combat), const SizedBox(height: 12)],
                   const _VerseOfTheDayCard(),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   const _ContinueReadingCard(),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 10),
                   const _PlanCard(),
                   if (combat == null) ...[
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 10),
                     _TeaserCard(
                       icon: Icons.fort_rounded,
                       title: l10n.navCombats,
@@ -121,6 +114,83 @@ class TodayScreen extends ConsumerWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// « Mon combat en cours », version courte : titre, jour, mini-muraille et Prier.
+class _TodayCombatCard extends StatelessWidget {
+  const _TodayCombatCard({required this.combat});
+
+  final Combat combat;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final c = combat;
+    return Material(
+      color: JColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: JColors.border),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => context.push('/combat/${c.id}'),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 14, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(c.category.icon, size: 18, color: JColors.amber),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l10n.myCombat,
+                      style: inter(13, weight: FontWeight.w600, color: JColors.textMuted),
+                    ),
+                  ),
+                  Text(l10n.dayOf(c.currentDay, c.durationDays), style: inter(12, color: JColors.textMuted)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(c.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: fraunces(19, height: 1.2)),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: MiniWall(stones: c.durationDays, fallen: c.daysCompleted, height: 20),
+                  ),
+                  const SizedBox(width: 12),
+                  if (c.todayDone)
+                    Row(
+                      children: [
+                        const Icon(Icons.check_circle_rounded, size: 18, color: JColors.offlineGreen),
+                        const SizedBox(width: 4),
+                        Text(
+                          l10n.done,
+                          style: inter(14, weight: FontWeight.w600, color: JColors.offlineGreen),
+                        ),
+                      ],
+                    )
+                  else
+                    FilledButton.icon(
+                      onPressed: () => context.push('/combat/${c.id}/day/${c.currentDay}'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size(0, 38),
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                      ),
+                      icon: const Icon(Icons.front_hand_outlined, size: 18),
+                      label: Text(l10n.pray),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -143,7 +213,7 @@ class _VerseOfTheDayCard extends ConsumerWidget {
     }
 
     return DawnCard(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -166,12 +236,12 @@ class _VerseOfTheDayCard extends ConsumerWidget {
             child: Text(
               verse == null ? ' ' : '« ${verse.text} »',
               key: ValueKey(verse?.text),
-              style: fraunces(22, weight: FontWeight.w600, height: 1.35),
+              style: fraunces(19, weight: FontWeight.w600, height: 1.35),
             ),
           ),
           const SizedBox(height: 10),
           Text(reference, style: inter(15, color: JColors.textMuted)),
-          const SizedBox(height: 56),
+          const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
@@ -276,21 +346,21 @@ class _TeaserCard extends StatelessWidget {
     child: InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 18, 20, 18),
+        padding: const EdgeInsets.fromLTRB(14, 12, 16, 12),
         child: Row(
           children: [
             Container(
-              width: 48,
-              height: 48,
+              width: 40,
+              height: 40,
               decoration: BoxDecoration(color: JColors.surfaceHigh, borderRadius: BorderRadius.circular(14)),
               child: Icon(icon, color: JColors.amber, size: 22),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: inter(16, weight: FontWeight.w600)),
+                  Text(title, style: inter(15, weight: FontWeight.w600)),
                   const SizedBox(height: 4),
                   Text(body, style: inter(13, color: JColors.textMuted, height: 1.4)),
                 ],
@@ -330,7 +400,7 @@ class _ActionTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(16),
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 6),
         child: Column(
           children: [
             Icon(icon, size: 24, color: JColors.text),
