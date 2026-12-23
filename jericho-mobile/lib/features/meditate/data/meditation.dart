@@ -120,3 +120,65 @@ class MeditationRepository {
 
   Future<void> delete(int id) => _api.delete<void>('/meditations/$id/');
 }
+
+/// Les méditations gratuites du jour sont utilisées (sans compte).
+class GuestLimitReached implements Exception {
+  const GuestLimitReached();
+}
+
+/// Méditation sans compte : rien n'est gardé sur le serveur ; l'app renvoie les derniers
+/// échanges à chaque message. Quelques messages par jour, puis il faut un compte.
+class GuestMeditation {
+  GuestMeditation(this._api, this.device);
+
+  final Dio _api;
+
+  /// Identifiant anonyme du téléphone (compte les messages gratuits).
+  final String device;
+
+  static const historyLimit = 12;
+
+  Future<({MeditationMessage reply, String title, CombatVerse? passage, int remaining})> send(
+    MeditationStart from,
+    String text,
+    List<MeditationMessage> history, {
+    required String profile,
+    required String language,
+  }) async {
+    final recent = history.length > historyLimit ? history.sublist(history.length - historyLimit) : history;
+    try {
+      final res = await _api.post<Map<String, dynamic>>('/meditations/guest/',
+          options: Options(receiveTimeout: const Duration(seconds: 90)),
+          data: {
+            'device': device,
+            'text': text.trim(),
+            'profile': profile,
+            'language': language,
+            'history': [
+              for (final m in recent) {'role': m.fromGuide ? 'assistant' : 'user', 'text': m.text},
+            ],
+            if (from.hasPassage)
+              'passage': {
+                'book': from.bookId,
+                'chapter': from.chapter,
+                'verse_start': from.verseStart,
+                'verse_end': ?from.verseEnd,
+              },
+          });
+      final d = res.data!;
+      return (
+        reply: MeditationMessage.fromJson({...d, 'role': 'assistant', 'text': d['reply']}),
+        title: (d['title'] as String?) ?? '',
+        passage: d['passage'] == null ? null : CombatVerse.fromJson(d['passage'] as Map<String, dynamic>),
+        remaining: (d['remaining'] as int?) ?? 0,
+      );
+    } on DioException catch (e) {
+      final data = e.response?.data;
+      if (e.response?.statusCode == 429 && data is Map && data['code'] == 'guest_limit') {
+        throw const GuestLimitReached();
+      }
+      rethrow;
+    }
+  }
+}
+

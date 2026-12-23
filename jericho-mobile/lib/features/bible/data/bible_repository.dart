@@ -13,11 +13,16 @@ import 'bible_models.dart';
 /// [_dbVersion] change) elle est copiée dans le dossier de l'app, car SQLite
 /// ne peut pas ouvrir directement un fichier d'asset.
 class BibleRepository {
-  BibleRepository._(this._db, this._books);
+  BibleRepository._(this._db, this._books, this.translation);
 
-  /// Louis Segond 1910 (domaine public), construite par tool/build_bible_db.py.
-  static const _asset = 'assets/bible/bible_fr_lsg1910.db';
-  static const translation = 'LSG1910';
+  /// Une Bible par langue (domaine public), construites par tool/build_bible_db.py.
+  static const _bibles = {
+    'fr': (asset: 'assets/bible/bible_fr_lsg1910.db', file: 'bible_fr_lsg1910', translation: 'LSG1910'),
+    'en': (asset: 'assets/bible/bible_en_web.db', file: 'bible_en_web', translation: 'WEB'),
+  };
+
+  /// Traduction ouverte : LSG1910 (Louis Segond 1910) ou WEB (World English Bible).
+  final String translation;
   static const _dbVersion = 1;
 
   final Database _db;
@@ -27,19 +32,21 @@ class BibleRepository {
 
   Book book(int id) => _books[id - 1];
 
-  static Future<BibleRepository> open() async {
+  static Future<BibleRepository> open([String language = 'fr']) async {
+    final bible = _bibles[language] ?? _bibles['fr']!;
     final dir = await getApplicationSupportDirectory();
-    final file = File(p.join(dir.path, 'bible_fr_lsg1910_v$_dbVersion.db'));
+    final file = File(p.join(dir.path, '${bible.file}_v$_dbVersion.db'));
     if (!file.existsSync()) {
-      final data = await rootBundle.load(_asset);
+      final data = await rootBundle.load(bible.asset);
       final tmp = File('${file.path}.tmp');
       await tmp.writeAsBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
       await tmp.rename(file.path);
       // Nettoie les anciennes versions de la base.
       for (final old in dir.listSync().whereType<File>()) {
         final name = p.basename(old.path);
-        // Anciennes versions, et l'ancienne traduction (APEE).
-        if (name.startsWith('bible_fr_') && name.endsWith('.db') && old.path != file.path) old.deleteSync();
+        // Anciennes versions de cette langue (et l'ancienne traduction française, APEE).
+        final prefix = 'bible_${language == 'en' ? 'en' : 'fr'}_';
+        if (name.startsWith(prefix) && name.endsWith('.db') && old.path != file.path) old.deleteSync();
       }
     }
     final db = sqlite3.open(file.path, mode: OpenMode.readOnly);
@@ -53,7 +60,7 @@ class BibleRepository {
               chapterCount: r['chapter_count'] as int,
             ))
         .toList(growable: false);
-    return BibleRepository._(db, books);
+    return BibleRepository._(db, books, bible.translation);
   }
 
   List<Verse> chapter(int bookId, int chapter) => _db
@@ -64,15 +71,21 @@ class BibleRepository {
       .map((r) => Verse(bookId: bookId, chapter: chapter, number: r['verse'] as int, text: r['text'] as String))
       .toList(growable: false);
 
-  /// Anciens numéros (Bible APEE) -> numéros Segond, là où ils diffèrent.
-  Map<VerseRef, VerseRef> apeeMap() => {
-        for (final r in _db.select('SELECT book_id, chapter, verse, new_chapter, new_verse FROM apee_map'))
+  /// Numéros d'une autre traduction ([source]) -> numéros de celle-ci, là où ils diffèrent.
+  Map<VerseRef, VerseRef> mapFrom(String source) => {
+        for (final r in _db.select(
+            'SELECT book_id, chapter, verse, new_chapter, new_verse FROM verse_map WHERE source = ?', [source]))
           (bookId: r['book_id'] as int, chapter: r['chapter'] as int, verse: r['verse'] as int): (
             bookId: r['book_id'] as int,
             chapter: r['new_chapter'] as int,
             verse: r['new_verse'] as int,
           ),
       };
+
+  late final Map<VerseRef, VerseRef> _fromLsg = translation == 'LSG1910' ? const {} : mapFrom('LSG1910');
+
+  /// Une référence notée en numérotation Segond (versets du jour), dans cette traduction.
+  VerseRef fromLsg(VerseRef ref) => _fromLsg[ref] ?? ref;
 
   Verse? verse(VerseRef ref) {
     final rows = _db.select(

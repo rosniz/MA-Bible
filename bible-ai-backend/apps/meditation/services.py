@@ -76,15 +76,43 @@ RÈGLES
 
 Réponds UNIQUEMENT avec ce JSON :
 {{
-  {'"title": "titre de la méditation, 3 à 6 mots",' if first else ''}
+  {f'"title": "titre de la méditation en {lang}, 3 à 6 mots",' if first else ''}
   "reply": "ta réponse",
   "verses": [{{"book": 43, "chapter": 15, "verse_start": 5, "verse_end": 5}}],
-  "suggestions": ["2 ou 3 relances courtes que la personne pourrait envoyer, à la 1re personne"]
+  "suggestions": ["2 ou 3 relances courtes en {lang} que la personne pourrait envoyer, à la 1re personne"]
 }}"""
 
 
 def _clean(value, limit) -> str:
     return str(value or '').strip()[:limit]
+
+
+def generate(session, history, user_text: str) -> dict:
+    """Demande une réponse au guide. `session` et `history` n'ont besoin que des attributs lus
+    par build_prompt (langue, profil, passage, combat ; rôle et texte des messages).
+
+    Renvoie {'title', 'reply', 'verses', 'suggestions'} ; GuideUnavailable si l'IA échoue.
+    """
+    try:
+        raw = call_model(build_prompt(session, history, user_text))
+        text = _clean(raw.get('reply') if isinstance(raw, dict) else None, 6000)
+        if not text:
+            raise ValueError('réponse vide')
+    except Exception as exc:
+        logger.warning('Méditation %s : le guide n\'a pas répondu (%s)', getattr(session, 'pk', 'invité'), exc)
+        raise GuideUnavailable from exc
+
+    verses = []
+    for v in (raw.get('verses') or [])[:MAX_VERSES_PER_REPLY]:
+        if isinstance(v, dict):
+            resolved = resolve_verse(v.get('book'), v.get('chapter'),
+                                     v.get('verse_start'), v.get('verse_end'), session.language)
+            if resolved:
+                verses.append(resolved)
+    suggestions = [_clean(s, 140) for s in (raw.get('suggestions') or [])[:3]
+                   if isinstance(s, str) and s.strip()]
+    return {'title': _clean(raw.get('title'), 120), 'reply': text, 'verses': verses,
+            'suggestions': suggestions}
 
 
 def reply(session: MeditationSession, user_text: str) -> MeditationMessage:
@@ -93,29 +121,11 @@ def reply(session: MeditationSession, user_text: str) -> MeditationMessage:
     Si l'IA échoue, rien n'est enregistré et GuideUnavailable est levée.
     """
     history = list(session.messages.order_by('-created_at', '-id')[:HISTORY_MESSAGES])[::-1]
-    try:
-        raw = call_model(build_prompt(session, history, user_text))
-        text = _clean(raw.get('reply') if isinstance(raw, dict) else None, 6000)
-        if not text:
-            raise ValueError('réponse vide')
-    except Exception as exc:
-        logger.warning('Méditation %s : le guide n\'a pas répondu (%s)', session.pk, exc)
-        raise GuideUnavailable from exc
-
-    verses = []
-    for v in (raw.get('verses') or [])[:MAX_VERSES_PER_REPLY]:
-        if isinstance(v, dict):
-            resolved = resolve_verse(v.get('book'), v.get('chapter'),
-                                     v.get('verse_start'), v.get('verse_end'))
-            if resolved:
-                verses.append(resolved)
-    suggestions = [_clean(s, 140) for s in (raw.get('suggestions') or [])[:3]
-                   if isinstance(s, str) and s.strip()]
-
+    out = generate(session, history, user_text)
     if not session.title:
-        session.title = _clean(raw.get('title'), 120) or _clean(user_text, 60)
+        session.title = out['title'] or _clean(user_text, 60)
     MeditationMessage.objects.create(session=session, role='user', text=user_text)
-    answer = MeditationMessage.objects.create(session=session, role='assistant', text=text,
-                                              verses=verses, suggestions=suggestions)
+    answer = MeditationMessage.objects.create(session=session, role='assistant', text=out['reply'],
+                                              verses=out['verses'], suggestions=out['suggestions'])
     session.save(update_fields=['title', 'updated_at'])
     return answer

@@ -10,6 +10,7 @@ import logging
 from django.db import IntegrityError, transaction
 
 from apps.bible.models import Verse
+from apps.bible.translations import book_name, version_for
 
 from .catalog import CATEGORIES, JERICHO_VERSE, PROFILE_GUIDANCE, category_label, day_phase
 from .models import Combat, CombatDay
@@ -22,8 +23,10 @@ MAX_VERSES = 6
 
 # --- Versets -----------------------------------------------------------------
 
-def resolve_verse(book: int, chapter: int, start: int, end: int | None = None) -> dict | None:
-    """Lit un passage dans la base. Renvoie None si la référence n'existe pas."""
+def resolve_verse(book: int, chapter: int, start: int, end: int | None = None,
+                  language: str | None = 'fr') -> dict | None:
+    """Lit un passage dans la Bible de la langue (Segond en français, WEB en anglais).
+    Renvoie None si la référence n'existe pas."""
     try:
         book, chapter, start = int(book), int(chapter), int(start)
         end = int(end) if end else start
@@ -34,12 +37,12 @@ def resolve_verse(book: int, chapter: int, start: int, end: int | None = None) -
     end = min(end, start + MAX_VERSES - 1)
     verses = list(
         Verse.objects.filter(chapter__book__order=book, chapter__number=chapter,
-                             number__range=(start, end))
+                             number__range=(start, end), version=version_for(language))
         .select_related('chapter__book').order_by('number')
     )
     if not verses:
         return None
-    book_name = verses[0].chapter.book.name
+    book_label = book_name(verses[0].chapter.book, language)
     last = verses[-1].number
     span = f'{start}' if last == start else f'{start}-{last}'
     return {
@@ -47,7 +50,7 @@ def resolve_verse(book: int, chapter: int, start: int, end: int | None = None) -
         'chapter': chapter,
         'verse_start': start,
         'verse_end': last,
-        'reference': f'{book_name} {chapter}:{span}',
+        'reference': f'{book_label} {chapter}:{span}',
         'text': ' '.join(v.text.strip() for v in verses),
     }
 
@@ -136,12 +139,9 @@ def normalize_content(raw: dict, combat: Combat, day_number: int) -> dict:
     verse = None
     if isinstance(v, dict):
         verse = resolve_verse(v.get('book'), v.get('chapter'),
-                              v.get('verse_start'), v.get('verse_end'))
+                              v.get('verse_start'), v.get('verse_end'), combat.language)
     if verse is None:
-        verse = resolve_verse(*anchor_verse(combat, day_number))
-    elif combat.language == 'en' and _clean_text(v.get('text')):
-        # La base ne contient que le texte français : texte anglais fourni par le modèle.
-        verse = {**verse, 'text': _clean_text(v.get('text'), 2000)}
+        verse = resolve_verse(*anchor_verse(combat, day_number), language=combat.language)
 
     return {
         'theme': _clean_text(raw.get('theme'), 120) or category_label(combat.category,
@@ -205,7 +205,7 @@ def fallback_content(combat: Combat, day_number: int) -> dict:
     fmt = lambda s: s.replace('{title}', combat.title)  # noqa: E731
     return {
         'theme': tpl['theme'],
-        'verse': resolve_verse(*anchor_verse(combat, day_number)),
+        'verse': resolve_verse(*anchor_verse(combat, day_number), language=combat.language),
         'meditation': fmt(tpl['meditation']),
         'prayer': {k: fmt(v) for k, v in tpl['prayer'].items()},
         'declaration': tpl['declaration'],

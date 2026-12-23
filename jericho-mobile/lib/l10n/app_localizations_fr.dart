@@ -891,4 +891,40 @@ class L10nFr extends L10n {
   String verseForCombat(String title) {
     return 'Pour ton combat : $title';
   }
+
+  @override
+  String get languageTitle => 'Langue';
+
+  @override
+  String get languageSystem => 'Langue du téléphone';
+
+  @override
+  String get guestTry => 'Essayer sans compte';
+
+  @override
+  String get guestTryHint => '3 messages gratuits par jour, sans inscription.';
+
+  @override
+  String get guestBannerStart =>
+      'Mode invité : 3 messages gratuits aujourd\'hui. Rien n\'est enregistré.';
+
+  @override
+  String guestBanner(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mode invité : encore $count messages gratuits aujourd\'hui.',
+      one: 'Mode invité : encore 1 message gratuit aujourd\'hui.',
+      zero: 'Mode invité : c\'était ton dernier message gratuit aujourd\'hui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get guestLimitTitle =>
+      'Tes méditations gratuites du jour sont utilisées';
+
+  @override
+  String get guestLimitBody =>
+      'Crée un compte gratuit pour continuer à méditer, garder tes méditations et lancer tes combats. Sinon, reviens demain.';
 }

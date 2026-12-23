@@ -62,7 +62,7 @@ class Verse(models.Model):
     text = models.TextField('texte')
     
     # Version de la Bible (LSG par défaut)
-    version = models.CharField('version', max_length=10, default='LSG')
+    version = models.CharField('version', max_length=10, default='LSG1910')
     
     class Meta:
         verbose_name = 'verset'

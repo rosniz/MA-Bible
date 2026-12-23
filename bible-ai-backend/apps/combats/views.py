@@ -73,7 +73,8 @@ class CombatViewSet(mixins.ListModelMixin, mixins.CreateModelMixin,
         source = 'day'
         if not verse or not verse.get('text'):
             source = 'anchor'
-            verse = resolve_verse(*anchor_verse(combat, n)) or resolve_verse(*JERICHO_VERSE)
+            verse = (resolve_verse(*anchor_verse(combat, n), language=combat.language)
+                     or resolve_verse(*JERICHO_VERSE, language=combat.language))
         if verse is None:
             return Response(status=status.HTTP_204_NO_CONTENT)
         return Response({

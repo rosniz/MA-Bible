@@ -408,5 +408,20 @@
         "type": "String"
       }
     }
-  }
+  },
+  "languageTitle": "Langue",
+  "languageSystem": "Langue du téléphone",
+  "guestTry": "Essayer sans compte",
+  "guestTryHint": "3 messages gratuits par jour, sans inscription.",
+  "guestBannerStart": "Mode invité : 3 messages gratuits aujourd'hui. Rien n'est enregistré.",
+  "guestBanner": "{count, plural, =0{Mode invité : c'était ton dernier message gratuit aujourd'hui.} =1{Mode invité : encore 1 message gratuit aujourd'hui.} other{Mode invité : encore {count} messages gratuits aujourd'hui.}}",
+  "@guestBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guestLimitTitle": "Tes méditations gratuites du jour sont utilisées",
+  "guestLimitBody": "Crée un compte gratuit pour continuer à méditer, garder tes méditations et lancer tes combats. Sinon, reviens demain."
 }

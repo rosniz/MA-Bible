@@ -37,6 +37,11 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
   String? _error;
   bool _loading = false;
 
+  // Sans compte : conversation gardée ici seulement, quelques messages gratuits par jour.
+  late final bool _guest = ref.read(meditationRepositoryProvider) == null;
+  int? _remaining;
+  bool _limitReached = false;
+
   MeditationRepository get _repo => ref.read(meditationRepositoryProvider)!;
 
   @override
@@ -97,6 +102,22 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
     });
     _toBottom();
     try {
+      if (_guest) {
+        final r = await ref.read(guestMeditationProvider).send(
+          widget.start,
+          text,
+          _messages,
+          profile: (ref.read(userProfileProvider) ?? UserProfile.adult).name,
+          language: Localizations.localeOf(context).languageCode == 'en' ? 'en' : 'fr',
+        );
+        _messages.addAll([MeditationMessage(fromGuide: false, text: text), r.reply]);
+        if (_title.isEmpty) _title = r.title;
+        _passage ??= r.passage;
+        _remaining = r.remaining;
+        if (mounted) setState(() => _pending = null);
+        _toBottom();
+        return;
+      }
       if (_id == null) {
         final s = await _repo.start(
           widget.start,
@@ -115,6 +136,13 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
       }
       ref.invalidate(meditationsProvider);
       if (mounted) setState(() => _pending = null);
+    } on GuestLimitReached {
+      if (!mounted) return;
+      setState(() {
+        _limitReached = true;
+        _remaining = 0;
+        _pending = null;
+      });
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -187,6 +215,20 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
                         padding: const EdgeInsets.only(top: 4, bottom: 16),
                         child: Text(l10n.aiDisclaimer, style: inter(12, color: JColors.textMuted)),
                       ),
+                      if (_guest && !_limitReached)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: Row(children: [
+                            const Icon(Icons.person_outline_rounded, size: 16, color: JColors.amber),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                _remaining == null ? l10n.guestBannerStart : l10n.guestBanner(_remaining!),
+                                style: inter(12, color: JColors.amber),
+                              ),
+                            ),
+                          ]),
+                        ),
                       if (_messages.isEmpty && _pending == null)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 16),
@@ -197,6 +239,7 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
                         _UserMessage(text: _pending!),
                         const _Thinking(),
                       ],
+                      if (_limitReached) const _GuestLimitCard(),
                       if (_error != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),
@@ -209,7 +252,7 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
                     ],
                   ),
           ),
-          if (suggestions.isNotEmpty)
+          if (suggestions.isNotEmpty && !_limitReached)
             SizedBox(
               height: 44,
               child: ListView.separated(
@@ -223,7 +266,7 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
                 ),
               ),
             ),
-          _InputBar(controller: _input, busy: _pending != null, onSend: _send),
+          if (!_limitReached) _InputBar(controller: _input, busy: _pending != null, onSend: _send),
         ],
       ),
     );
@@ -419,3 +462,33 @@ class _InputBar extends StatelessWidget {
     );
   }
 }
+
+/// Fin des messages gratuits : créer un compte pour continuer.
+class _GuestLimitCard extends StatelessWidget {
+  const _GuestLimitCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: JColors.amberSurface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: JColors.amberBorder),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        const Icon(Icons.auto_awesome_rounded, color: JColors.amber),
+        const SizedBox(height: 10),
+        Text(l10n.guestLimitTitle, style: fraunces(20, height: 1.3)),
+        const SizedBox(height: 8),
+        Text(l10n.guestLimitBody, style: inter(14, color: JColors.textMuted, height: 1.5)),
+        const SizedBox(height: 16),
+        FilledButton(onPressed: () => context.push('/welcome/account'), child: Text(l10n.createAccount)),
+        TextButton(onPressed: () => context.push('/welcome/account?mode=login'), child: Text(l10n.login)),
+      ]),
+    );
+  }
+}
+

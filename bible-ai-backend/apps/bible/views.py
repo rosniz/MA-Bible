@@ -9,6 +9,7 @@ from django.db.models import Q
 from drf_spectacular.utils import extend_schema, OpenApiParameter
 from drf_spectacular.types import OpenApiTypes
 from .models import Book, Chapter, Verse
+from .translations import DEFAULT_VERSION, VERSIONS, version_for
 from .serializers import (
     BookSerializer,
     BookListSerializer,
@@ -16,6 +17,21 @@ from .serializers import (
     ChapterListSerializer,
     VerseSerializer
 )
+
+
+def requested_version(request) -> str:
+    """?version=LSG1910|WEB ou ?lang=fr|en ; Segond par défaut."""
+    version = request.query_params.get('version')
+    if version in VERSIONS:
+        return version
+    lang = request.query_params.get('lang')
+    return version_for(lang) if lang else DEFAULT_VERSION
+
+
+VERSION_PARAMS = [
+    OpenApiParameter('version', OpenApiTypes.STR, description='LSG1910 (défaut) ou WEB'),
+    OpenApiParameter('lang', OpenApiTypes.STR, description='fr ou en (si version absente)'),
+]
 
 
 class BookViewSet(viewsets.ReadOnlyModelViewSet):
@@ -48,6 +64,9 @@ class ChapterViewSet(viewsets.ReadOnlyModelViewSet):
         if self.action == 'list':
             return ChapterListSerializer
         return ChapterSerializer
+
+    def get_serializer_context(self):
+        return {**super().get_serializer_context(), 'version': requested_version(self.request)}
     
     def get_queryset(self):
         queryset = super().get_queryset()
@@ -68,7 +87,7 @@ class ChapterViewSet(viewsets.ReadOnlyModelViewSet):
     def list(self, request, *args, **kwargs):
         return super().list(request, *args, **kwargs)
     
-    @extend_schema(tags=['Bible'], summary="Détails d'un chapitre")
+    @extend_schema(tags=['Bible'], summary="Détails d'un chapitre", parameters=VERSION_PARAMS)
     def retrieve(self, request, *args, **kwargs):
         return super().retrieve(request, *args, **kwargs)
 
@@ -82,7 +101,7 @@ class VerseViewSet(viewsets.ReadOnlyModelViewSet):
     search_fields = ['text']
     
     def get_queryset(self):
-        queryset = super().get_queryset()
+        queryset = super().get_queryset().filter(version=requested_version(self.request))
         
         book_id = self.request.query_params.get('book', None)
         if book_id:
@@ -99,7 +118,8 @@ class VerseViewSet(viewsets.ReadOnlyModelViewSet):
         summary="Liste des versets",
         parameters=[
             OpenApiParameter('book', OpenApiTypes.INT, description='Filtrer par livre'),
-            OpenApiParameter('chapter', OpenApiTypes.INT, description='Filtrer par chapitre')
+            OpenApiParameter('chapter', OpenApiTypes.INT, description='Filtrer par chapitre'),
+            *VERSION_PARAMS,
         ]
     )
     def list(self, request, *args, **kwargs):
@@ -113,7 +133,8 @@ class VerseViewSet(viewsets.ReadOnlyModelViewSet):
         tags=['Bible'],
         summary="Rechercher des versets",
         parameters=[
-            OpenApiParameter('q', OpenApiTypes.STR, required=True, description='Texte à rechercher (min 3 caractères)')
+            OpenApiParameter('q', OpenApiTypes.STR, required=True, description='Texte à rechercher (min 3 caractères)'),
+            *VERSION_PARAMS,
         ]
     )
     @action(detail=False, methods=['get'])
@@ -126,7 +147,7 @@ class VerseViewSet(viewsets.ReadOnlyModelViewSet):
                 'error': 'La recherche doit contenir au moins 3 caractères.'
             }, status=400)
         
-        verses = self.queryset.filter(text__icontains=query)[:50]
+        verses = self.get_queryset().filter(text__icontains=query)[:50]
         serializer = self.get_serializer(verses, many=True)
         
         return Response({

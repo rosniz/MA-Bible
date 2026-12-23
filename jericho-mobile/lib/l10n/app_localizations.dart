@@ -1641,6 +1641,54 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Pour ton combat : {title}'**
   String verseForCombat(String title);
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get languageTitle;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue du téléphone'**
+  String get languageSystem;
+
+  /// No description provided for @guestTry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayer sans compte'**
+  String get guestTry;
+
+  /// No description provided for @guestTryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 messages gratuits par jour, sans inscription.'**
+  String get guestTryHint;
+
+  /// No description provided for @guestBannerStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode invité : 3 messages gratuits aujourd\'hui. Rien n\'est enregistré.'**
+  String get guestBannerStart;
+
+  /// No description provided for @guestBanner.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Mode invité : c\'était ton dernier message gratuit aujourd\'hui.} =1{Mode invité : encore 1 message gratuit aujourd\'hui.} other{Mode invité : encore {count} messages gratuits aujourd\'hui.}}'**
+  String guestBanner(int count);
+
+  /// No description provided for @guestLimitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes méditations gratuites du jour sont utilisées'**
+  String get guestLimitTitle;
+
+  /// No description provided for @guestLimitBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crée un compte gratuit pour continuer à méditer, garder tes méditations et lancer tes combats. Sinon, reviens demain.'**
+  String get guestLimitBody;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

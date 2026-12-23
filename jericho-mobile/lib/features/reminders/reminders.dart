@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:ui' show PlatformDispatcher, Locale;
+import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -8,6 +8,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../core/language.dart';
 import '../../core/router.dart';
 import '../../core/storage/user_store_provider.dart';
 import '../../l10n/app_localizations.dart';
@@ -46,6 +47,7 @@ final reminderServiceProvider = Provider<ReminderService>((ref) => ReminderServi
 final reminderSyncProvider = Provider<void>((ref) {
   final service = ref.read(reminderServiceProvider);
   service.onOpen = (route) => ref.read(routerProvider).push(route);
+  service.strings = () => lookupL10n(ref.read(appLocaleProvider));
 
   void sync() {
     final combats = ref.read(combatsProvider).value;
@@ -59,6 +61,7 @@ final reminderSyncProvider = Provider<void>((ref) {
 
   ref.listen(combatsProvider, (_, _) => sync());
   ref.listen(reminderTimeProvider, (_, _) => sync());
+  ref.listen(appLocaleProvider, (_, _) => sync());
   unawaited(service.init().then((_) => sync()));
 });
 
@@ -110,7 +113,7 @@ class ReminderService {
       for (var i = 0; i < reminderHorizonDays; i++) {
         await _plugin.cancel(id: _firstId + i);
       }
-      final l10n = _l10n();
+      final l10n = strings();
       final details = NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
@@ -138,8 +141,6 @@ class ReminderService {
     }
   }
 
-  static L10n _l10n() {
-    final lang = PlatformDispatcher.instance.locale.languageCode;
-    return lookupL10n(Locale(lang == 'en' ? 'en' : 'fr'));
-  }
+  /// Langue des notifications (réglée par reminderSyncProvider).
+  L10n Function() strings = () => lookupL10n(const Locale('fr'));
 }

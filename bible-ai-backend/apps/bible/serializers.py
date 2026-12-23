@@ -28,8 +28,12 @@ class VerseSerializer(serializers.ModelSerializer):
 class ChapterSerializer(serializers.ModelSerializer):
     """Serializer for chapter with verses."""
     
-    verses = VerseSerializer(many=True, read_only=True)
+    verses = serializers.SerializerMethodField()
     book_name = serializers.CharField(source='book.name', read_only=True)
+
+    def get_verses(self, chapter):
+        version = self.context.get('version', 'LSG1910')
+        return VerseSerializer(chapter.verses.filter(version=version), many=True).data
     
     class Meta:
         model = Chapter

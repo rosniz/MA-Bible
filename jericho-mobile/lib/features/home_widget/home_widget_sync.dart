@@ -1,10 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ui' show Locale, PlatformDispatcher;
+import 'dart:ui' show Locale;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/language.dart';
 import '../../core/router.dart';
 import '../../l10n/app_localizations.dart';
 import '../bible/bible_providers.dart';
@@ -99,8 +100,7 @@ final homeWidgetSyncProvider = Provider<void>((ref) {
     if (bible == null) return;
     final combats = ref.read(combatsProvider);
     if (combats.isLoading && !combats.hasValue) return; // on attend la liste
-    final code = PlatformDispatcher.instance.locale.languageCode == 'en' ? 'en' : 'fr';
-    final locale = Locale(code);
+    final locale = ref.read(appLocaleProvider);
     final data = buildWidgetData(
       now: DateTime.now(),
       bible: bible,
@@ -121,6 +121,7 @@ final homeWidgetSyncProvider = Provider<void>((ref) {
   ref.listen(bibleRepositoryProvider, (_, _) => unawaited(push()));
   ref.listen(combatsProvider, (_, _) => unawaited(push()));
   ref.listen(combatVerseProvider, (_, _) => unawaited(push()));
+  ref.listen(appLocaleProvider, (_, _) => unawaited(push()));
   unawaited(push());
 
   // App lancée en touchant le widget.

@@ -6,7 +6,7 @@ from apps.bible.models import Book, Chapter, Verse
 from apps.combats.models import Combat
 from apps.users.models import User
 
-from .models import MeditationSession
+from .models import GuestUsage, MeditationSession
 from .views import DAILY_MESSAGE_LIMIT
 
 BASE = '/api/v1/meditations/'
@@ -111,3 +111,43 @@ class MeditationApiTests(APITestCase):
         self.assertEqual(self.client.post(f'{BASE}{sid}/messages/', {'text': '3'},
                                           format='json').status_code, 429)
         self.assertGreater(DAILY_MESSAGE_LIMIT, 2)
+
+
+class GuestMeditationTests(APITestCase):
+    URL = '/api/v1/meditations/guest/'
+
+    @classmethod
+    def setUpTestData(cls):
+        jean = Book.objects.create(name='Jean', testament='NT', order=43, abbreviation='jn',
+                                   chapter_count=21)
+        ch = Chapter.objects.create(book=jean, number=15, verse_count=27)
+        Verse.objects.create(chapter=ch, number=5, text='Je suis le cep, vous êtes les sarments.')
+
+    def post(self, device='0123456789abcdef', **kw):
+        return self.client.post(self.URL, {'device': device, 'text': 'Je suis fatigué', **kw}, format='json')
+
+    @patch('apps.meditation.services.call_model', return_value=guide())
+    def test_three_free_messages_then_account(self, _):
+        for remaining in (2, 1, 0):
+            r = self.post(history=[{'role': 'user', 'text': 'Bonjour'}, {'role': 'assistant', 'text': 'Paix'}])
+            self.assertEqual(r.status_code, 200, r.content)
+            self.assertEqual(r.data['remaining'], remaining)
+            self.assertEqual(r.data['verses'][0]['reference'], 'Jean 15:5')
+        r = self.post()
+        self.assertEqual(r.status_code, 429)
+        self.assertEqual(r.data['code'], 'guest_limit')
+        self.assertFalse(MeditationSession.objects.exists())  # rien n'est enregistré
+
+    @patch('apps.meditation.services.call_model', side_effect=RuntimeError('quota'))
+    def test_failure_does_not_consume_quota(self, _):
+        self.assertEqual(self.post().status_code, 503)
+        self.assertEqual(GuestUsage.objects.filter(count__gt=0).count(), 0)
+
+    @patch('apps.meditation.services.call_model', return_value=guide())
+    def test_ip_limit_across_devices(self, _):
+        for i in range(10):
+            self.assertEqual(self.post(device=f'device-{i:012d}').status_code, 200)
+        self.assertEqual(self.post(device='another-device-0000').status_code, 429)
+
+    def test_rejects_bad_device(self):
+        self.assertEqual(self.post(device='x').status_code, 400)

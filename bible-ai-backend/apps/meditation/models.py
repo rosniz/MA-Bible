@@ -42,3 +42,13 @@ class MeditationMessage(models.Model):
 
     class Meta:
         ordering = ['created_at', 'id']
+
+
+class GuestUsage(models.Model):
+    """Messages envoyés au guide sans compte, par jour (clé : téléphone ou adresse IP hachée)."""
+    key = models.CharField(max_length=80)
+    day = models.DateField()
+    count = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['key', 'day'], name='unique_guest_usage')]

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Construit la base SQLite de la Bible embarquée dans l'app (lecture hors ligne).
 
-Source : bible-ai-backend/apps/bible/data/fr_lsg1910.json (Louis Segond 1910, domaine public).
-Sortie : assets/bible/bible_fr_lsg1910.db
+Deux bases, une par langue (textes du domaine public) :
+- assets/bible/bible_fr_lsg1910.db : Louis Segond 1910 (bible-ai-backend/apps/bible/data/fr_lsg1910.json)
+- assets/bible/bible_en_web.db     : World English Bible  (bible-ai-backend/apps/bible/data/en_web.json)
 
-La table apee_map garde la correspondance des anciens numéros (Bible APEE) pour
-déplacer les surlignages, notes et favoris (voir tool/build_apee_map.py).
+La table verse_map donne, pour une autre traduction (source), les numéros correspondants dans
+celle-ci : on s'en sert pour déplacer surlignages, notes et favoris quand la Bible change
+(tool/build_apee_map.py, tool/build_versification_map.py).
 
     python3 tool/build_bible_db.py
 """
@@ -14,9 +16,15 @@ import sqlite3
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT.parent / "bible-ai-backend" / "apps" / "bible" / "data" / "fr_lsg1910.json"
-OUT = ROOT / "assets" / "bible" / "bible_fr_lsg1910.db"
-MAP = ROOT / "tool" / "apee_to_lsg1910.json"
+DATA = ROOT.parent / "bible-ai-backend" / "apps" / "bible" / "data"
+TOOL = ROOT / "tool"
+BIBLES = [
+    # (source JSON, sortie, traduction, langue, {traduction d'origine: fichier de correspondance})
+    (DATA / "fr_lsg1910.json", ROOT / "assets" / "bible" / "bible_fr_lsg1910.db", "LSG1910", "fr",
+     {"APEE": TOOL / "apee_to_lsg1910.json", "WEB": TOOL / "web_to_lsg.json"}),
+    (DATA / "en_web.json", ROOT / "assets" / "bible" / "bible_en_web.db", "WEB", "en",
+     {"LSG1910": TOOL / "lsg_to_web.json"}),
+]
 SCHEMA_VERSION = 1
 
 # Même liste que le backend (load_bible_data.BOOK_NAMES_ORDERED).
@@ -34,7 +42,7 @@ NAMES_FR = [
 ]
 
 
-def main() -> None:
+def build(SRC, OUT, translation, language, maps) -> None:
     books = json.loads(SRC.read_text(encoding="utf-8-sig"))
     assert len(books) == 66, f"66 livres attendus, {len(books)} trouvés"
 
@@ -61,10 +69,11 @@ def main() -> None:
             text TEXT NOT NULL,
             UNIQUE (book_id, chapter, verse)
         );
-        CREATE TABLE apee_map (
+        CREATE TABLE verse_map (
+            source TEXT NOT NULL,
             book_id INTEGER NOT NULL, chapter INTEGER NOT NULL, verse INTEGER NOT NULL,
             new_chapter INTEGER NOT NULL, new_verse INTEGER NOT NULL,
-            PRIMARY KEY (book_id, chapter, verse)
+            PRIMARY KEY (source, book_id, chapter, verse)
         );
         CREATE VIRTUAL TABLE verses_fts USING fts5(
             text, content='verses', content_rowid='id',
@@ -88,18 +97,25 @@ def main() -> None:
             )
             verse_count += len(rows)
 
-    db.executemany("INSERT INTO apee_map VALUES (?, ?, ?, ?, ?)", json.loads(MAP.read_text()))
+    for source, path in maps.items():
+        db.executemany("INSERT INTO verse_map VALUES (?, ?, ?, ?, ?, ?)",
+                       [(source, *row) for row in json.loads(path.read_text())])
     db.execute("INSERT INTO verses_fts(verses_fts) VALUES ('rebuild')")
     db.executemany(
         "INSERT INTO meta VALUES (?, ?)",
-        [("schema_version", str(SCHEMA_VERSION)), ("translation", "LSG1910"),
-         ("language", "fr"), ("verse_count", str(verse_count))],
+        [("schema_version", str(SCHEMA_VERSION)), ("translation", translation),
+         ("language", language), ("verse_count", str(verse_count))],
     )
     db.commit()
     db.execute("VACUUM")
     db.close()
     print(f"✅ {OUT.relative_to(ROOT)} : 66 livres, {verse_count} versets, "
           f"{OUT.stat().st_size / 1e6:.1f} Mo")
+
+
+def main() -> None:
+    for bible in BIBLES:
+        build(*bible)
 
 
 if __name__ == "__main__":

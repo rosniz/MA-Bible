@@ -25,7 +25,7 @@ VerseRef dailyVerseRef(DateTime date) {
 
 /// Verset du jour de la liste, sans réseau.
 DailyVerse? localDailyVerse(BibleRepository bible, DateTime date) {
-  final v = bible.verse(dailyVerseRef(date));
+  final v = bible.verse(bible.fromLsg(dailyVerseRef(date)));
   return v == null
       ? null
       : DailyVerse(bookId: v.bookId, chapter: v.chapter, verseStart: v.number, verseEnd: v.number, text: v.text);

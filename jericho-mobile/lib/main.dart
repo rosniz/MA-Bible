@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +7,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/language.dart';
 import 'core/router.dart';
 import 'core/storage/user_store.dart';
 import 'core/storage/user_store_provider.dart';
@@ -19,7 +22,8 @@ Future<void> main() async {
   // Prière les yeux fermés : lecture en arrière-plan et sur l'écran verrouillé.
   await JustAudioBackground.init(
     androidNotificationChannelId: 'com.visiontech.jericho.prayer',
-    androidNotificationChannelName: 'Prière',
+    androidNotificationChannelName:
+        PlatformDispatcher.instance.locale.languageCode == 'en' ? 'Prayer' : 'Prière',
     androidNotificationOngoing: true,
   );
   final store = await UserStore.open();
@@ -54,9 +58,8 @@ class JerichoApp extends ConsumerWidget {
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
       ],
-      // Langue du téléphone si disponible (fr / en), sinon français.
-      localeResolutionCallback: (locale, supported) =>
-          supported.firstWhere((l) => l.languageCode == locale?.languageCode, orElse: () => const Locale('fr')),
+      // Langue choisie dans « Moi » (par défaut celle du téléphone, sinon français).
+      locale: ref.watch(appLocaleProvider),
     );
   }
 }

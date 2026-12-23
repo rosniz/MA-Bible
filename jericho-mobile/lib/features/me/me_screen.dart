@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/language.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
@@ -93,6 +94,8 @@ class MeScreen extends ConsumerWidget {
                   const Divider(height: 1, indent: 20, endIndent: 20),
                   const ReminderTile(),
                   const Divider(height: 1, indent: 20, endIndent: 20),
+                  const _LanguageTile(),
+                  const Divider(height: 1, indent: 20, endIndent: 20),
                   ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
                     leading: const Icon(Icons.wallpaper_rounded, color: JColors.amber),
@@ -124,6 +127,63 @@ class MeScreen extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Langue de l'app, et donc de la Bible (Segond en français, World English Bible en anglais).
+class _LanguageTile extends ConsumerWidget {
+  const _LanguageTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = L10n.of(context);
+    final choice = ref.watch(appLanguageProvider);
+    String label(AppLanguage l) => switch (l) {
+          AppLanguage.system => l10n.languageSystem,
+          AppLanguage.fr => 'Français',
+          AppLanguage.en => 'English',
+        };
+    final bible = ref.watch(appLocaleProvider).languageCode == 'en' ? 'World English Bible' : 'Louis Segond 1910';
+
+    Future<void> pick() async {
+      final picked = await showModalBottomSheet<AppLanguage>(
+        context: context,
+        backgroundColor: JColors.surface,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+        builder: (ctx) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+                child: Text(l10n.languageTitle, style: fraunces(22)),
+              ),
+              for (final l in AppLanguage.values)
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+                  title: Text(label(l), style: inter(16, weight: FontWeight.w500)),
+                  subtitle: l == AppLanguage.system
+                      ? null
+                      : Text(l == AppLanguage.fr ? 'Bible : Louis Segond 1910' : 'Bible: World English Bible',
+                          style: inter(13, color: JColors.textMuted)),
+                  trailing: l == choice ? const Icon(Icons.check_rounded, color: JColors.amber) : null,
+                  onTap: () => Navigator.pop(ctx, l),
+                ),
+            ]),
+          ),
+        ),
+      );
+      if (picked != null) ref.read(appLanguageProvider.notifier).set(picked);
+    }
+
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+      leading: const Icon(Icons.translate_rounded, color: JColors.amber),
+      title: Text(l10n.languageTitle, style: inter(16, weight: FontWeight.w500)),
+      subtitle: Text('${label(choice)} · $bible', style: inter(13, color: JColors.textMuted)),
+      trailing: const Icon(Icons.chevron_right_rounded, color: JColors.textMuted),
+      onTap: pick,
     );
   }
 }

@@ -257,5 +257,13 @@
   "planMeditate": "Meditate on this passage",
   "planFinished": "Plan completed! May the Word bear fruit in you.",
   "planDayDone": "Day {day} read. Keep going tomorrow!",
-  "verseForCombat": "For your battle: {title}"
+  "verseForCombat": "For your battle: {title}",
+  "languageTitle": "Language",
+  "languageSystem": "Phone language",
+  "guestTry": "Try without an account",
+  "guestTryHint": "3 free messages a day, no sign-up.",
+  "guestBannerStart": "Guest mode: 3 free messages today. Nothing is saved.",
+  "guestBanner": "{count, plural, =0{Guest mode: that was your last free message today.} =1{Guest mode: 1 free message left today.} other{Guest mode: {count} free messages left today.}}",
+  "guestLimitTitle": "You've used today's free meditations",
+  "guestLimitBody": "Create a free account to keep meditating, save your meditations and start your battles. Or come back tomorrow."
 }

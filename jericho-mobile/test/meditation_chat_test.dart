@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jericho/core/storage/user_store.dart';
 import 'package:jericho/core/storage/user_store_provider.dart';
 import 'package:jericho/core/theme.dart';
+import 'package:jericho/features/combats/data/combat_models.dart';
 import 'package:jericho/features/meditate/data/meditation.dart';
 import 'package:jericho/features/meditate/meditate_providers.dart';
 import 'package:jericho/features/meditate/presentation/meditation_chat_screen.dart';
@@ -68,4 +69,63 @@ void main() {
     expect(repo.sent.last, 'Prie avec moi');
     expect(find.text('Amen.'), findsOneWidget);
   });
+
+  testWidgets('Sans compte : messages gratuits, puis invitation à créer un compte', (tester) async {
+    final guest = _FakeGuest();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        userStoreProvider.overrideWithValue(UserStore.inMemory()),
+        meditationRepositoryProvider.overrideWithValue(null),
+        guestMeditationProvider.overrideWithValue(guest),
+      ],
+      child: MaterialApp(
+        theme: buildJerichoTheme(),
+        locale: const Locale('fr'),
+        localizationsDelegates: const [L10n.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+        supportedLocales: L10n.supportedLocales,
+        home: const MeditationChatScreen(),
+      ),
+    ));
+    await tester.pump();
+    tester.takeException();
+    expect(find.textContaining('Mode invité'), findsOneWidget);
+
+    await tester.tap(find.text("J'ai besoin de paix"));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Sa paix garde ton cœur.'), findsOneWidget);
+    expect(find.textContaining('encore 2 messages gratuits'), findsOneWidget);
+
+    await tester.tap(find.text('Prie avec moi'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('Tes méditations gratuites du jour sont utilisées'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+    expect(guest.histories.last.length, 2); // l'échange précédent est renvoyé au guide
+  });
 }
+
+class _FakeGuest extends GuestMeditation {
+  _FakeGuest() : super(Dio(), 'test-device-0000000');
+
+  final histories = <List<MeditationMessage>>[];
+
+  @override
+  Future<({MeditationMessage reply, String title, CombatVerse? passage, int remaining})> send(
+    MeditationStart from,
+    String text,
+    List<MeditationMessage> history, {
+    required String profile,
+    required String language,
+  }) async {
+    histories.add([...history]);
+    if (histories.length > 1) throw const GuestLimitReached();
+    return (
+      reply: const MeditationMessage(fromGuide: true, text: 'Sa paix garde ton cœur.', suggestions: ['Prie avec moi']),
+      title: 'La paix',
+      passage: null,
+      remaining: 2,
+    );
+  }
+}
+
