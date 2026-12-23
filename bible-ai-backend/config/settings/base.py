@@ -139,7 +139,7 @@ REST_FRAMEWORK = {
 }
 
 # Adresse d'expédition des e-mails (code de mot de passe oublié).
-DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='Jéricho <no-reply@visiontech.vision>')
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='Jéricho <contact@visiontechsarl.com>')
 
 # JWT Settings
 from datetime import timedelta

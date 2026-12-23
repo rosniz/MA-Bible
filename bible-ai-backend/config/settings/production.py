@@ -49,13 +49,15 @@ CORS_ALLOWED_HEADERS = [
 # Database
 DATABASES['default']['CONN_MAX_AGE'] = 600
 
-# Email (à configurer selon vos besoins)
+# Email : Zoho Mail (contact@visiontechsarl.com), comme VisionFinance.
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = env('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_HOST = env('EMAIL_HOST', default='smtp.zoho.com')
 EMAIL_PORT = env.int('EMAIL_PORT', default=587)
-EMAIL_USE_TLS = True
+EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', default=True)
+EMAIL_USE_SSL = env.bool('EMAIL_USE_SSL', default=False)
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
+EMAIL_TIMEOUT = 15
 
 # Logging
 LOGGING = {
