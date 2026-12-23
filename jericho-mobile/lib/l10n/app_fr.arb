@@ -549,5 +549,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "previousDay": "Jour précédent",
+  "nextDay": "Jour suivant",
+  "dayCompleted": "Jour accompli",
+  "markCompleted": "Marquer comme complété",
+  "myTodayAction": "Mon action du jour",
+  "readBible": "Lire la Bible",
+  "takeNote": "Prendre une note",
+  "listenPrayer": "Écouter la prière",
+  "shareDay": "Partager ce jour",
+  "stepDone": "Étape faite"
 }

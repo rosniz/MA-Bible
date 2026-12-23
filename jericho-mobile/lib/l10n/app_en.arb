@@ -329,5 +329,15 @@
   "myPath": "My path ({count} days)",
   "showLess": "Show less",
   "startDayN": "Start day {day}",
-  "versesEmpty": "Verses appear as days open."
+  "versesEmpty": "Verses appear as days open.",
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "dayCompleted": "Day completed",
+  "markCompleted": "Mark as completed",
+  "myTodayAction": "My action today",
+  "readBible": "Read the Bible",
+  "takeNote": "Take a note",
+  "listenPrayer": "Listen to the prayer",
+  "shareDay": "Share this day",
+  "stepDone": "Step done"
 }

@@ -1141,4 +1141,34 @@ class L10nEn extends L10n {
 
   @override
   String get versesEmpty => 'Verses appear as days open.';
+
+  @override
+  String get previousDay => 'Previous day';
+
+  @override
+  String get nextDay => 'Next day';
+
+  @override
+  String get dayCompleted => 'Day completed';
+
+  @override
+  String get markCompleted => 'Mark as completed';
+
+  @override
+  String get myTodayAction => 'My action today';
+
+  @override
+  String get readBible => 'Read the Bible';
+
+  @override
+  String get takeNote => 'Take a note';
+
+  @override
+  String get listenPrayer => 'Listen to the prayer';
+
+  @override
+  String get shareDay => 'Share this day';
+
+  @override
+  String get stepDone => 'Step done';
 }

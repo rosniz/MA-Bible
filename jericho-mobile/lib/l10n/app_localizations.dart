@@ -2073,6 +2073,66 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Les versets apparaissent au fil des jours ouverts.'**
   String get versesEmpty;
+
+  /// No description provided for @previousDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour précédent'**
+  String get previousDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour suivant'**
+  String get nextDay;
+
+  /// No description provided for @dayCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour accompli'**
+  String get dayCompleted;
+
+  /// No description provided for @markCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme complété'**
+  String get markCompleted;
+
+  /// No description provided for @myTodayAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon action du jour'**
+  String get myTodayAction;
+
+  /// No description provided for @readBible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire la Bible'**
+  String get readBible;
+
+  /// No description provided for @takeNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre une note'**
+  String get takeNote;
+
+  /// No description provided for @listenPrayer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter la prière'**
+  String get listenPrayer;
+
+  /// No description provided for @shareDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager ce jour'**
+  String get shareDay;
+
+  /// No description provided for @stepDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape faite'**
+  String get stepDone;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

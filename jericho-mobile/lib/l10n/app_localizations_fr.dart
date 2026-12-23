@@ -1151,4 +1151,34 @@ class L10nFr extends L10n {
   @override
   String get versesEmpty =>
       'Les versets apparaissent au fil des jours ouverts.';
+
+  @override
+  String get previousDay => 'Jour précédent';
+
+  @override
+  String get nextDay => 'Jour suivant';
+
+  @override
+  String get dayCompleted => 'Jour accompli';
+
+  @override
+  String get markCompleted => 'Marquer comme complété';
+
+  @override
+  String get myTodayAction => 'Mon action du jour';
+
+  @override
+  String get readBible => 'Lire la Bible';
+
+  @override
+  String get takeNote => 'Prendre une note';
+
+  @override
+  String get listenPrayer => 'Écouter la prière';
+
+  @override
+  String get shareDay => 'Partager ce jour';
+
+  @override
+  String get stepDone => 'Étape faite';
 }
