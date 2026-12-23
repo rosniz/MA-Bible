@@ -369,7 +369,7 @@ class _MiniWallPainter extends CustomPainter {
     const gap = 2.0;
     final cols = (stones / rows).ceil();
     final brickH = (size.height - gap) / rows;
-    final brickW = math.min(22.0, (size.width - gap * (cols - 1)) / cols);
+    final brickW = math.min(40.0, (size.width - gap * (cols - 1)) / cols);
     final gold = Paint()
       ..shader = const LinearGradient(
         begin: Alignment.topCenter,

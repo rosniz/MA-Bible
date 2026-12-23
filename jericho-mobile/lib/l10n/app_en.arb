@@ -317,5 +317,17 @@
   "ideaDirection": "God’s guidance",
   "ideaPeace": "peace",
   "ideaFear": "fear",
-  "pray": "Pray"
+  "pray": "Pray",
+  "statDuration": "Length",
+  "statOngoing": "Ongoing",
+  "statEngagement": "Commitment",
+  "myProgress": "My progress",
+  "daysProgress": "{done} / {total} days",
+  "tabPath": "Path",
+  "tabVerses": "Verses",
+  "tabNotes": "Notes",
+  "myPath": "My path ({count} days)",
+  "showLess": "Show less",
+  "startDayN": "Start day {day}",
+  "versesEmpty": "Verses appear as days open."
 }

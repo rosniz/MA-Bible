@@ -2001,6 +2001,78 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Prier'**
   String get pray;
+
+  /// No description provided for @statDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get statDuration;
+
+  /// No description provided for @statOngoing.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get statOngoing;
+
+  /// No description provided for @statEngagement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Engagement'**
+  String get statEngagement;
+
+  /// No description provided for @myProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma progression'**
+  String get myProgress;
+
+  /// No description provided for @daysProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} / {total} jours'**
+  String daysProgress(int done, int total);
+
+  /// No description provided for @tabPath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcours'**
+  String get tabPath;
+
+  /// No description provided for @tabVerses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Versets'**
+  String get tabVerses;
+
+  /// No description provided for @tabNotes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes'**
+  String get tabNotes;
+
+  /// No description provided for @myPath.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon parcours ({count} jours)'**
+  String myPath(int count);
+
+  /// No description provided for @showLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir moins'**
+  String get showLess;
+
+  /// No description provided for @startDayN.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer le jour {day}'**
+  String startDayN(int day);
+
+  /// No description provided for @versesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les versets apparaissent au fil des jours ouverts.'**
+  String get versesEmpty;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

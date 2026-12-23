@@ -1099,4 +1099,46 @@ class L10nEn extends L10n {
 
   @override
   String get pray => 'Pray';
+
+  @override
+  String get statDuration => 'Length';
+
+  @override
+  String get statOngoing => 'Ongoing';
+
+  @override
+  String get statEngagement => 'Commitment';
+
+  @override
+  String get myProgress => 'My progress';
+
+  @override
+  String daysProgress(int done, int total) {
+    return '$done / $total days';
+  }
+
+  @override
+  String get tabPath => 'Path';
+
+  @override
+  String get tabVerses => 'Verses';
+
+  @override
+  String get tabNotes => 'Notes';
+
+  @override
+  String myPath(int count) {
+    return 'My path ($count days)';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String startDayN(int day) {
+    return 'Start day $day';
+  }
+
+  @override
+  String get versesEmpty => 'Verses appear as days open.';
 }

@@ -6,10 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme.dart';
 import '../../../core/widgets/dawn_scene.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../bible/bible_providers.dart';
 import '../../share/share_card.dart';
 import '../combat_providers.dart';
 import '../data/combat_models.dart';
-import 'wall_widget.dart';
+import 'combats_screen.dart';
 
 class CombatScreen extends ConsumerWidget {
   const CombatScreen({super.key, required this.combatId});
@@ -30,6 +31,8 @@ class CombatScreen extends ConsumerWidget {
     }
     final c = combat;
     final victory = c.status == CombatStatus.victory;
+    final openDays = c.days.where((d) => d.available && (d.completed || d.day < c.currentDay)).length;
+    final engagement = openDays == 0 ? 100 : (c.daysCompleted * 100 / openDays).round().clamp(0, 100);
 
     return Scaffold(
       appBar: AppBar(
@@ -37,88 +40,105 @@ class CombatScreen extends ConsumerWidget {
           if (c.isActive)
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert_rounded),
-              onSelected: (v) => v == 'abandon' ? _abandon(context, ref, c) : null,
-              itemBuilder: (_) => [PopupMenuItem(value: 'abandon', child: Text(l10n.abandon))],
+              onSelected: (v) => switch (v) {
+                'abandon' => _abandon(context, ref, c),
+                'victory' => _victory(context, ref, c),
+                _ => null,
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(value: 'victory', child: Text(l10n.wallFell)),
+                PopupMenuItem(value: 'abandon', child: Text(l10n.abandon)),
+              ],
             ),
         ],
       ),
+      // L'action du jour reste toujours à portée de pouce.
+      bottomNavigationBar: c.isActive
+          ? SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: c.todayDone
+                    ? OutlinedButton.icon(
+                        onPressed: () => context.push('/combat/${c.id}/day/${c.currentDay}'),
+                        icon: const Icon(Icons.check_circle_rounded, color: JColors.offlineGreen),
+                        label: Text(l10n.todayDone),
+                      )
+                    : FilledButton.icon(
+                        onPressed: () => context.push('/combat/${c.id}/day/${c.currentDay}'),
+                        icon: const Icon(Icons.play_arrow_rounded),
+                        label: Text(l10n.startDayN(c.currentDay)),
+                      ),
+              ),
+            )
+          : null,
       body: RefreshIndicator(
         onRefresh: () => ref.read(combatsProvider.notifier).refresh(),
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
           children: [
             Bleed(
+              by: 16,
               child: DawnPageHeader(
                 leading: Container(
-                  width: 64,
-                  height: 64,
+                  width: 56,
+                  height: 56,
                   decoration: BoxDecoration(
                     color: JColors.amberSurface,
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: JColors.amberBorder),
                   ),
-                  child: Icon(c.category.icon, size: 32, color: JColors.amber),
+                  child: Icon(c.category.icon, size: 28, color: JColors.amber),
                 ),
                 eyebrow: c.category.label(l10n),
                 title: c.title,
               ),
             ),
-            if (c.intention.isNotEmpty) ...[
-              Text(c.intention, style: inter(14, color: JColors.textMuted, height: 1.5)),
-              const SizedBox(height: 12),
-            ],
-            JerichoWall(
-              stones: c.durationDays,
-              fallen: victory ? c.durationDays : c.daysCompleted,
-              seed: c.id,
-              height: 190,
-            ),
-            const SizedBox(height: 16),
-            if (victory)
-              _VictoryBanner(combat: c)
-            else
+            if (c.intention.isNotEmpty) ...[_Intention(text: c.intention), const SizedBox(height: 14)],
+            if (victory) ...[
+              _VictoryBanner(combat: c),
+              const SizedBox(height: 16),
+            ] else ...[
               Row(
                 children: [
-                  _Stat(value: '${c.currentDay}/${c.durationDays}', label: l10n.statDay),
-                  _Stat(value: '${c.daysCompleted}', label: l10n.statStones),
-                  _Stat(value: '${c.streak}', label: l10n.statStreak),
+                  _StatCard(
+                    icon: Icons.calendar_month_outlined,
+                    value: l10n.durationDays(c.durationDays),
+                    label: l10n.statDuration,
+                  ),
+                  const SizedBox(width: 8),
+                  _StatCard(
+                    icon: Icons.event_available_outlined,
+                    value: l10n.dayN(c.currentDay),
+                    label: l10n.statOngoing,
+                  ),
+                  const SizedBox(width: 8),
+                  _StatCard(icon: Icons.track_changes_rounded, value: '$engagement %', label: l10n.statEngagement),
                 ],
               ),
-            if (c.isActive) ...[
-              const SizedBox(height: 20),
-              if (c.todayDone)
-                OutlinedButton.icon(
-                  onPressed: () => context.push('/combat/${c.id}/day/${c.currentDay}'),
-                  icon: const Icon(Icons.check_circle_rounded, color: JColors.offlineGreen),
-                  label: Text(l10n.todayDone),
-                )
-              else
-                FilledButton.icon(
-                  onPressed: () => context.push('/combat/${c.id}/day/${c.currentDay}'),
-                  icon: const Icon(Icons.local_fire_department_rounded),
-                  label: Text(l10n.prayToday),
-                ),
+              const SizedBox(height: 18),
             ],
+            Row(
+              children: [
+                Expanded(child: Text(l10n.myProgress, style: fraunces(20))),
+                Text(
+                  l10n.daysProgress(victory ? c.durationDays : c.daysCompleted, c.durationDays),
+                  style: inter(13, color: JColors.textMuted),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            MiniWall(stones: c.durationDays, fallen: victory ? c.durationDays : c.daysCompleted, height: 26),
             if (c.isActive) ...[
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               OutlinedButton.icon(
                 onPressed: () => context.push('/meditation/new?combat=${c.id}'),
-                icon: const Icon(Icons.auto_awesome_outlined),
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
+                icon: const Icon(Icons.headphones_outlined, size: 20),
                 label: Text(l10n.meditateThisCombat),
               ),
             ],
-            const SizedBox(height: 28),
-            _DaysPath(combat: c),
-            const SizedBox(height: 28),
-            _JournalSection(combat: c),
-            if (c.isActive) ...[
-              const SizedBox(height: 32),
-              OutlinedButton.icon(
-                onPressed: () => _victory(context, ref, c),
-                icon: const Icon(Icons.emoji_events_rounded),
-                label: Text(l10n.wallFell),
-              ),
-            ],
+            const SizedBox(height: 20),
+            _CombatTabs(combat: c),
           ],
         ),
       ),
@@ -163,26 +183,334 @@ class CombatScreen extends ConsumerWidget {
   }
 }
 
-class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label});
+class _StatCard extends StatelessWidget {
+  const _StatCard({required this.icon, required this.value, required this.label});
 
+  final IconData icon;
   final String value;
   final String label;
 
   @override
   Widget build(BuildContext context) => Expanded(
-    child: Column(
-      children: [
-        Text(value, style: fraunces(24)),
-        const SizedBox(height: 2),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: inter(12, color: JColors.textMuted),
-        ),
-      ],
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: JColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: JColors.border),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 22, color: JColors.amber),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(value, maxLines: 1, style: fraunces(16, weight: FontWeight.w600)),
+                ),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(label, maxLines: 1, style: inter(11, color: JColors.textMuted)),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     ),
   );
+}
+
+/// L'intention du combat, repliée sur trois lignes ; un toucher la déplie.
+class _Intention extends StatefulWidget {
+  const _Intention({required this.text});
+
+  final String text;
+
+  @override
+  State<_Intention> createState() => _IntentionState();
+}
+
+class _IntentionState extends State<_Intention> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => setState(() => _open = !_open),
+    child: AnimatedSize(
+      duration: const Duration(milliseconds: 200),
+      alignment: Alignment.topCenter,
+      child: Text(
+        widget.text,
+        maxLines: _open ? null : 3,
+        overflow: _open ? null : TextOverflow.ellipsis,
+        style: inter(14, color: JColors.textMuted, height: 1.5),
+      ),
+    ),
+  );
+}
+
+/// Onglets de la fiche : parcours des jours, versets clés, notes.
+class _CombatTabs extends StatefulWidget {
+  const _CombatTabs({required this.combat});
+
+  final Combat combat;
+
+  @override
+  State<_CombatTabs> createState() => _CombatTabsState();
+}
+
+class _CombatTabsState extends State<_CombatTabs> {
+  int _tab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final tabs = [
+      (Icons.format_list_bulleted_rounded, l10n.tabPath),
+      (Icons.menu_book_outlined, l10n.tabVerses),
+      (Icons.edit_note_rounded, l10n.tabNotes),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            for (final (i, (icon, label)) in tabs.indexed) ...[
+              if (i > 0) const SizedBox(width: 6),
+              Expanded(
+                child: Material(
+                  color: _tab == i ? JColors.amber : JColors.surface,
+                  shape: StadiumBorder(side: BorderSide(color: _tab == i ? JColors.amber : JColors.border)),
+                  child: InkWell(
+                    customBorder: const StadiumBorder(),
+                    onTap: () => setState(() => _tab = i),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          children: [
+                            Icon(icon, size: 17, color: _tab == i ? JColors.onAmber : JColors.text),
+                            const SizedBox(width: 5),
+                            Text(
+                              label,
+                              style: inter(
+                                13,
+                                weight: FontWeight.w600,
+                                color: _tab == i ? JColors.onAmber : JColors.text,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 14),
+        switch (_tab) {
+          0 => _DaysTimeline(combat: widget.combat),
+          1 => _KeyVerses(combat: widget.combat),
+          _ => _JournalSection(combat: widget.combat),
+        },
+      ],
+    );
+  }
+}
+
+/// Le parcours : une ligne par jour, accompli, en cours ou à venir.
+class _DaysTimeline extends StatefulWidget {
+  const _DaysTimeline({required this.combat});
+
+  final Combat combat;
+
+  @override
+  State<_DaysTimeline> createState() => _DaysTimelineState();
+}
+
+class _DaysTimelineState extends State<_DaysTimeline> {
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final c = widget.combat;
+    // Par défaut : une semaine autour du jour en cours.
+    final start = (c.currentDay - 3).clamp(1, (c.durationDays - 6).clamp(1, c.durationDays));
+    final shown = _all ? c.days : c.days.where((d) => d.day >= start && d.day < start + 7).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text(l10n.myPath(c.durationDays), style: fraunces(20))),
+            if (c.durationDays > 7)
+              TextButton(
+                onPressed: () => setState(() => _all = !_all),
+                child: Text(
+                  _all ? l10n.showLess : l10n.seeAll,
+                  style: inter(14, weight: FontWeight.w600, color: JColors.amber),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        for (final d in shown) _DayRow(combat: c, day: d),
+      ],
+    );
+  }
+}
+
+class _DayRow extends StatelessWidget {
+  const _DayRow({required this.combat, required this.day});
+
+  final Combat combat;
+  final DaySummary day;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final c = combat;
+    final d = day;
+    final current = d.day == c.currentDay && c.isActive;
+    final open = d.available && (c.isActive || d.theme != null);
+    final title = d.theme == null || d.theme!.isEmpty ? l10n.dayN(d.day) : '${l10n.dayN(d.day)} – ${d.theme}';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 30,
+            child: Center(
+              child: d.completed
+                  ? const CircleAvatar(
+                      radius: 12,
+                      backgroundColor: JColors.offlineGreen,
+                      child: Icon(Icons.check_rounded, size: 16, color: JColors.background),
+                    )
+                  : Container(
+                      width: 22,
+                      height: 22,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: current ? JColors.amber : JColors.border, width: current ? 2 : 1.5),
+                      ),
+                      child: current
+                          ? Center(
+                              child: Container(
+                                width: 10,
+                                height: 10,
+                                decoration: const BoxDecoration(color: JColors.amber, shape: BoxShape.circle),
+                              ),
+                            )
+                          : null,
+                    ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Material(
+              color: current ? JColors.amberSurface : JColors.surface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: BorderSide(color: current ? JColors.amber : JColors.border),
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: open ? () => context.push('/combat/${c.id}/day/${d.day}') : null,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: fraunces(
+                            15,
+                            weight: FontWeight.w600,
+                            color: d.available ? JColors.text : JColors.textMuted,
+                          ),
+                        ),
+                      ),
+                      Icon(
+                        open ? Icons.chevron_right_rounded : Icons.lock_outline_rounded,
+                        size: open ? 22 : 16,
+                        color: JColors.textMuted,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Les versets des jours déjà ouverts.
+class _KeyVerses extends ConsumerWidget {
+  const _KeyVerses({required this.combat});
+
+  final Combat combat;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = L10n.of(context);
+    final locale = Localizations.localeOf(context);
+    final repo = ref.watch(bibleRepositoryProvider).value;
+    final opened = combat.days.where((d) => d.available).toList();
+    final cards = <Widget>[];
+    for (final d in opened) {
+      final day = ref.watch(combatDayProvider((combatId: combat.id, day: d.day))).value;
+      final v = day?.verse;
+      if (v == null) continue;
+      cards.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: DawnCard(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            onTap: () {
+              ref.read(readerPositionProvider.notifier).open(v.bookId, v.chapter);
+              context.go('/bible/read');
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.dayN(d.day).toUpperCase(),
+                  style: inter(11, weight: FontWeight.w700, letterSpacing: 1.4, color: JColors.amber),
+                ),
+                const SizedBox(height: 6),
+                Text('« ${v.text} »', style: fraunces(16, weight: FontWeight.w600, height: 1.4)),
+                const SizedBox(height: 6),
+                Text(
+                  '${repo?.book(v.bookId).name(locale) ?? ''} ${v.chapter}:${v.span}',
+                  style: inter(13, color: JColors.textMuted),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    if (cards.isEmpty) {
+      return Text(l10n.versesEmpty, style: inter(14, color: JColors.textMuted, height: 1.5));
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: cards);
+  }
 }
 
 class _VictoryBanner extends StatelessWidget {
@@ -260,60 +588,6 @@ class _VictoryBanner extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Le chemin des jours : accompli, disponible, ou à venir.
-class _DaysPath extends StatelessWidget {
-  const _DaysPath({required this.combat});
-
-  final Combat combat;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = L10n.of(context);
-    final c = combat;
-    return Wrap(
-      spacing: 10,
-      runSpacing: 10,
-      children: [
-        for (final d in c.days)
-          Tooltip(
-            message: d.theme ?? (d.available ? l10n.dayN(d.day) : l10n.dayLocked),
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: d.available && (c.isActive || d.theme != null)
-                  ? () => context.push('/combat/${c.id}/day/${d.day}')
-                  : null,
-              child: Container(
-                width: 40,
-                height: 40,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: d.completed ? JColors.amber : (d.available ? JColors.surfaceHigh : Colors.transparent),
-                  border: Border.all(
-                    color: d.day == c.currentDay && c.isActive
-                        ? JColors.amber
-                        : (d.available ? JColors.border : JColors.border.withValues(alpha: 0.4)),
-                    width: d.day == c.currentDay && c.isActive ? 2 : 1,
-                  ),
-                ),
-                child: d.completed
-                    ? const Icon(Icons.check_rounded, size: 18, color: JColors.onAmber)
-                    : Text(
-                        '${d.day}',
-                        style: inter(
-                          13,
-                          weight: FontWeight.w600,
-                          color: d.available ? JColors.text : JColors.textMuted.withValues(alpha: 0.5),
-                        ),
-                      ),
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

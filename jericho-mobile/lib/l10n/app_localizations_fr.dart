@@ -1108,4 +1108,47 @@ class L10nFr extends L10n {
 
   @override
   String get pray => 'Prier';
+
+  @override
+  String get statDuration => 'Durée';
+
+  @override
+  String get statOngoing => 'En cours';
+
+  @override
+  String get statEngagement => 'Engagement';
+
+  @override
+  String get myProgress => 'Ma progression';
+
+  @override
+  String daysProgress(int done, int total) {
+    return '$done / $total jours';
+  }
+
+  @override
+  String get tabPath => 'Parcours';
+
+  @override
+  String get tabVerses => 'Versets';
+
+  @override
+  String get tabNotes => 'Notes';
+
+  @override
+  String myPath(int count) {
+    return 'Mon parcours ($count jours)';
+  }
+
+  @override
+  String get showLess => 'Voir moins';
+
+  @override
+  String startDayN(int day) {
+    return 'Commencer le jour $day';
+  }
+
+  @override
+  String get versesEmpty =>
+      'Les versets apparaissent au fil des jours ouverts.';
 }

@@ -513,5 +513,41 @@
       }
     }
   },
-  "pray": "Prier"
+  "pray": "Prier",
+  "statDuration": "Durée",
+  "statOngoing": "En cours",
+  "statEngagement": "Engagement",
+  "myProgress": "Ma progression",
+  "daysProgress": "{done} / {total} jours",
+  "tabPath": "Parcours",
+  "tabVerses": "Versets",
+  "tabNotes": "Notes",
+  "myPath": "Mon parcours ({count} jours)",
+  "showLess": "Voir moins",
+  "startDayN": "Commencer le jour {day}",
+  "versesEmpty": "Les versets apparaissent au fil des jours ouverts.",
+  "@daysProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@myPath": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@startDayN": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  }
 }
