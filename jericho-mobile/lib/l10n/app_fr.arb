@@ -593,5 +593,9 @@
   "reviewResolutionsBody": "Les habitudes à garder et les prochains combats…",
   "reviewCombat": "Revoir ce combat",
   "myTestimony": "Mon témoignage",
-  "seeMyVictory": "Voir ma victoire"
+  "seeMyVictory": "Voir ma victoire",
+  "pwRuleLength": "Au moins 8 caractères",
+  "pwRuleNotNumeric": "Pas uniquement des chiffres",
+  "pwRuleStrong": "Un chiffre et un caractère spécial (conseillé)",
+  "passwordNumeric": "Le mot de passe ne peut pas être uniquement des chiffres"
 }

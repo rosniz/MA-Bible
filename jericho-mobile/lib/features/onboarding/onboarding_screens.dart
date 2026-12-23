@@ -123,7 +123,13 @@ class _ProfileStepScreenState extends ConsumerState<ProfileStepScreen> {
           ref.read(userProfileProvider.notifier).choose(_selected);
           widget.editMode ? context.pop() : context.push('/welcome/account');
         },
-        child: Text(widget.editMode ? l10n.save : l10n.continueLabel),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(widget.editMode ? l10n.save : l10n.continueLabel),
+            if (!widget.editMode) ...[const SizedBox(width: 10), const Icon(Icons.arrow_forward_rounded)],
+          ],
+        ),
       ),
       child: RadioGroup<UserProfile>(
         groupValue: _selected,
@@ -182,7 +188,7 @@ class _ChoiceTile extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(14),
-              child: Image.asset(avatar, width: 60, height: 60, fit: BoxFit.cover, excludeFromSemantics: true),
+              child: Image.asset(avatar, width: 68, height: 68, fit: BoxFit.cover, excludeFromSemantics: true),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -283,7 +289,14 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
                     dimension: 22,
                     child: CircularProgressIndicator(strokeWidth: 2.5, color: JColors.onAmber),
                   )
-                : Text(_login ? l10n.login : l10n.createAccount),
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(_login ? l10n.login : l10n.createAccount),
+                      const SizedBox(width: 10),
+                      const Icon(Icons.arrow_forward_rounded),
+                    ],
+                  ),
           ),
           const SizedBox(height: 4),
           TextButton(
@@ -294,10 +307,7 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
                     _error = null;
                   }),
             style: TextButton.styleFrom(minimumSize: const Size(44, 44)),
-            child: Text(
-              _login ? l10n.noAccountYet : l10n.alreadyAccount,
-              style: inter(14, weight: FontWeight.w500, color: JColors.amber),
-            ),
+            child: _SplitLink(_login ? l10n.noAccountYet : l10n.alreadyAccount),
           ),
           TextButton(
             onPressed: _busy ? null : _finish,
@@ -315,6 +325,7 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
                 _Field(
                   controller: _firstName,
                   label: l10n.firstName,
+                  icon: Icons.person_outline_rounded,
                   autofill: const [AutofillHints.givenName],
                   capitalization: TextCapitalization.words,
                   validator: (v) => (v ?? '').trim().isEmpty ? l10n.fieldRequired : null,
@@ -324,6 +335,7 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
               _Field(
                 controller: _email,
                 label: l10n.email,
+                icon: Icons.mail_outline_rounded,
                 keyboard: TextInputType.emailAddress,
                 autofill: const [AutofillHints.email],
                 validator: (v) {
@@ -336,8 +348,9 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
               _Field(
                 controller: _password,
                 label: l10n.password,
+                icon: Icons.lock_outline_rounded,
                 obscure: _obscure,
-                helper: _login ? null : l10n.passwordHelp,
+                onChanged: _login ? null : (_) => setState(() {}),
                 autofill: [_login ? AutofillHints.password : AutofillHints.newPassword],
                 action: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
@@ -352,9 +365,24 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
                 validator: (v) {
                   final s = v ?? '';
                   if (s.isEmpty) return l10n.fieldRequired;
-                  return !_login && s.length < 8 ? l10n.passwordTooShort : null;
+                  if (_login) return null;
+                  if (s.length < 8) return l10n.passwordTooShort;
+                  return RegExp(r'^\d+$').hasMatch(s) ? l10n.passwordNumeric : null;
                 },
               ),
+              if (!_login) ...[
+                const SizedBox(height: 12),
+                _PasswordRule(label: l10n.pwRuleLength, ok: _password.text.length >= 8),
+                _PasswordRule(
+                  label: l10n.pwRuleNotNumeric,
+                  ok: _password.text.isNotEmpty && !RegExp(r'^\d+$').hasMatch(_password.text),
+                ),
+                _PasswordRule(
+                  label: l10n.pwRuleStrong,
+                  ok: RegExp(r'\d').hasMatch(_password.text) && RegExp(r'[^A-Za-z0-9]').hasMatch(_password.text),
+                  optional: true,
+                ),
+              ],
               if (_error != null) ...[
                 const SizedBox(height: 16),
                 Container(
@@ -385,7 +413,8 @@ class _Field extends StatelessWidget {
     this.autofill,
     this.capitalization = TextCapitalization.none,
     this.obscure = false,
-    this.helper,
+    this.icon,
+    this.onChanged,
     this.suffix,
     this.action = TextInputAction.next,
     this.onSubmitted,
@@ -398,7 +427,8 @@ class _Field extends StatelessWidget {
   final Iterable<String>? autofill;
   final TextCapitalization capitalization;
   final bool obscure;
-  final String? helper;
+  final IconData? icon;
+  final ValueChanged<String>? onChanged;
   final Widget? suffix;
   final TextInputAction action;
   final ValueChanged<String>? onSubmitted;
@@ -416,12 +446,20 @@ class _Field extends StatelessWidget {
       autocorrect: !obscure && keyboard != TextInputType.emailAddress,
       textInputAction: action,
       onFieldSubmitted: onSubmitted,
+      onChanged: onChanged,
       style: inter(16),
       decoration: InputDecoration(
         labelText: label,
         labelStyle: inter(15, color: JColors.textMuted),
-        helperText: helper,
-        helperStyle: inter(12, color: JColors.textMuted),
+        prefixIcon: icon == null
+            ? null
+            : Padding(
+                padding: const EdgeInsets.only(left: 6),
+                child: Icon(icon, color: JColors.textMuted),
+              ),
+        filled: true,
+        fillColor: JColors.surface,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
         suffixIcon: suffix,
         border: OutlineInputBorder(
           borderRadius: radius,
@@ -460,65 +498,156 @@ class _StepScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = L10n.of(context);
+    final canPop = Navigator.of(context).canPop();
     return Scaffold(
-      appBar: AppBar(
-        title: const JerichoLogo(size: 18),
-        actions: [
-          if (step != null)
-            Padding(
-              padding: const EdgeInsets.only(right: 20),
-              child: Center(
-                child: Text(l10n.stepOf(step!, 2), style: inter(13, color: JColors.textMuted)),
-              ),
-            ),
-        ],
-      ),
       body: _HorizonBackdrop(
         height: 110,
         child: SafeArea(
-          top: false,
           child: Column(
             children: [
-              if (step != null)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Row(
-                    children: [
-                      for (var i = 1; i <= 2; i++) ...[
-                        if (i > 1) const SizedBox(width: 6),
-                        Expanded(
-                          child: Container(
-                            height: 4,
-                            decoration: BoxDecoration(
-                              color: i <= step! ? JColors.amber : JColors.border,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                          ),
+              SizedBox(
+                height: 56,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    if (canPop)
+                      Positioned(
+                        left: 12,
+                        child: IconButton.filledTonal(
+                          tooltip: L10n.of(context).back,
+                          style: IconButton.styleFrom(backgroundColor: JColors.surface, foregroundColor: JColors.text),
+                          icon: const Icon(Icons.arrow_back_rounded),
+                          onPressed: () => Navigator.of(context).maybePop(),
                         ),
-                      ],
-                    ],
-                  ),
+                      ),
+                    if (step != null)
+                      Semantics(
+                        label: L10n.of(context).stepOf(step!, 2),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (var i = 1; i <= 2; i++) ...[
+                              if (i > 1) const SizedBox(width: 8),
+                              Container(
+                                width: 34,
+                                height: 5,
+                                decoration: BoxDecoration(
+                                  color: i <= step! ? JColors.amber : JColors.border,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                  ],
                 ),
+              ),
               Expanded(
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
+                  padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
                   children: [
-                    Text(title, style: fraunces(32, height: 1.15)),
+                    const Center(child: JerichoMark(size: 84)),
+                    Text(L10n.of(context).appName, textAlign: TextAlign.center, style: fraunces(30)),
+                    const SizedBox(height: 18),
+                    Text(title, textAlign: TextAlign.center, style: fraunces(30, height: 1.15)),
                     const SizedBox(height: 10),
-                    Text(body, style: inter(15, height: 1.5, color: JColors.textMuted)),
-                    const SizedBox(height: 24),
+                    Center(
+                      child: Container(
+                        width: 80,
+                        height: 3,
+                        decoration: BoxDecoration(color: JColors.amber, borderRadius: BorderRadius.circular(3)),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      body,
+                      textAlign: TextAlign.center,
+                      style: inter(15, height: 1.5, color: JColors.textMuted),
+                    ),
+                    const SizedBox(height: 22),
                     child,
                   ],
                 ),
               ),
-              Padding(padding: const EdgeInsets.fromLTRB(24, 8, 24, 64), child: footer),
+              Padding(padding: const EdgeInsets.fromLTRB(24, 8, 24, 48), child: footer),
             ],
           ),
         ),
       ),
     );
   }
+}
+
+/// « Déjà un compte ? Se connecter » : la question en gris, l'action en ambre.
+class _SplitLink extends StatelessWidget {
+  const _SplitLink(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final i = text.indexOf('?');
+    final question = i < 0 ? '' : text.substring(0, i + 1);
+    final action = i < 0 ? text : text.substring(i + 1).trim();
+    return Text.rich(
+      TextSpan(
+        children: [
+          if (question.isNotEmpty)
+            TextSpan(
+              text: '$question  ',
+              style: inter(14, color: JColors.textMuted),
+            ),
+          TextSpan(
+            text: action,
+            style: inter(14, weight: FontWeight.w600, color: JColors.amber),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Une règle du mot de passe, cochée dès qu'elle est respectée.
+class _PasswordRule extends StatelessWidget {
+  const _PasswordRule({required this.label, required this.ok, this.optional = false});
+
+  final String label;
+  final bool ok;
+  final bool optional;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(left: 6, bottom: 6),
+    child: Row(
+      children: [
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          child: ok
+              ? Container(
+                  key: const ValueKey(true),
+                  width: 20,
+                  height: 20,
+                  decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xFF3DAA5C)),
+                  child: const Icon(Icons.check_rounded, size: 14, color: Colors.white),
+                )
+              : Container(
+                  key: const ValueKey(false),
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: optional ? JColors.border : JColors.textMuted, width: 1.5),
+                  ),
+                ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(label, style: inter(13.5, color: ok ? JColors.text : JColors.textMuted)),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Les collines à l'aube, au pied des écrans d'accueil.

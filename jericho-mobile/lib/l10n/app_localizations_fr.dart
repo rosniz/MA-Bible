@@ -1268,4 +1268,17 @@ class L10nFr extends L10n {
 
   @override
   String get seeMyVictory => 'Voir ma victoire';
+
+  @override
+  String get pwRuleLength => 'Au moins 8 caractères';
+
+  @override
+  String get pwRuleNotNumeric => 'Pas uniquement des chiffres';
+
+  @override
+  String get pwRuleStrong => 'Un chiffre et un caractère spécial (conseillé)';
+
+  @override
+  String get passwordNumeric =>
+      'Le mot de passe ne peut pas être uniquement des chiffres';
 }

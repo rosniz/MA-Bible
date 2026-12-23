@@ -2295,6 +2295,30 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Voir ma victoire'**
   String get seeMyVictory;
+
+  /// No description provided for @pwRuleLength.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au moins 8 caractères'**
+  String get pwRuleLength;
+
+  /// No description provided for @pwRuleNotNumeric.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas uniquement des chiffres'**
+  String get pwRuleNotNumeric;
+
+  /// No description provided for @pwRuleStrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un chiffre et un caractère spécial (conseillé)'**
+  String get pwRuleStrong;
+
+  /// No description provided for @passwordNumeric.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mot de passe ne peut pas être uniquement des chiffres'**
+  String get passwordNumeric;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

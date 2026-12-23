@@ -1257,4 +1257,16 @@ class L10nEn extends L10n {
 
   @override
   String get seeMyVictory => 'See my victory';
+
+  @override
+  String get pwRuleLength => 'At least 8 characters';
+
+  @override
+  String get pwRuleNotNumeric => 'Not only digits';
+
+  @override
+  String get pwRuleStrong => 'A digit and a special character (recommended)';
+
+  @override
+  String get passwordNumeric => 'The password can\'t be only digits';
 }

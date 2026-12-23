@@ -366,5 +366,9 @@
   "reviewResolutionsBody": "Habits to keep and the next combats…",
   "reviewCombat": "Review this combat",
   "myTestimony": "My testimony",
-  "seeMyVictory": "See my victory"
+  "seeMyVictory": "See my victory",
+  "pwRuleLength": "At least 8 characters",
+  "pwRuleNotNumeric": "Not only digits",
+  "pwRuleStrong": "A digit and a special character (recommended)",
+  "passwordNumeric": "The password can't be only digits"
 }
