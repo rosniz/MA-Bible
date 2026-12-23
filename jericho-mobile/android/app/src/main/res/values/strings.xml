@@ -8,4 +8,11 @@
     <string name="widget_sample_ref">Josué 1:9</string>
     <string name="wallpaper_name">Jéricho</string>
     <string name="wallpaper_description">Les versets de la Parole défilent sur ton écran.</string>
+    <string name="widget_my_combat">Mon combat en cours</string>
+    <string name="widget_sc_meditate">Méditer</string>
+    <string name="widget_sc_pray">Prier</string>
+    <string name="widget_sc_combats">Combats</string>
+    <string name="widget_sc_bible">Bible</string>
+    <string name="widget_sample_combat">Briser les blocages</string>
+    <string name="widget_sample_day">Jour 5 sur 21</string>
 </resources>

@@ -56,10 +56,7 @@ Map<String, Object?> buildWidgetData({
         }(),
     ],
     // Versets qui défilent dans le widget et sur le fond d'écran.
-    'rotation': [
-      for (var i = 0; i < 30; i++)
-        ?verseAt(DateTime(today.year, today.month, today.day + i)),
-    ],
+    'rotation': [for (var i = 0; i < 30; i++) ?verseAt(DateTime(today.year, today.month, today.day + i))],
     if (combat != null)
       'combat': {
         'id': combat.id,
@@ -89,7 +86,10 @@ Future<bool> openWallpaperPicker() async {
 /// À observer une fois, à la racine de l'app.
 final homeWidgetSyncProvider = Provider<void>((ref) {
   const channel = _channel;
-  void open(String route) => ref.read(routerProvider).push(route);
+  // Les onglets s'ouvrent à leur place ; les autres écrans s'empilent par-dessus.
+  const tabs = {'/today', '/bible', '/meditate', '/combats', '/me'};
+  void open(String route) =>
+      tabs.contains(route) ? ref.read(routerProvider).go(route) : ref.read(routerProvider).push(route);
 
   channel.setMethodCallHandler((call) async {
     if (call.method == 'open' && call.arguments is String) open(call.arguments as String);

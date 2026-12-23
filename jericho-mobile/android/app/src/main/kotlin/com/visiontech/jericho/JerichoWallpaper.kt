@@ -47,6 +47,11 @@ class JerichoWallpaper : WallpaperService() {
             Typeface.createFromAsset(assets, "flutter_assets/assets/fonts/Inter-Variable.ttf")
         }.getOrDefault(Typeface.SANS_SERIF)
         private val mark: Bitmap? = runCatching { BitmapFactory.decodeResource(resources, R.drawable.splash_logo) }.getOrNull()
+        private val dawn: Bitmap? = runCatching { BitmapFactory.decodeResource(resources, R.drawable.wallpaper_dawn) }.getOrNull()
+        private val dawnPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
+        private val fadePaint = Paint()
+        private var dawnSrc = Rect()
+        private var dawnDst = RectF()
 
         private val bgPaint = Paint()
         private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -91,6 +96,18 @@ class JerichoWallpaper : WallpaperService() {
             glowPaint.shader = RadialGradient(w / 2f, h * 1.02f, w * 0.95f,
                 intArrayOf(Color.argb(0x70, 0xF2, 0xB5, 0x44), Color.argb(0x18, 0xF2, 0xB5, 0x44), Color.TRANSPARENT),
                 floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
+            // Les collines à l'aube occupent le bas de l'écran, recadrées pour couvrir la largeur.
+            dawn?.let {
+                val dstH = h * 0.40f
+                val scale = maxOf(w / it.width.toFloat(), dstH / it.height)
+                val srcW = (w / scale).toInt().coerceAtMost(it.width)
+                val srcH = (dstH / scale).toInt().coerceAtMost(it.height)
+                val left = (it.width - srcW) / 2
+                dawnSrc = Rect(left, it.height - srcH, left + srcW, it.height)
+                dawnDst = RectF(0f, h - dstH, w.toFloat(), h.toFloat())
+                fadePaint.shader = LinearGradient(0f, h - dstH, 0f, h - dstH * 0.55f,
+                    Color.rgb(14, 15, 26), Color.TRANSPARENT, Shader.TileMode.CLAMP)
+            }
             draw()
         }
 
@@ -120,6 +137,10 @@ class JerichoWallpaper : WallpaperService() {
             try {
                 canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), bgPaint)
                 canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), glowPaint)
+                dawn?.let {
+                    canvas.drawBitmap(it, dawnSrc, dawnDst, dawnPaint)
+                    canvas.drawRect(dawnDst, fadePaint)
+                }
                 val t = if (previous < 0) 1f else ((SystemClock.uptimeMillis() - fadeStart) / FADE.toFloat()).coerceIn(0f, 1f)
                 if (t < 1f && previous in verses.indices) drawVerse(canvas, verses[previous], 1f - t, -t)
                 val current = verses.getOrNull(index) ?: Verse(getString(R.string.widget_empty), "")
@@ -142,14 +163,14 @@ class JerichoWallpaper : WallpaperService() {
                     .setAlignment(Layout.Alignment.ALIGN_CENTER)
                     .setLineSpacing(0f, 1.18f)
                     .build()
-                if (layout.height <= height * 0.30f || size < width * 0.038f) break
+                if (layout.height <= height * 0.24f || size < width * 0.038f) break
                 size *= 0.92f
             }
             refPaint.textSize = width * 0.034f
             val markSize = width * 0.11f
             val gap = width * 0.05f
             val block = markSize + gap + layout.height + gap + refPaint.textSize
-            val top = height * 0.60f - block / 2f + shift * height * 0.02f
+            val top = height * 0.50f - block / 2f + shift * height * 0.02f
             val a = (alpha * 255).toInt().coerceIn(0, 255)
 
             mark?.let {

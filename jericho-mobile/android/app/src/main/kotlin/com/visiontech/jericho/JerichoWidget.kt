@@ -7,6 +7,8 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
 
@@ -46,12 +48,29 @@ class JerichoWidget : AppWidgetProvider() {
             return PendingIntent.getActivity(context, code, intent, PendingIntent.FLAG_UPDATE_CURRENT or mode)
         }
 
-        fun build(context: Context, widgetId: Int): RemoteViews {
-            val views = RemoteViews(context.packageName, R.layout.jericho_widget)
+        private fun shortcuts(context: Context, views: RemoteViews, pray: String) {
+            views.setOnClickPendingIntent(R.id.sc_meditate, openApp(context, "/meditate", 10))
+            views.setOnClickPendingIntent(R.id.sc_pray, openApp(context, pray, 11))
+            views.setOnClickPendingIntent(R.id.sc_combats, openApp(context, "/combats", 12))
+            views.setOnClickPendingIntent(R.id.sc_bible, openApp(context, "/bible", 13))
+        }
 
+        /**
+         * Deux tailles : compacte (verset et combat) et grande (combat, raccourcis, verset).
+         * Android 12+ choisit seul selon la place ; avant, la version compacte.
+         */
+        fun build(context: Context, widgetId: Int): RemoteViews {
+            val compact = fill(context, widgetId, RemoteViews(context.packageName, R.layout.jericho_widget), false)
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return compact
+            val large = fill(context, widgetId, RemoteViews(context.packageName, R.layout.jericho_widget_large), true)
+            return RemoteViews(mapOf(SizeF(180f, 100f) to compact, SizeF(240f, 250f) to large))
+        }
+
+        private fun fill(context: Context, widgetId: Int, views: RemoteViews, large: Boolean): RemoteViews {
             // Versets qui défilent tout seuls (toutes les 10 s).
             val service = Intent(context, JerichoVerseService::class.java).apply {
                 putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
+                putExtra(JerichoVerseService.EXTRA_LARGE, large)
                 data = Uri.parse(toUri(Intent.URI_INTENT_SCHEME))
             }
             views.setRemoteAdapter(R.id.verse_flipper, service)
@@ -60,7 +79,12 @@ class JerichoWidget : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.verse_empty, openApp(context, "/today", 3))
             views.setViewVisibility(R.id.combat_area, View.GONE)
 
-            val data = VerseData.load(context) ?: return views
+            var pray = "/today"
+            val data = VerseData.load(context)
+            if (data == null) {
+                if (large) shortcuts(context, views, pray)
+                return views
+            }
             views.setTextViewText(R.id.label, data.optString("label"))
             val day = VerseData.todayEntry(data)
             val today = VerseData.today()
@@ -80,7 +104,9 @@ class JerichoWidget : AppWidgetProvider() {
                 views.setViewVisibility(R.id.combat_pray, if (done) View.GONE else View.VISIBLE)
                 val id = combat.getInt("id")
                 views.setOnClickPendingIntent(R.id.combat_area, openApp(context, "/combat/$id/day/$n", 2))
+                pray = "/combat/$id/day/$n/pray"
             }
+            if (large) shortcuts(context, views, pray)
             return views
         }
     }

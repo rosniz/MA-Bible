@@ -6,4 +6,11 @@
     <string name="widget_sample_verse">“Be strong and of a good courage; be not afraid, neither be thou dismayed: for the Lord thy God is with thee.”</string>
     <string name="widget_sample_ref">Joshua 1:9</string>
     <string name="wallpaper_description">Verses from the Word scroll on your screen.</string>
+    <string name="widget_my_combat">My current battle</string>
+    <string name="widget_sc_meditate">Meditate</string>
+    <string name="widget_sc_pray">Pray</string>
+    <string name="widget_sc_combats">Battles</string>
+    <string name="widget_sc_bible">Bible</string>
+    <string name="widget_sample_combat">Breaking strongholds</string>
+    <string name="widget_sample_day">Day 5 of 21</string>
 </resources>
