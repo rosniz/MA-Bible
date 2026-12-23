@@ -260,6 +260,7 @@ class MeScreen extends ConsumerWidget {
                 icon: Icons.bookmark_border_rounded,
                 title: l10n.myVerses,
                 subtitle: '${l10n.favoritesCount(favorites)} · ${l10n.notesCount(notes)}',
+                onTap: () => context.push('/my-verses'),
               ),
               _SettingTile(
                 icon: Icons.info_outline_rounded,
@@ -288,7 +289,12 @@ class MeScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _accountSheet(BuildContext context, WidgetRef ref, AuthUser user) => showModalBottomSheet<void>(
+  Future<void> _accountSheet(BuildContext context, WidgetRef ref, AuthUser user) {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    return _showAccountSheet(context, ref, user);
+  }
+
+  Future<void> _showAccountSheet(BuildContext context, WidgetRef ref, AuthUser user) => showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
     builder: (ctx) {
@@ -304,7 +310,24 @@ class MeScreen extends ConsumerWidget {
               const SizedBox(height: 14),
               if (user.firstName.isNotEmpty) Text(user.firstName, style: inter(16, weight: FontWeight.w600)),
               Text(user.email, style: inter(14, color: JColors.textMuted)),
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
+              for (final (icon, label, dialog) in [
+                (Icons.badge_outlined, l10n.changeFirstName, _FirstNameDialog(initial: user.firstName) as Widget),
+                (Icons.lock_reset_rounded, l10n.changePassword, const _PasswordDialog()),
+              ])
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: _IconTile(icon),
+                  title: Text(label, style: inter(15.5, weight: FontWeight.w500)),
+                  trailing: const Icon(Icons.chevron_right_rounded, color: JColors.textMuted),
+                  onTap: () async {
+                    Navigator.pop(ctx);
+                    final messenger = ScaffoldMessenger.of(context);
+                    final done = await showDialog<String>(context: context, builder: (_) => dialog);
+                    if (done != null) messenger.showSnackBar(SnackBar(content: Text(done)));
+                  },
+                ),
+              const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: () {
                   Navigator.pop(ctx);
@@ -339,6 +362,163 @@ class MeScreen extends ConsumerWidget {
       );
     },
   );
+}
+
+/// Fenêtre commune : un formulaire, une action, et l'erreur du serveur s'il y en a une.
+abstract class _ActionDialogState<T extends ConsumerStatefulWidget> extends ConsumerState<T> {
+  bool busy = false;
+  String? error;
+
+  /// Lance l'action ; ferme la fenêtre avec [done] si elle réussit.
+  Future<void> run(Future<void> Function() action, String done) async {
+    final l10n = L10n.of(context);
+    setState(() {
+      busy = true;
+      error = null;
+    });
+    try {
+      await action();
+      if (mounted) Navigator.pop(context, done);
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(() {
+          busy = false;
+          error = e.isNetwork ? l10n.networkError : (e.message ?? l10n.errorGeneric);
+        });
+      }
+    }
+  }
+
+  Widget dialog({required String title, required List<Widget> fields, required VoidCallback? onSave}) {
+    final l10n = L10n.of(context);
+    return AlertDialog(
+      scrollable: true,
+      title: Text(title, style: fraunces(22)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ...fields,
+          if (error != null) ...[
+            const SizedBox(height: 12),
+            Text(error!, style: inter(13.5, color: _danger, height: 1.4)),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: busy ? null : () => Navigator.pop(context), child: Text(l10n.cancel)),
+        TextButton(
+          onPressed: busy ? null : onSave,
+          child: busy
+              ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+              : Text(l10n.save),
+        ),
+      ],
+    );
+  }
+}
+
+class _FirstNameDialog extends ConsumerStatefulWidget {
+  const _FirstNameDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  ConsumerState<_FirstNameDialog> createState() => _FirstNameDialogState();
+}
+
+class _FirstNameDialogState extends _ActionDialogState<_FirstNameDialog> {
+  late final _name = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final name = _name.text.trim();
+    return dialog(
+      title: l10n.changeFirstName,
+      fields: [
+        TextField(
+          controller: _name,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          autofillHints: const [AutofillHints.givenName],
+          decoration: InputDecoration(labelText: l10n.firstName),
+          onChanged: (_) => setState(() {}),
+        ),
+      ],
+      onSave: name.isEmpty || name == widget.initial
+          ? null
+          : () => run(() => ref.read(authControllerProvider.notifier).updateFirstName(name), l10n.firstNameSaved),
+    );
+  }
+}
+
+class _PasswordDialog extends ConsumerStatefulWidget {
+  const _PasswordDialog();
+
+  @override
+  ConsumerState<_PasswordDialog> createState() => _PasswordDialogState();
+}
+
+class _PasswordDialogState extends _ActionDialogState<_PasswordDialog> {
+  final _current = TextEditingController();
+  final _next = TextEditingController();
+  bool _obscure = true;
+
+  @override
+  void dispose() {
+    _current.dispose();
+    _next.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final next = _next.text;
+    final valid = _current.text.isNotEmpty && next.length >= 8 && !RegExp(r'^\d+$').hasMatch(next);
+    return dialog(
+      title: l10n.changePassword,
+      fields: [
+        TextField(
+          controller: _current,
+          obscureText: _obscure,
+          autofillHints: const [AutofillHints.password],
+          decoration: InputDecoration(labelText: l10n.currentPassword),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _next,
+          obscureText: _obscure,
+          autofillHints: const [AutofillHints.newPassword],
+          decoration: InputDecoration(
+            labelText: l10n.newPassword,
+            helperText: '${l10n.pwRuleLength} · ${l10n.pwRuleNotNumeric}',
+            helperMaxLines: 2,
+            suffixIcon: IconButton(
+              tooltip: _obscure ? l10n.showPassword : l10n.hidePassword,
+              icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+              onPressed: () => setState(() => _obscure = !_obscure),
+            ),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+      ],
+      onSave: valid
+          ? () => run(
+              () => ref.read(authControllerProvider.notifier).changePassword(current: _current.text, next: next),
+              l10n.passwordChanged,
+            )
+          : null,
+    );
+  }
 }
 
 /// Confirme la suppression du compte avec le mot de passe.
@@ -383,6 +563,7 @@ class _DeleteAccountDialogState extends ConsumerState<_DeleteAccountDialog> {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.deleteAccountTitle, style: fraunces(22)),
       content: Column(
         mainAxisSize: MainAxisSize.min,

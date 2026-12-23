@@ -405,5 +405,16 @@
   "deleteAccountTitle": "Delete your account?",
   "deleteAccountBody": "Your account, combats, meditations and journal will be erased for good. Your favorites and notes stay on this phone. Enter your password to confirm.",
   "deleteForever": "Delete for good",
-  "accountDeleted": "Your account has been deleted."
+  "accountDeleted": "Your account has been deleted.",
+  "undo": "Undo",
+  "favoritesEmpty": "No favorites yet. In the Bible, tap a verse then the star to keep it here.",
+  "notesEmpty": "No notes yet. In the Bible, tap a verse then “Note” to write what it says to you.",
+  "removeFavorite": "Remove from favorites",
+  "deleteNote": "Delete note",
+  "noteDeleted": "Note deleted",
+  "changeFirstName": "Change my first name",
+  "changePassword": "Change my password",
+  "currentPassword": "Current password",
+  "firstNameSaved": "First name saved",
+  "passwordChanged": "Password changed"
 }

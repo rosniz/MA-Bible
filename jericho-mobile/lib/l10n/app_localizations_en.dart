@@ -1381,4 +1381,39 @@ class L10nEn extends L10n {
 
   @override
   String get accountDeleted => 'Your account has been deleted.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get favoritesEmpty =>
+      'No favorites yet. In the Bible, tap a verse then the star to keep it here.';
+
+  @override
+  String get notesEmpty =>
+      'No notes yet. In the Bible, tap a verse then “Note” to write what it says to you.';
+
+  @override
+  String get removeFavorite => 'Remove from favorites';
+
+  @override
+  String get deleteNote => 'Delete note';
+
+  @override
+  String get noteDeleted => 'Note deleted';
+
+  @override
+  String get changeFirstName => 'Change my first name';
+
+  @override
+  String get changePassword => 'Change my password';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get firstNameSaved => 'First name saved';
+
+  @override
+  String get passwordChanged => 'Password changed';
 }

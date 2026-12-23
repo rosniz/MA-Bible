@@ -133,6 +133,7 @@ ThemeData buildJerichoTheme() {
     snackBarTheme: SnackBarThemeData(
       backgroundColor: JColors.surfaceHigh,
       contentTextStyle: inter(14, color: JColors.text),
+      actionTextColor: JColors.amber,
       behavior: SnackBarBehavior.floating,
     ),
     dividerColor: JColors.border,

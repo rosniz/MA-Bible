@@ -112,6 +112,26 @@ class AuthController extends Notifier<AuthUser?> {
     await login(email: email, password: password);
   }
 
+  Future<void> updateFirstName(String firstName) async {
+    try {
+      final res = await _api.patch<Map<String, dynamic>>('/users/profile/', data: {'first_name': firstName.trim()});
+      _setUser(AuthUser.fromJson(res.data!));
+    } on DioException catch (e) {
+      throw _toAuthException(e);
+    }
+  }
+
+  Future<void> changePassword({required String current, required String next}) async {
+    try {
+      await _api.post<Map<String, dynamic>>(
+        '/users/change-password/',
+        data: {'old_password': current, 'new_password': next},
+      );
+    } on DioException catch (e) {
+      throw _toAuthException(e);
+    }
+  }
+
   /// Supprime le compte sur le serveur, puis déconnecte le téléphone.
   Future<void> deleteAccount(String password) async {
     try {

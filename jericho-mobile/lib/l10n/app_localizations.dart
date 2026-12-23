@@ -2529,6 +2529,72 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Ton compte a été supprimé.'**
   String get accountDeleted;
+
+  /// No description provided for @undo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get undo;
+
+  /// No description provided for @favoritesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun favori pour l\'instant. Dans la Bible, touche un verset puis l\'étoile pour le garder ici.'**
+  String get favoritesEmpty;
+
+  /// No description provided for @notesEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune note pour l\'instant. Dans la Bible, touche un verset puis « Note » pour écrire ce qu\'il te dit.'**
+  String get notesEmpty;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get removeFavorite;
+
+  /// No description provided for @deleteNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la note'**
+  String get deleteNote;
+
+  /// No description provided for @noteDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note supprimée'**
+  String get noteDeleted;
+
+  /// No description provided for @changeFirstName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer mon prénom'**
+  String get changeFirstName;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer mon mot de passe'**
+  String get changePassword;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe actuel'**
+  String get currentPassword;
+
+  /// No description provided for @firstNameSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prénom enregistré'**
+  String get firstNameSaved;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe modifié'**
+  String get passwordChanged;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

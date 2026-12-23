@@ -1394,4 +1394,39 @@ class L10nFr extends L10n {
 
   @override
   String get accountDeleted => 'Ton compte a été supprimé.';
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String get favoritesEmpty =>
+      'Aucun favori pour l\'instant. Dans la Bible, touche un verset puis l\'étoile pour le garder ici.';
+
+  @override
+  String get notesEmpty =>
+      'Aucune note pour l\'instant. Dans la Bible, touche un verset puis « Note » pour écrire ce qu\'il te dit.';
+
+  @override
+  String get removeFavorite => 'Retirer des favoris';
+
+  @override
+  String get deleteNote => 'Supprimer la note';
+
+  @override
+  String get noteDeleted => 'Note supprimée';
+
+  @override
+  String get changeFirstName => 'Changer mon prénom';
+
+  @override
+  String get changePassword => 'Changer mon mot de passe';
+
+  @override
+  String get currentPassword => 'Mot de passe actuel';
+
+  @override
+  String get firstNameSaved => 'Prénom enregistré';
+
+  @override
+  String get passwordChanged => 'Mot de passe modifié';
 }

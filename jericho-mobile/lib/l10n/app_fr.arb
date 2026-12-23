@@ -646,5 +646,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "undo": "Annuler",
+  "favoritesEmpty": "Aucun favori pour l'instant. Dans la Bible, touche un verset puis l'étoile pour le garder ici.",
+  "notesEmpty": "Aucune note pour l'instant. Dans la Bible, touche un verset puis « Note » pour écrire ce qu'il te dit.",
+  "removeFavorite": "Retirer des favoris",
+  "deleteNote": "Supprimer la note",
+  "noteDeleted": "Note supprimée",
+  "changeFirstName": "Changer mon prénom",
+  "changePassword": "Changer mon mot de passe",
+  "currentPassword": "Mot de passe actuel",
+  "firstNameSaved": "Prénom enregistré",
+  "passwordChanged": "Mot de passe modifié"
 }

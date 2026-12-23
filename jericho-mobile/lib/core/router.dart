@@ -16,6 +16,7 @@ import '../features/meditate/presentation/meditation_chat_screen.dart';
 import '../features/plans/presentation/plan_day_screen.dart';
 import '../features/plans/presentation/plan_screen.dart';
 import '../features/plans/presentation/plans_screen.dart';
+import '../features/bible/presentation/my_verses_screen.dart';
 import '../features/combats/presentation/victory_screen.dart';
 import '../features/prayer/prayer_screen.dart';
 import '../features/onboarding/onboarding_screens.dart';
@@ -85,6 +86,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: '/plans', builder: (_, _) => const PlansScreen()),
+      GoRoute(path: '/my-verses', builder: (_, _) => const MyVersesScreen()),
       GoRoute(
         path: '/plan/:id',
         builder: (_, state) => PlanScreen(planId: state.pathParameters['id']!),
