@@ -7,7 +7,6 @@ import '../../../core/theme.dart';
 import '../../../core/widgets/dawn_scene.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../bible/bible_providers.dart';
-import '../../share/share_card.dart';
 import '../combat_providers.dart';
 import '../data/combat_models.dart';
 import 'combats_screen.dart';
@@ -177,6 +176,7 @@ class CombatScreen extends ConsumerWidget {
     if (testimony == null || !context.mounted) return;
     try {
       await ref.read(combatsProvider.notifier).victory(c.id, testimony);
+      if (context.mounted) context.push('/combat/${c.id}/victory?from=detail');
     } catch (_) {
       if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.networkError)));
     }
@@ -524,68 +524,30 @@ class _VictoryBanner extends StatelessWidget {
     final date = combat.victoryAt == null
         ? ''
         : DateFormat.yMMMMd(Localizations.localeOf(context).toLanguageTag()).format(combat.victoryAt!);
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: JColors.amberSurface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: JColors.amberBorder),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    return DawnCard(
+      padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+      sceneWidth: 0.45,
+      onTap: () => context.push('/combat/${combat.id}/victory?from=detail'),
+      child: Row(
         children: [
-          SizedBox(
-            height: 180,
-            child: Stack(
-              children: [
-                const Positioned.fill(child: DawnIllustration(DawnArt.victory)),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 18,
-                  child: Column(
-                    children: [
-                      const Icon(Icons.emoji_events_rounded, color: JColors.amber, size: 34),
-                      const SizedBox(height: 4),
-                      Text(l10n.victoryTitle, textAlign: TextAlign.center, style: fraunces(30)),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+          const Icon(Icons.emoji_events_rounded, color: JColors.amber, size: 34),
+          const SizedBox(width: 14),
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 6),
+                Text(l10n.victoryTitle, style: fraunces(20)),
+                const SizedBox(height: 2),
                 Text(l10n.victoryOn(date), style: inter(13, color: JColors.textMuted)),
-                if (combat.testimony.isNotEmpty) ...[
-                  const SizedBox(height: 14),
-                  Text('« ${combat.testimony} »', style: fraunces(17, weight: FontWeight.w400, height: 1.5)),
-                ],
-                const SizedBox(height: 12),
-                TextButton.icon(
-                  onPressed: () => showShareSheet(
-                    context,
-                    ShareContent(
-                      eyebrow: l10n.shareEyebrowVictory,
-                      headline: l10n.victoryShareHeadline(combat.durationDays),
-                      body: combat.testimony.isNotEmpty ? combat.testimony : l10n.victoryShareBody,
-                      reference: combat.title,
-                      wall: (stones: combat.durationDays, seed: combat.id),
-                    ),
-                  ),
-                  icon: const Icon(Icons.ios_share_rounded, size: 18),
-                  label: Text(
-                    l10n.shareVictory,
-                    style: inter(14, weight: FontWeight.w600, color: JColors.amber),
-                  ),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.seeMyVictory,
+                  style: inter(14, weight: FontWeight.w600, color: JColors.amber),
                 ),
               ],
             ),
           ),
+          const Icon(Icons.chevron_right_rounded, color: JColors.amber),
         ],
       ),
     );
@@ -690,18 +652,26 @@ String _kindLabel(L10n l10n, JournalKind k) => switch (k) {
   JournalKind.note => l10n.kindNote,
 };
 
-Future<void> showJournalSheet(BuildContext context, int combatId, {int? day}) => showModalBottomSheet<void>(
+Future<void> showJournalSheet(
+  BuildContext context,
+  int combatId, {
+  int? day,
+  JournalKind kind = JournalKind.sign,
+  String? title,
+}) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
-  builder: (_) => _JournalSheet(combatId: combatId, day: day),
+  builder: (_) => _JournalSheet(combatId: combatId, day: day, kind: kind, title: title),
 );
 
 class _JournalSheet extends ConsumerStatefulWidget {
-  const _JournalSheet({required this.combatId, this.day});
+  const _JournalSheet({required this.combatId, this.day, this.kind = JournalKind.sign, this.title});
 
   final int combatId;
   final int? day;
+  final JournalKind kind;
+  final String? title;
 
   @override
   ConsumerState<_JournalSheet> createState() => _JournalSheetState();
@@ -709,7 +679,7 @@ class _JournalSheet extends ConsumerStatefulWidget {
 
 class _JournalSheetState extends ConsumerState<_JournalSheet> {
   final _text = TextEditingController();
-  JournalKind _kind = JournalKind.sign;
+  late JournalKind _kind = widget.kind;
   bool _busy = false;
 
   @override
@@ -740,7 +710,7 @@ class _JournalSheetState extends ConsumerState<_JournalSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.journalAdd, style: fraunces(22)),
+          Text(widget.title ?? l10n.journalAdd, style: fraunces(22)),
           const SizedBox(height: 14),
           Wrap(
             spacing: 8,

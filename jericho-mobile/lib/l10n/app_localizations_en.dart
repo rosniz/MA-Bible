@@ -1211,4 +1211,50 @@ class L10nEn extends L10n {
 
   @override
   String get prayerVoice => 'Prayer voice';
+
+  @override
+  String get victoryHeadline => 'Victory!';
+
+  @override
+  String get combatCompleted => 'Combat completed';
+
+  @override
+  String get daysDone => 'Days completed';
+
+  @override
+  String get victoryVerse =>
+      'When the people heard the sound of the trumpet, the people shouted with a great shout, and the wall fell down flat.';
+
+  @override
+  String get victoryVerseRef => 'Joshua 6:20';
+
+  @override
+  String get myReview => 'My review';
+
+  @override
+  String get reviewShown => 'What God showed me';
+
+  @override
+  String get reviewShownBody => 'His truths, his guidance, my blockages…';
+
+  @override
+  String get reviewAnswered => 'My answered prayers';
+
+  @override
+  String get reviewAnsweredBody => 'The answers and changes I noticed…';
+
+  @override
+  String get reviewResolutions => 'My resolutions going forward';
+
+  @override
+  String get reviewResolutionsBody => 'Habits to keep and the next combats…';
+
+  @override
+  String get reviewCombat => 'Review this combat';
+
+  @override
+  String get myTestimony => 'My testimony';
+
+  @override
+  String get seeMyVictory => 'See my victory';
 }

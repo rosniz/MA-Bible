@@ -16,6 +16,7 @@ import '../features/meditate/presentation/meditation_chat_screen.dart';
 import '../features/plans/presentation/plan_day_screen.dart';
 import '../features/plans/presentation/plan_screen.dart';
 import '../features/plans/presentation/plans_screen.dart';
+import '../features/combats/presentation/victory_screen.dart';
 import '../features/prayer/prayer_screen.dart';
 import '../features/onboarding/onboarding_screens.dart';
 import '../features/onboarding/onboarding_state.dart';
@@ -105,6 +106,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/combat/:id',
         builder: (_, state) => CombatScreen(combatId: int.parse(state.pathParameters['id']!)),
         routes: [
+          GoRoute(
+            path: 'victory',
+            builder: (_, state) => VictoryScreen(
+              combatId: int.parse(state.pathParameters['id']!),
+              fromDetail: state.uri.queryParameters['from'] == 'detail',
+            ),
+          ),
           GoRoute(
             path: 'day/:day',
             builder: (_, state) => CombatDayScreen(

@@ -2205,6 +2205,96 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Voix de la prière'**
   String get prayerVoice;
+
+  /// No description provided for @victoryHeadline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Victoire !'**
+  String get victoryHeadline;
+
+  /// No description provided for @combatCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combat complété'**
+  String get combatCompleted;
+
+  /// No description provided for @daysDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours accomplis'**
+  String get daysDone;
+
+  /// No description provided for @victoryVerse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lorsque le peuple entendit le son de la trompette, il poussa de grands cris, et la muraille s’écroula.'**
+  String get victoryVerse;
+
+  /// No description provided for @victoryVerseRef.
+  ///
+  /// In fr, this message translates to:
+  /// **'Josué 6:20'**
+  String get victoryVerseRef;
+
+  /// No description provided for @myReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon bilan'**
+  String get myReview;
+
+  /// No description provided for @reviewShown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que Dieu m’a montré'**
+  String get reviewShown;
+
+  /// No description provided for @reviewShownBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ses vérités, ses directions, mes blocages…'**
+  String get reviewShownBody;
+
+  /// No description provided for @reviewAnswered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes prières exaucées'**
+  String get reviewAnswered;
+
+  /// No description provided for @reviewAnsweredBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les réponses et changements observés…'**
+  String get reviewAnsweredBody;
+
+  /// No description provided for @reviewResolutions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes résolutions pour la suite'**
+  String get reviewResolutions;
+
+  /// No description provided for @reviewResolutionsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les habitudes à garder et les prochains combats…'**
+  String get reviewResolutionsBody;
+
+  /// No description provided for @reviewCombat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revoir ce combat'**
+  String get reviewCombat;
+
+  /// No description provided for @myTestimony.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon témoignage'**
+  String get myTestimony;
+
+  /// No description provided for @seeMyVictory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir ma victoire'**
+  String get seeMyVictory;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

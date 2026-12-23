@@ -351,5 +351,20 @@
   "forward10": "Forward 10 seconds",
   "previousPart": "Previous part",
   "playbackSpeed": "Playback speed",
-  "prayerVoice": "Prayer voice"
+  "prayerVoice": "Prayer voice",
+  "victoryHeadline": "Victory!",
+  "combatCompleted": "Combat completed",
+  "daysDone": "Days completed",
+  "victoryVerse": "When the people heard the sound of the trumpet, the people shouted with a great shout, and the wall fell down flat.",
+  "victoryVerseRef": "Joshua 6:20",
+  "myReview": "My review",
+  "reviewShown": "What God showed me",
+  "reviewShownBody": "His truths, his guidance, my blockages…",
+  "reviewAnswered": "My answered prayers",
+  "reviewAnsweredBody": "The answers and changes I noticed…",
+  "reviewResolutions": "My resolutions going forward",
+  "reviewResolutionsBody": "Habits to keep and the next combats…",
+  "reviewCombat": "Review this combat",
+  "myTestimony": "My testimony",
+  "seeMyVictory": "See my victory"
 }

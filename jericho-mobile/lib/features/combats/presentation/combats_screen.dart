@@ -454,7 +454,7 @@ class _VictoryTile extends StatelessWidget {
         : DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()).format(combat.victoryAt!);
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      onTap: () => context.push('/combat/${combat.id}'),
+      onTap: () => context.push('/combat/${combat.id}/victory'),
       leading: Container(
         width: 44,
         height: 44,

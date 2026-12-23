@@ -1221,4 +1221,51 @@ class L10nFr extends L10n {
 
   @override
   String get prayerVoice => 'Voix de la prière';
+
+  @override
+  String get victoryHeadline => 'Victoire !';
+
+  @override
+  String get combatCompleted => 'Combat complété';
+
+  @override
+  String get daysDone => 'Jours accomplis';
+
+  @override
+  String get victoryVerse =>
+      'Lorsque le peuple entendit le son de la trompette, il poussa de grands cris, et la muraille s’écroula.';
+
+  @override
+  String get victoryVerseRef => 'Josué 6:20';
+
+  @override
+  String get myReview => 'Mon bilan';
+
+  @override
+  String get reviewShown => 'Ce que Dieu m’a montré';
+
+  @override
+  String get reviewShownBody => 'Ses vérités, ses directions, mes blocages…';
+
+  @override
+  String get reviewAnswered => 'Mes prières exaucées';
+
+  @override
+  String get reviewAnsweredBody => 'Les réponses et changements observés…';
+
+  @override
+  String get reviewResolutions => 'Mes résolutions pour la suite';
+
+  @override
+  String get reviewResolutionsBody =>
+      'Les habitudes à garder et les prochains combats…';
+
+  @override
+  String get reviewCombat => 'Revoir ce combat';
+
+  @override
+  String get myTestimony => 'Mon témoignage';
+
+  @override
+  String get seeMyVictory => 'Voir ma victoire';
 }

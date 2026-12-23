@@ -578,5 +578,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "victoryHeadline": "Victoire !",
+  "combatCompleted": "Combat complété",
+  "daysDone": "Jours accomplis",
+  "victoryVerse": "Lorsque le peuple entendit le son de la trompette, il poussa de grands cris, et la muraille s’écroula.",
+  "victoryVerseRef": "Josué 6:20",
+  "myReview": "Mon bilan",
+  "reviewShown": "Ce que Dieu m’a montré",
+  "reviewShownBody": "Ses vérités, ses directions, mes blocages…",
+  "reviewAnswered": "Mes prières exaucées",
+  "reviewAnsweredBody": "Les réponses et changements observés…",
+  "reviewResolutions": "Mes résolutions pour la suite",
+  "reviewResolutionsBody": "Les habitudes à garder et les prochains combats…",
+  "reviewCombat": "Revoir ce combat",
+  "myTestimony": "Mon témoignage",
+  "seeMyVictory": "Voir ma victoire"
 }
