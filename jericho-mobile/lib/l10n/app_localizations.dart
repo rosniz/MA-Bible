@@ -1797,6 +1797,120 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'En cours'**
   String get statusActive;
+
+  /// No description provided for @catAltarsDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Briser les autels et influences spirituelles.'**
+  String get catAltarsDetail;
+
+  /// No description provided for @catBlockagesDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire tomber les obstacles et résistances.'**
+  String get catBlockagesDetail;
+
+  /// No description provided for @catGenerationalDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rompre les schémas hérités de la lignée.'**
+  String get catGenerationalDetail;
+
+  /// No description provided for @catDeliveranceDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Être libéré des liens et oppressions.'**
+  String get catDeliveranceDetail;
+
+  /// No description provided for @catHealingDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir la guérison du corps et de l’âme.'**
+  String get catHealingDetail;
+
+  /// No description provided for @catProvisionDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir Dieu pourvoir à mes besoins.'**
+  String get catProvisionDetail;
+
+  /// No description provided for @catFamilyDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bénir, restaurer et protéger mon foyer.'**
+  String get catFamilyDetail;
+
+  /// No description provided for @catAddictionDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Être libre de ce qui me tient captif.'**
+  String get catAddictionDetail;
+
+  /// No description provided for @catDirectionDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir la sagesse et la direction de Dieu.'**
+  String get catDirectionDetail;
+
+  /// No description provided for @catOtherDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un autre domaine, selon ton besoin.'**
+  String get catOtherDetail;
+
+  /// No description provided for @stepCombat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combat'**
+  String get stepCombat;
+
+  /// No description provided for @stepIntention.
+  ///
+  /// In fr, this message translates to:
+  /// **'Intention'**
+  String get stepIntention;
+
+  /// No description provided for @stepConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmation'**
+  String get stepConfirm;
+
+  /// No description provided for @newCombatChooseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis ton combat spirituel'**
+  String get newCombatChooseTitle;
+
+  /// No description provided for @newCombatChooseSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifie le domaine où tu veux voir Dieu agir avec puissance.'**
+  String get newCombatChooseSubtitle;
+
+  /// No description provided for @chooseDuration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis la durée du combat'**
+  String get chooseDuration;
+
+  /// No description provided for @chooseDurationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Engage-toi sur une période de prière et de persévérance.'**
+  String get chooseDurationHint;
+
+  /// No description provided for @confirmCombatTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prêt pour le combat ?'**
+  String get confirmCombatTitle;
+
+  /// No description provided for @stonesToFall.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} pierres à faire tomber'**
+  String stonesToFall(int count);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

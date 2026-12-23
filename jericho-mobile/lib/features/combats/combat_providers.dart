@@ -173,6 +173,9 @@ class JournalController extends AsyncNotifier<List<JournalEntry>> {
 
   Future<void> remove(int entryId) async {
     await _repo.deleteJournal(combatId, entryId);
-    state = AsyncData([for (final e in state.value ?? const <JournalEntry>[]) if (e.id != entryId) e]);
+    state = AsyncData([
+      for (final e in state.value ?? const <JournalEntry>[])
+        if (e.id != entryId) e,
+    ]);
   }
 }

@@ -465,5 +465,31 @@
         "type": "int"
       }
     }
+  },
+  "catAltarsDetail": "Briser les autels et influences spirituelles.",
+  "catBlockagesDetail": "Faire tomber les obstacles et résistances.",
+  "catGenerationalDetail": "Rompre les schémas hérités de la lignée.",
+  "catDeliveranceDetail": "Être libéré des liens et oppressions.",
+  "catHealingDetail": "Recevoir la guérison du corps et de l’âme.",
+  "catProvisionDetail": "Voir Dieu pourvoir à mes besoins.",
+  "catFamilyDetail": "Bénir, restaurer et protéger mon foyer.",
+  "catAddictionDetail": "Être libre de ce qui me tient captif.",
+  "catDirectionDetail": "Recevoir la sagesse et la direction de Dieu.",
+  "catOtherDetail": "Un autre domaine, selon ton besoin.",
+  "stepCombat": "Combat",
+  "stepIntention": "Intention",
+  "stepConfirm": "Confirmation",
+  "newCombatChooseTitle": "Choisis ton combat spirituel",
+  "newCombatChooseSubtitle": "Identifie le domaine où tu veux voir Dieu agir avec puissance.",
+  "chooseDuration": "Choisis la durée du combat",
+  "chooseDurationHint": "Engage-toi sur une période de prière et de persévérance.",
+  "confirmCombatTitle": "Prêt pour le combat ?",
+  "stonesToFall": "{count} pierres à faire tomber",
+  "@stonesToFall": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

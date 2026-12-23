@@ -989,4 +989,66 @@ class L10nEn extends L10n {
 
   @override
   String get statusActive => 'Ongoing';
+
+  @override
+  String get catAltarsDetail => 'Tear down altars and spiritual influences.';
+
+  @override
+  String get catBlockagesDetail => 'Bring down obstacles and resistance.';
+
+  @override
+  String get catGenerationalDetail =>
+      'Break patterns inherited through the family line.';
+
+  @override
+  String get catDeliveranceDetail => 'Be set free from bonds and oppression.';
+
+  @override
+  String get catHealingDetail => 'Receive healing in body and soul.';
+
+  @override
+  String get catProvisionDetail => 'See God provide for my needs.';
+
+  @override
+  String get catFamilyDetail => 'Bless, restore and protect my home.';
+
+  @override
+  String get catAddictionDetail => 'Be free from what holds me captive.';
+
+  @override
+  String get catDirectionDetail => 'Receive God’s wisdom and direction.';
+
+  @override
+  String get catOtherDetail => 'Another area, as you need.';
+
+  @override
+  String get stepCombat => 'Battle';
+
+  @override
+  String get stepIntention => 'Intention';
+
+  @override
+  String get stepConfirm => 'Confirm';
+
+  @override
+  String get newCombatChooseTitle => 'Choose your spiritual battle';
+
+  @override
+  String get newCombatChooseSubtitle =>
+      'Name the area where you want to see God move in power.';
+
+  @override
+  String get chooseDuration => 'Choose the length of the battle';
+
+  @override
+  String get chooseDurationHint =>
+      'Commit to a season of prayer and perseverance.';
+
+  @override
+  String get confirmCombatTitle => 'Ready for battle?';
+
+  @override
+  String stonesToFall(int count) {
+    return '$count stones to bring down';
+  }
 }

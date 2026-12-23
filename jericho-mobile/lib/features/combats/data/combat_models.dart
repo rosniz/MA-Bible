@@ -22,17 +22,30 @@ enum CombatCategory {
   static CombatCategory parse(String? key) => values.asNameMap()[key] ?? other;
 
   String label(L10n l10n) => switch (this) {
-        altars => l10n.catAltars,
-        blockages => l10n.catBlockages,
-        generational => l10n.catGenerational,
-        deliverance => l10n.catDeliverance,
-        healing => l10n.catHealing,
-        provision => l10n.catProvision,
-        family => l10n.catFamily,
-        addiction => l10n.catAddiction,
-        direction => l10n.catDirection,
-        other => l10n.catOther,
-      };
+    altars => l10n.catAltars,
+    blockages => l10n.catBlockages,
+    generational => l10n.catGenerational,
+    deliverance => l10n.catDeliverance,
+    healing => l10n.catHealing,
+    provision => l10n.catProvision,
+    family => l10n.catFamily,
+    addiction => l10n.catAddiction,
+    direction => l10n.catDirection,
+    other => l10n.catOther,
+  };
+
+  String detail(L10n l10n) => switch (this) {
+    altars => l10n.catAltarsDetail,
+    blockages => l10n.catBlockagesDetail,
+    generational => l10n.catGenerationalDetail,
+    deliverance => l10n.catDeliveranceDetail,
+    healing => l10n.catHealingDetail,
+    provision => l10n.catProvisionDetail,
+    family => l10n.catFamilyDetail,
+    addiction => l10n.catAddictionDetail,
+    direction => l10n.catDirectionDetail,
+    other => l10n.catOtherDetail,
+  };
 }
 
 enum CombatStatus { active, victory, abandoned }
@@ -41,11 +54,11 @@ class DaySummary {
   const DaySummary({required this.day, required this.available, required this.completed, this.theme});
 
   factory DaySummary.fromJson(Map<String, dynamic> j) => DaySummary(
-        day: j['day'] as int,
-        available: j['available'] as bool? ?? false,
-        completed: j['completed'] as bool? ?? false,
-        theme: j['theme'] as String?,
-      );
+    day: j['day'] as int,
+    available: j['available'] as bool? ?? false,
+    completed: j['completed'] as bool? ?? false,
+    theme: j['theme'] as String?,
+  );
 
   final int day;
   final bool available;
@@ -71,20 +84,20 @@ class Combat {
   });
 
   factory Combat.fromJson(Map<String, dynamic> j) => Combat(
-        id: j['id'] as int,
-        category: CombatCategory.parse(j['category'] as String?),
-        title: j['title'] as String,
-        intention: (j['intention'] as String?) ?? '',
-        durationDays: j['duration_days'] as int,
-        startedOn: DateTime.parse(j['started_on'] as String),
-        status: CombatStatus.values.asNameMap()[j['status']] ?? CombatStatus.active,
-        currentDay: j['current_day'] as int,
-        daysCompleted: j['days_completed'] as int,
-        streak: j['streak'] as int? ?? 0,
-        days: [for (final d in (j['days'] as List? ?? const [])) DaySummary.fromJson(d as Map<String, dynamic>)],
-        victoryAt: j['victory_at'] == null ? null : DateTime.parse(j['victory_at'] as String).toLocal(),
-        testimony: (j['testimony'] as String?) ?? '',
-      );
+    id: j['id'] as int,
+    category: CombatCategory.parse(j['category'] as String?),
+    title: j['title'] as String,
+    intention: (j['intention'] as String?) ?? '',
+    durationDays: j['duration_days'] as int,
+    startedOn: DateTime.parse(j['started_on'] as String),
+    status: CombatStatus.values.asNameMap()[j['status']] ?? CombatStatus.active,
+    currentDay: j['current_day'] as int,
+    daysCompleted: j['days_completed'] as int,
+    streak: j['streak'] as int? ?? 0,
+    days: [for (final d in (j['days'] as List? ?? const [])) DaySummary.fromJson(d as Map<String, dynamic>)],
+    victoryAt: j['victory_at'] == null ? null : DateTime.parse(j['victory_at'] as String).toLocal(),
+    testimony: (j['testimony'] as String?) ?? '',
+  );
 
   final int id;
   final CombatCategory category;
@@ -116,15 +129,21 @@ enum DayStep { verse, meditation, prayer, action }
 enum PrayerPart { praise, repentance, proclamation, warfare, thanksgiving }
 
 class CombatVerse {
-  const CombatVerse({required this.bookId, required this.chapter, required this.verseStart, required this.verseEnd, required this.text});
+  const CombatVerse({
+    required this.bookId,
+    required this.chapter,
+    required this.verseStart,
+    required this.verseEnd,
+    required this.text,
+  });
 
   factory CombatVerse.fromJson(Map<String, dynamic> j) => CombatVerse(
-        bookId: j['book_id'] as int,
-        chapter: j['chapter'] as int,
-        verseStart: j['verse_start'] as int,
-        verseEnd: j['verse_end'] as int,
-        text: j['text'] as String,
-      );
+    bookId: j['book_id'] as int,
+    chapter: j['chapter'] as int,
+    verseStart: j['verse_start'] as int,
+    verseEnd: j['verse_end'] as int,
+    text: j['text'] as String,
+  );
 
   final int bookId;
   final int chapter;
@@ -185,15 +204,21 @@ class CombatDay {
 enum JournalKind { sign, progress, note }
 
 class JournalEntry {
-  const JournalEntry({required this.id, required this.kind, required this.text, required this.createdAt, this.dayNumber});
+  const JournalEntry({
+    required this.id,
+    required this.kind,
+    required this.text,
+    required this.createdAt,
+    this.dayNumber,
+  });
 
   factory JournalEntry.fromJson(Map<String, dynamic> j) => JournalEntry(
-        id: j['id'] as int,
-        kind: JournalKind.values.asNameMap()[j['kind']] ?? JournalKind.note,
-        text: j['text'] as String,
-        createdAt: DateTime.parse(j['created_at'] as String).toLocal(),
-        dayNumber: j['day_number'] as int?,
-      );
+    id: j['id'] as int,
+    kind: JournalKind.values.asNameMap()[j['kind']] ?? JournalKind.note,
+    text: j['text'] as String,
+    createdAt: DateTime.parse(j['created_at'] as String).toLocal(),
+    dayNumber: j['day_number'] as int?,
+  );
 
   final int id;
   final JournalKind kind;

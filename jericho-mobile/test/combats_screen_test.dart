@@ -34,6 +34,12 @@ void main() {
     await tester.pumpAndSettle();
     tester.takeException();
     await tester.tap(find.text('Briser les autels'));
+    await tester.pump();
+    // Le bouton est en bas de la liste, construite au fil du défilement.
+    final next = find.text('Continuer');
+    await tester.scrollUntilVisible(next, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await tester.tap(next);
     // Pas de pumpAndSettle : le curseur du champ clignote sans fin.
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Dis-le avec tes mots'), findsOneWidget);

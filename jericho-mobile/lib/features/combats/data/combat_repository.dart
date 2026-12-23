@@ -87,15 +87,19 @@ class CombatRepository {
     required String language,
   }) async {
     final now = DateTime.now();
-    final res = await _api.post<Map<String, dynamic>>('/combats/', data: {
-      'category': category.name,
-      'title': title.trim(),
-      'intention': intention.trim(),
-      'duration_days': durationDays,
-      'started_on': '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}',
-      'profile': profile,
-      'language': language,
-    });
+    final res = await _api.post<Map<String, dynamic>>(
+      '/combats/',
+      data: {
+        'category': category.name,
+        'title': title.trim(),
+        'intention': intention.trim(),
+        'duration_days': durationDays,
+        'started_on':
+            '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}',
+        'profile': profile,
+        'language': language,
+      },
+    );
     return Combat.fromJson(res.data!);
   }
 
@@ -108,7 +112,10 @@ class CombatRepository {
   }
 
   Future<Combat> victory(int combatId, String testimony) async {
-    final res = await _api.post<Map<String, dynamic>>('/combats/$combatId/victory/', data: {'testimony': testimony.trim()});
+    final res = await _api.post<Map<String, dynamic>>(
+      '/combats/$combatId/victory/',
+      data: {'testimony': testimony.trim()},
+    );
     return Combat.fromJson(res.data!);
   }
 
@@ -118,11 +125,10 @@ class CombatRepository {
   }
 
   Future<JournalEntry> addJournal(int combatId, {required JournalKind kind, required String text, int? day}) async {
-    final res = await _api.post<Map<String, dynamic>>('/combats/$combatId/journal/', data: {
-      'kind': kind.name,
-      'text': text.trim(),
-      'day_number': ?day,
-    });
+    final res = await _api.post<Map<String, dynamic>>(
+      '/combats/$combatId/journal/',
+      data: {'kind': kind.name, 'text': text.trim(), 'day_number': ?day},
+    );
     return JournalEntry.fromJson(res.data!);
   }
 
@@ -137,5 +143,7 @@ class CombatRepository {
     return day;
   }
 
-  static List<Combat> _parseList(List<dynamic> list) => [for (final c in list) Combat.fromJson(c as Map<String, dynamic>)];
+  static List<Combat> _parseList(List<dynamic> list) => [
+    for (final c in list) Combat.fromJson(c as Map<String, dynamic>),
+  ];
 }

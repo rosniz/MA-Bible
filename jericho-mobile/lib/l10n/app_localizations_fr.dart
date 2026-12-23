@@ -997,4 +997,67 @@ class L10nFr extends L10n {
 
   @override
   String get statusActive => 'En cours';
+
+  @override
+  String get catAltarsDetail => 'Briser les autels et influences spirituelles.';
+
+  @override
+  String get catBlockagesDetail => 'Faire tomber les obstacles et résistances.';
+
+  @override
+  String get catGenerationalDetail =>
+      'Rompre les schémas hérités de la lignée.';
+
+  @override
+  String get catDeliveranceDetail => 'Être libéré des liens et oppressions.';
+
+  @override
+  String get catHealingDetail => 'Recevoir la guérison du corps et de l’âme.';
+
+  @override
+  String get catProvisionDetail => 'Voir Dieu pourvoir à mes besoins.';
+
+  @override
+  String get catFamilyDetail => 'Bénir, restaurer et protéger mon foyer.';
+
+  @override
+  String get catAddictionDetail => 'Être libre de ce qui me tient captif.';
+
+  @override
+  String get catDirectionDetail =>
+      'Recevoir la sagesse et la direction de Dieu.';
+
+  @override
+  String get catOtherDetail => 'Un autre domaine, selon ton besoin.';
+
+  @override
+  String get stepCombat => 'Combat';
+
+  @override
+  String get stepIntention => 'Intention';
+
+  @override
+  String get stepConfirm => 'Confirmation';
+
+  @override
+  String get newCombatChooseTitle => 'Choisis ton combat spirituel';
+
+  @override
+  String get newCombatChooseSubtitle =>
+      'Identifie le domaine où tu veux voir Dieu agir avec puissance.';
+
+  @override
+  String get chooseDuration => 'Choisis la durée du combat';
+
+  @override
+  String get chooseDurationHint =>
+      'Engage-toi sur une période de prière et de persévérance.';
+
+  @override
+  String get confirmCombatTitle => 'Prêt pour le combat ?';
+
+  @override
+  String stonesToFall(int count) {
+    return '$count pierres à faire tomber';
+  }
 }
