@@ -1281,4 +1281,58 @@ class L10nFr extends L10n {
   @override
   String get passwordNumeric =>
       'Le mot de passe ne peut pas être uniquement des chiffres';
+
+  @override
+  String get meTitle => 'Moi — Mon profil';
+
+  @override
+  String get meSubtitle => 'Mon parcours, mes combats et mes paramètres';
+
+  @override
+  String get editProfile => 'Modifier le profil';
+
+  @override
+  String get withoutAccount => 'Sans compte';
+
+  @override
+  String get statCombatsLed => 'Combats menés';
+
+  @override
+  String get statVictories => 'Victoires';
+
+  @override
+  String get statPrayerDays => 'Jours de prière';
+
+  @override
+  String get statFavorites => 'Favoris';
+
+  @override
+  String get statNotes => 'Notes';
+
+  @override
+  String get spiritualJourney => 'Mon parcours spirituel';
+
+  @override
+  String get spiritualJourneyBody =>
+      'Voir mes combats, mes victoires et mon journal';
+
+  @override
+  String get settingsTitle => 'Paramètres';
+
+  @override
+  String get myAccount => 'Mon compte';
+
+  @override
+  String get myVerses => 'Mes versets';
+
+  @override
+  String get aboutJericho => 'À propos de Jéricho';
+
+  @override
+  String aboutBody(String version) {
+    return 'Version $version, licences';
+  }
+
+  @override
+  String get aboutLegalese => 'La Parole pour faire tomber les murailles.';
 }

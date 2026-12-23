@@ -597,5 +597,29 @@
   "pwRuleLength": "Au moins 8 caractères",
   "pwRuleNotNumeric": "Pas uniquement des chiffres",
   "pwRuleStrong": "Un chiffre et un caractère spécial (conseillé)",
-  "passwordNumeric": "Le mot de passe ne peut pas être uniquement des chiffres"
+  "passwordNumeric": "Le mot de passe ne peut pas être uniquement des chiffres",
+  "meTitle": "Moi — Mon profil",
+  "meSubtitle": "Mon parcours, mes combats et mes paramètres",
+  "editProfile": "Modifier le profil",
+  "withoutAccount": "Sans compte",
+  "statCombatsLed": "Combats menés",
+  "statVictories": "Victoires",
+  "statPrayerDays": "Jours de prière",
+  "statFavorites": "Favoris",
+  "statNotes": "Notes",
+  "spiritualJourney": "Mon parcours spirituel",
+  "spiritualJourneyBody": "Voir mes combats, mes victoires et mon journal",
+  "settingsTitle": "Paramètres",
+  "myAccount": "Mon compte",
+  "myVerses": "Mes versets",
+  "aboutJericho": "À propos de Jéricho",
+  "aboutBody": "Version {version}, licences",
+  "aboutLegalese": "La Parole pour faire tomber les murailles.",
+  "@aboutBody": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

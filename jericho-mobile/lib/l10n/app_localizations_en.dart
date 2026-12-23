@@ -1269,4 +1269,58 @@ class L10nEn extends L10n {
 
   @override
   String get passwordNumeric => 'The password can\'t be only digits';
+
+  @override
+  String get meTitle => 'Me — My profile';
+
+  @override
+  String get meSubtitle => 'My journey, my combats and my settings';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get withoutAccount => 'No account';
+
+  @override
+  String get statCombatsLed => 'Combats';
+
+  @override
+  String get statVictories => 'Victories';
+
+  @override
+  String get statPrayerDays => 'Days of prayer';
+
+  @override
+  String get statFavorites => 'Favorites';
+
+  @override
+  String get statNotes => 'Notes';
+
+  @override
+  String get spiritualJourney => 'My spiritual journey';
+
+  @override
+  String get spiritualJourneyBody =>
+      'See my combats, my victories and my journal';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get myAccount => 'My account';
+
+  @override
+  String get myVerses => 'My verses';
+
+  @override
+  String get aboutJericho => 'About Jéricho';
+
+  @override
+  String aboutBody(String version) {
+    return 'Version $version, licenses';
+  }
+
+  @override
+  String get aboutLegalese => 'The Word that brings walls down.';
 }

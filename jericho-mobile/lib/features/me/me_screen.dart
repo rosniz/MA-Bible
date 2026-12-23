@@ -4,12 +4,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/language.dart';
 import '../../core/theme.dart';
+import '../../core/widgets/dawn_scene.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../bible/bible_providers.dart';
+import '../combats/combat_providers.dart';
+import '../combats/data/combat_models.dart';
 import '../home_widget/home_widget_sync.dart';
+import '../onboarding/onboarding_screens.dart';
 import '../onboarding/onboarding_state.dart';
+import '../prayer/prayer_audio.dart';
 import '../reminders/reminder_tile.dart';
+
+const _appVersion = '1.0.0';
 
 class MeScreen extends ConsumerWidget {
   const MeScreen({super.key});
@@ -21,6 +28,7 @@ class MeScreen extends ConsumerWidget {
     final profile = ref.watch(userProfileProvider);
     final favorites = ref.watch(favoritesProvider).length;
     final notes = ref.watch(notesProvider).length;
+    final combats = user == null ? const <Combat>[] : (ref.watch(combatsProvider).value ?? const <Combat>[]);
 
     final profileLabel = switch (profile) {
       UserProfile.child => l10n.profileChild,
@@ -31,102 +39,390 @@ class MeScreen extends ConsumerWidget {
       null => '—',
     };
 
+    final stats = user == null
+        ? [
+            (Icons.star_outline_rounded, '$favorites', l10n.statFavorites),
+            (Icons.sticky_note_2_outlined, '$notes', l10n.statNotes),
+          ]
+        : [
+            (Icons.flag_outlined, '${combats.length}', l10n.statCombatsLed),
+            (
+              Icons.emoji_events_outlined,
+              '${combats.where((c) => c.status == CombatStatus.victory).length}',
+              l10n.statVictories,
+            ),
+            (
+              Icons.local_fire_department_outlined,
+              '${combats.fold<int>(0, (n, c) => n + c.daysCompleted)}',
+              l10n.statPrayerDays,
+            ),
+          ];
+
     return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
-          children: [
-            Text(l10n.navMe, style: fraunces(30)),
-            const SizedBox(height: 20),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l10n.account.toUpperCase(),
-                        style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.amber)),
-                    const SizedBox(height: 12),
-                    if (user != null) ...[
-                      Text(user.firstName, style: fraunces(22)),
-                      const SizedBox(height: 4),
-                      Text(user.email, style: inter(14, color: JColors.textMuted)),
-                      const SizedBox(height: 16),
-                      OutlinedButton(
-                        onPressed: () => ref.read(authControllerProvider.notifier).logout(),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: JColors.text,
-                          side: const BorderSide(color: JColors.border),
-                          minimumSize: const Size.fromHeight(48),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                        ),
-                        child: Text(l10n.logout),
+      body: Stack(
+        children: [
+          ListView(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+            children: [
+              Bleed(
+                by: 16,
+                child: DawnHeader(
+                  child: SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const JerichoLogo(size: 20),
+                          const SizedBox(height: 18),
+                          Text(l10n.meTitle, style: fraunces(28)),
+                          const SizedBox(height: 4),
+                          Text(l10n.meSubtitle, style: inter(14, color: JColors.textMuted)),
+                        ],
                       ),
-                    ] else ...[
-                      Text(l10n.notSignedIn, style: inter(15, height: 1.5)),
-                      const SizedBox(height: 16),
-                      FilledButton(onPressed: () => context.push('/welcome/account'), child: Text(l10n.createAccount)),
-                      const SizedBox(height: 4),
-                      Center(
-                        child: TextButton(
-                          onPressed: () => context.push('/welcome/account?mode=login'),
-                          child: Text(l10n.login, style: inter(15, weight: FontWeight.w500, color: JColors.amber)),
+                    ),
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  Container(
+                    width: 84,
+                    height: 84,
+                    padding: const EdgeInsets.all(3),
+                    decoration: const BoxDecoration(shape: BoxShape.circle, color: JColors.amber),
+                    child: ClipOval(
+                      child: Image.asset(
+                        'assets/illustrations/avatar_${(profile ?? UserProfile.adult).name}.webp',
+                        fit: BoxFit.cover,
+                        excludeFromSemantics: true,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          user == null || user.firstName.isEmpty ? l10n.withoutAccount : user.firstName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: fraunces(24),
+                        ),
+                        const SizedBox(height: 2),
+                        Row(
+                          children: [
+                            const Icon(Icons.workspace_premium_outlined, color: JColors.amber, size: 18),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(profileLabel, style: inter(14, color: JColors.textMuted)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          onPressed: () => context.push('/welcome/profile?edit=1'),
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(0, 36),
+                            padding: const EdgeInsets.symmetric(horizontal: 14),
+                            foregroundColor: JColors.text,
+                            side: const BorderSide(color: JColors.amber),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          icon: const Icon(Icons.edit_outlined, size: 16, color: JColors.amber),
+                          label: Text(l10n.editProfile, style: inter(13, weight: FontWeight.w600)),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (i, (icon, value, label)) in stats.indexed) ...[
+                      if (i > 0) const SizedBox(width: 8),
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                          decoration: BoxDecoration(
+                            color: JColors.surface,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: JColors.border),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(icon, color: JColors.amber, size: 26),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(value, style: inter(20, weight: FontWeight.w700)),
+                                    Text(label, maxLines: 2, style: inter(11.5, color: JColors.textMuted, height: 1.2)),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Card(
-              clipBehavior: Clip.antiAlias,
-              child: Column(
-                children: [
-                  ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                    leading: const Icon(Icons.person_outline_rounded, color: JColors.amber),
-                    title: Text(l10n.myProfile, style: inter(16, weight: FontWeight.w500)),
-                    subtitle: Text(profileLabel, style: inter(13, color: JColors.textMuted)),
-                    trailing: Text(l10n.change, style: inter(14, weight: FontWeight.w600, color: JColors.amber)),
-                    onTap: () => context.push('/welcome/profile?edit=1'),
+              if (user != null) ...[
+                const SizedBox(height: 14),
+                DawnCard(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+                  sceneWidth: 0.4,
+                  onTap: () => context.go('/combats'),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.track_changes_rounded, color: JColors.amber, size: 36),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(l10n.spiritualJourney, style: fraunces(18)),
+                            const SizedBox(height: 2),
+                            Text(l10n.spiritualJourneyBody, style: inter(13, color: JColors.textMuted)),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right_rounded, color: JColors.text),
+                    ],
                   ),
-                  const Divider(height: 1, indent: 20, endIndent: 20),
-                  const ReminderTile(),
-                  const Divider(height: 1, indent: 20, endIndent: 20),
-                  const _LanguageTile(),
-                  const Divider(height: 1, indent: 20, endIndent: 20),
-                  ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                    leading: const Icon(Icons.wallpaper_rounded, color: JColors.amber),
-                    title: Text(l10n.wallpaperTitle, style: inter(16, weight: FontWeight.w500)),
-                    subtitle: Text(l10n.wallpaperBody, style: inter(13, color: JColors.textMuted)),
-                    trailing: const Icon(Icons.chevron_right_rounded, color: JColors.textMuted),
-                    onTap: () async {
-                      final messenger = ScaffoldMessenger.of(context);
-                      if (!await openWallpaperPicker()) {
-                        messenger.showSnackBar(SnackBar(content: Text(l10n.wallpaperUnavailable)));
-                      }
-                    },
+                ),
+              ] else ...[
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: JColors.amberSurface,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: JColors.amberBorder),
                   ),
-                  const Divider(height: 1, indent: 20, endIndent: 20),
-                  ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                    leading: const Icon(Icons.star_outline_rounded, color: JColors.amber),
-                    title: Text(l10n.favoritesCount(favorites), style: inter(16, weight: FontWeight.w500)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(l10n.notSignedIn, style: inter(14.5, height: 1.5)),
+                      const SizedBox(height: 14),
+                      FilledButton(onPressed: () => context.push('/welcome/account'), child: Text(l10n.createAccount)),
+                      TextButton(
+                        onPressed: () => context.push('/welcome/account?mode=login'),
+                        child: Text(
+                          l10n.login,
+                          style: inter(15, weight: FontWeight.w600, color: JColors.amber),
+                        ),
+                      ),
+                    ],
                   ),
-                  const Divider(height: 1, indent: 20, endIndent: 20),
-                  ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                    leading: const Icon(Icons.sticky_note_2_outlined, color: JColors.amber),
-                    title: Text(l10n.notesCount(notes), style: inter(16, weight: FontWeight.w500)),
-                  ),
-                ],
+                ),
+              ],
+              const SizedBox(height: 22),
+              Text(l10n.settingsTitle, style: fraunces(22)),
+              const SizedBox(height: 10),
+              if (user != null)
+                _SettingTile(
+                  icon: Icons.person_outline_rounded,
+                  title: l10n.myAccount,
+                  subtitle: user.email,
+                  onTap: () => _accountSheet(context, ref, user),
+                ),
+              _SettingCard(
+                child: ReminderTile(
+                  contentPadding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+                  leading: const _IconTile(Icons.notifications_none_rounded),
+                  titleStyle: fraunces(16.5),
+                ),
               ),
-            ),
-          ],
-        ),
+              const _VoiceTile(),
+              const _LanguageTile(),
+              _SettingTile(
+                icon: Icons.wallpaper_rounded,
+                title: l10n.wallpaperTitle,
+                subtitle: l10n.wallpaperBody,
+                onTap: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  if (!await openWallpaperPicker()) {
+                    messenger.showSnackBar(SnackBar(content: Text(l10n.wallpaperUnavailable)));
+                  }
+                },
+              ),
+              _SettingTile(
+                icon: Icons.bookmark_border_rounded,
+                title: l10n.myVerses,
+                subtitle: '${l10n.favoritesCount(favorites)} · ${l10n.notesCount(notes)}',
+              ),
+              _SettingTile(
+                icon: Icons.info_outline_rounded,
+                title: l10n.aboutJericho,
+                subtitle: l10n.aboutBody(_appVersion),
+                onTap: () => showAboutDialog(
+                  context: context,
+                  applicationName: l10n.appName,
+                  applicationVersion: _appVersion,
+                  applicationIcon: const JerichoMark(size: 48),
+                  applicationLegalese: l10n.aboutLegalese,
+                ),
+              ),
+            ],
+          ),
+          // Une bande sombre sous la barre d'état pour que le texte n'y passe pas.
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            height: MediaQuery.paddingOf(context).top,
+            child: const ColoredBox(color: JColors.background),
+          ),
+        ],
       ),
+    );
+  }
+
+  Future<void> _accountSheet(BuildContext context, WidgetRef ref, AuthUser user) => showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    builder: (ctx) {
+      final l10n = L10n.of(ctx);
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l10n.myAccount, style: fraunces(22)),
+              const SizedBox(height: 14),
+              if (user.firstName.isNotEmpty) Text(user.firstName, style: inter(16, weight: FontWeight.w600)),
+              Text(user.email, style: inter(14, color: JColors.textMuted)),
+              const SizedBox(height: 20),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  ref.read(authControllerProvider.notifier).logout();
+                },
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: JColors.text,
+                  side: const BorderSide(color: JColors.border),
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                icon: const Icon(Icons.logout_rounded),
+                label: Text(l10n.logout),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// Une carte de réglage : icône dorée, titre, détail et chevron.
+class _SettingCard extends StatelessWidget {
+  const _SettingCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Material(
+      color: JColors.surface,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: JColors.border),
+      ),
+      child: child,
+    ),
+  );
+}
+
+class _IconTile extends StatelessWidget {
+  const _IconTile(this.icon);
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 42,
+    height: 42,
+    decoration: BoxDecoration(color: JColors.amberSurface, borderRadius: BorderRadius.circular(12)),
+    child: Icon(icon, color: JColors.amber, size: 22),
+  );
+}
+
+class _SettingTile extends StatelessWidget {
+  const _SettingTile({required this.icon, required this.title, required this.subtitle, this.onTap});
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => _SettingCard(
+    child: ListTile(
+      contentPadding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+      leading: _IconTile(icon),
+      title: Text(title, style: fraunces(16.5)),
+      subtitle: Text(subtitle, style: inter(13, color: JColors.textMuted)),
+      trailing: onTap == null ? null : const Icon(Icons.chevron_right_rounded, color: JColors.textMuted),
+      onTap: onTap,
+    ),
+  );
+}
+
+/// Voix de la prière lue (« Prier les yeux fermés »).
+class _VoiceTile extends ConsumerWidget {
+  const _VoiceTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = L10n.of(context);
+    final voice = ref.watch(prayerVoiceProvider);
+    String label(PrayerVoice v) => v == PrayerVoice.female ? l10n.voiceFemale : l10n.voiceMale;
+
+    Future<void> pick() async {
+      final picked = await showModalBottomSheet<PrayerVoice>(
+        context: context,
+        showDragHandle: true,
+        builder: (ctx) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                child: Text(l10n.prayerVoice, style: fraunces(22)),
+              ),
+              for (final v in PrayerVoice.values)
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+                  title: Text(label(v), style: inter(16, weight: FontWeight.w500)),
+                  trailing: v == voice ? const Icon(Icons.check_rounded, color: JColors.amber) : null,
+                  onTap: () => Navigator.pop(ctx, v),
+                ),
+              const SizedBox(height: 8),
+            ],
+          ),
+        ),
+      );
+      if (picked != null) ref.read(prayerVoiceProvider.notifier).set(picked);
+    }
+
+    return _SettingTile(
+      icon: Icons.record_voice_over_outlined,
+      title: l10n.prayerVoice,
+      subtitle: label(voice),
+      onTap: pick,
     );
   }
 }
@@ -140,10 +436,10 @@ class _LanguageTile extends ConsumerWidget {
     final l10n = L10n.of(context);
     final choice = ref.watch(appLanguageProvider);
     String label(AppLanguage l) => switch (l) {
-          AppLanguage.system => l10n.languageSystem,
-          AppLanguage.fr => 'Français',
-          AppLanguage.en => 'English',
-        };
+      AppLanguage.system => l10n.languageSystem,
+      AppLanguage.fr => 'Français',
+      AppLanguage.en => 'English',
+    };
     final bible = ref.watch(appLocaleProvider).languageCode == 'en' ? 'World English Bible' : 'Louis Segond 1910';
 
     Future<void> pick() async {
@@ -154,35 +450,38 @@ class _LanguageTile extends ConsumerWidget {
         builder: (ctx) => SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
-                child: Text(l10n.languageTitle, style: fraunces(22)),
-              ),
-              for (final l in AppLanguage.values)
-                ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 24),
-                  title: Text(label(l), style: inter(16, weight: FontWeight.w500)),
-                  subtitle: l == AppLanguage.system
-                      ? null
-                      : Text(l == AppLanguage.fr ? 'Bible : Louis Segond 1910' : 'Bible: World English Bible',
-                          style: inter(13, color: JColors.textMuted)),
-                  trailing: l == choice ? const Icon(Icons.check_rounded, color: JColors.amber) : null,
-                  onTap: () => Navigator.pop(ctx, l),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
+                  child: Text(l10n.languageTitle, style: fraunces(22)),
                 ),
-            ]),
+                for (final l in AppLanguage.values)
+                  ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+                    title: Text(label(l), style: inter(16, weight: FontWeight.w500)),
+                    subtitle: l == AppLanguage.system
+                        ? null
+                        : Text(
+                            l == AppLanguage.fr ? 'Bible : Louis Segond 1910' : 'Bible: World English Bible',
+                            style: inter(13, color: JColors.textMuted),
+                          ),
+                    trailing: l == choice ? const Icon(Icons.check_rounded, color: JColors.amber) : null,
+                    onTap: () => Navigator.pop(ctx, l),
+                  ),
+              ],
+            ),
           ),
         ),
       );
       if (picked != null) ref.read(appLanguageProvider.notifier).set(picked);
     }
 
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-      leading: const Icon(Icons.translate_rounded, color: JColors.amber),
-      title: Text(l10n.languageTitle, style: inter(16, weight: FontWeight.w500)),
-      subtitle: Text('${label(choice)} · $bible', style: inter(13, color: JColors.textMuted)),
-      trailing: const Icon(Icons.chevron_right_rounded, color: JColors.textMuted),
+    return _SettingTile(
+      icon: Icons.translate_rounded,
+      title: l10n.languageTitle,
+      subtitle: '${label(choice)} · $bible',
       onTap: pick,
     );
   }

@@ -8,9 +8,19 @@ import 'reminders.dart';
 
 /// Interrupteur du rappel quotidien, avec choix de l'heure.
 class ReminderTile extends ConsumerWidget {
-  const ReminderTile({super.key, this.contentPadding = const EdgeInsets.symmetric(horizontal: 20, vertical: 4)});
+  const ReminderTile({
+    super.key,
+    this.contentPadding = const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+    this.leading,
+    this.titleStyle,
+  });
 
   final EdgeInsetsGeometry contentPadding;
+
+  /// Remplace l'icône de cloche par défaut.
+  final Widget? leading;
+
+  final TextStyle? titleStyle;
 
   static const _defaultTime = (hour: 6, minute: 0);
 
@@ -36,15 +46,17 @@ class ReminderTile extends ConsumerWidget {
     final time = ref.watch(reminderTimeProvider);
     final label = time == null
         ? l10n.reminderOff
-        : l10n.reminderAt(MaterialLocalizations.of(context).formatTimeOfDay(
-            TimeOfDay(hour: time.hour, minute: time.minute),
-            alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
-          ));
+        : l10n.reminderAt(
+            MaterialLocalizations.of(context).formatTimeOfDay(
+              TimeOfDay(hour: time.hour, minute: time.minute),
+              alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+            ),
+          );
 
     return ListTile(
       contentPadding: contentPadding,
-      leading: const Icon(Icons.notifications_none_rounded, color: JColors.amber),
-      title: Text(l10n.reminderTitle, style: inter(16, weight: FontWeight.w500)),
+      leading: leading ?? const Icon(Icons.notifications_none_rounded, color: JColors.amber),
+      title: Text(l10n.reminderTitle, style: titleStyle ?? inter(16, weight: FontWeight.w500)),
       subtitle: Text(label, style: inter(13, color: time == null ? JColors.textMuted : JColors.amber)),
       onTap: () => _pick(context, ref, time ?? _defaultTime),
       trailing: Switch(

@@ -2319,6 +2319,108 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Le mot de passe ne peut pas être uniquement des chiffres'**
   String get passwordNumeric;
+
+  /// No description provided for @meTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moi — Mon profil'**
+  String get meTitle;
+
+  /// No description provided for @meSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon parcours, mes combats et mes paramètres'**
+  String get meSubtitle;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le profil'**
+  String get editProfile;
+
+  /// No description provided for @withoutAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans compte'**
+  String get withoutAccount;
+
+  /// No description provided for @statCombatsLed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combats menés'**
+  String get statCombatsLed;
+
+  /// No description provided for @statVictories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Victoires'**
+  String get statVictories;
+
+  /// No description provided for @statPrayerDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours de prière'**
+  String get statPrayerDays;
+
+  /// No description provided for @statFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get statFavorites;
+
+  /// No description provided for @statNotes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notes'**
+  String get statNotes;
+
+  /// No description provided for @spiritualJourney.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon parcours spirituel'**
+  String get spiritualJourney;
+
+  /// No description provided for @spiritualJourneyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes combats, mes victoires et mon journal'**
+  String get spiritualJourneyBody;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paramètres'**
+  String get settingsTitle;
+
+  /// No description provided for @myAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon compte'**
+  String get myAccount;
+
+  /// No description provided for @myVerses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes versets'**
+  String get myVerses;
+
+  /// No description provided for @aboutJericho.
+  ///
+  /// In fr, this message translates to:
+  /// **'À propos de Jéricho'**
+  String get aboutJericho;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version {version}, licences'**
+  String aboutBody(String version);
+
+  /// No description provided for @aboutLegalese.
+  ///
+  /// In fr, this message translates to:
+  /// **'La Parole pour faire tomber les murailles.'**
+  String get aboutLegalese;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

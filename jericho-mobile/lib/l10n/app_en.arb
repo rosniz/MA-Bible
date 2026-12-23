@@ -370,5 +370,22 @@
   "pwRuleLength": "At least 8 characters",
   "pwRuleNotNumeric": "Not only digits",
   "pwRuleStrong": "A digit and a special character (recommended)",
-  "passwordNumeric": "The password can't be only digits"
+  "passwordNumeric": "The password can't be only digits",
+  "meTitle": "Me — My profile",
+  "meSubtitle": "My journey, my combats and my settings",
+  "editProfile": "Edit profile",
+  "withoutAccount": "No account",
+  "statCombatsLed": "Combats",
+  "statVictories": "Victories",
+  "statPrayerDays": "Days of prayer",
+  "statFavorites": "Favorites",
+  "statNotes": "Notes",
+  "spiritualJourney": "My spiritual journey",
+  "spiritualJourneyBody": "See my combats, my victories and my journal",
+  "settingsTitle": "Settings",
+  "myAccount": "My account",
+  "myVerses": "My verses",
+  "aboutJericho": "About Jéricho",
+  "aboutBody": "Version {version}, licenses",
+  "aboutLegalese": "The Word that brings walls down."
 }
