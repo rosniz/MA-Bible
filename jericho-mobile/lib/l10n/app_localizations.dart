@@ -2421,6 +2421,114 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'La Parole pour faire tomber les murailles.'**
   String get aboutLegalese;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié ?'**
+  String get forgotPassword;
+
+  /// No description provided for @forgotTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe oublié'**
+  String get forgotTitle;
+
+  /// No description provided for @forgotBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indique l\'adresse e-mail de ton compte : nous t\'envoyons un code pour choisir un nouveau mot de passe.'**
+  String get forgotBody;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir un code'**
+  String get sendCode;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau mot de passe'**
+  String get resetTitle;
+
+  /// No description provided for @resetBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisis le code à 6 chiffres envoyé à {email}, puis choisis ton nouveau mot de passe.'**
+  String resetBody(String email);
+
+  /// No description provided for @resetCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code reçu par e-mail'**
+  String get resetCode;
+
+  /// No description provided for @codeInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code fait 6 chiffres'**
+  String get codeInvalid;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau mot de passe'**
+  String get newPassword;
+
+  /// No description provided for @savePasswordLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer et me connecter'**
+  String get savePasswordLogin;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer le code'**
+  String get resendCode;
+
+  /// No description provided for @codeSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code envoyé. Pense à regarder dans les courriers indésirables.'**
+  String get codeSent;
+
+  /// No description provided for @changeEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer d\'adresse'**
+  String get changeEmail;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ton compte ?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Saisis ton mot de passe pour confirmer.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteForever.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer définitivement'**
+  String get deleteForever;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compte a été supprimé.'**
+  String get accountDeleted;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

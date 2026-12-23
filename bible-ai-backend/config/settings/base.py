@@ -131,7 +131,15 @@ REST_FRAMEWORK = {
     ],
     # Configuration Swagger
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    # Limites des routes sensibles (mot de passe oublié).
+    'DEFAULT_THROTTLE_RATES': {
+        'password_reset': '5/hour',
+        'password_reset_confirm': '20/hour',
+    },
 }
+
+# Adresse d'expédition des e-mails (code de mot de passe oublié).
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='Jéricho <no-reply@visiontech.vision>')
 
 # JWT Settings
 from datetime import timedelta

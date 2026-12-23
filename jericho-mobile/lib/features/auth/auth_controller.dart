@@ -30,10 +30,12 @@ class AuthException implements Exception {
 
 final tokenStoreProvider = Provider<TokenStore>((ref) => TokenStore());
 
-final apiClientProvider = Provider<Dio>((ref) => buildApiClient(
-      ref.watch(tokenStoreProvider),
-      onSessionExpired: () => ref.read(authControllerProvider.notifier).signedOut(),
-    ));
+final apiClientProvider = Provider<Dio>(
+  (ref) => buildApiClient(
+    ref.watch(tokenStoreProvider),
+    onSessionExpired: () => ref.read(authControllerProvider.notifier).signedOut(),
+  ),
+);
 
 /// Utilisateur connecté (null = pas de compte ou déconnecté).
 /// Le profil est mis en cache localement pour démarrer sans réseau.
@@ -81,6 +83,43 @@ class AuthController extends Notifier<AuthUser?> {
       throw _toAuthException(e);
     }
     await login(email: email, password: password);
+  }
+
+  /// Envoie un code à 6 chiffres par e-mail (même réponse que le compte existe ou non).
+  Future<void> requestPasswordReset(String email, {required String language}) async {
+    try {
+      await _api.post<Map<String, dynamic>>(
+        '/users/password-reset/',
+        data: {'email': email.trim(), 'language': language},
+        options: Options(extra: {'auth': false}),
+      );
+    } on DioException catch (e) {
+      throw _toAuthException(e);
+    }
+  }
+
+  /// Enregistre le nouveau mot de passe avec le code reçu, puis connecte.
+  Future<void> confirmPasswordReset({required String email, required String code, required String password}) async {
+    try {
+      await _api.post<Map<String, dynamic>>(
+        '/users/password-reset/confirm/',
+        data: {'email': email.trim(), 'code': code.trim(), 'new_password': password},
+        options: Options(extra: {'auth': false}),
+      );
+    } on DioException catch (e) {
+      throw _toAuthException(e);
+    }
+    await login(email: email, password: password);
+  }
+
+  /// Supprime le compte sur le serveur, puis déconnecte le téléphone.
+  Future<void> deleteAccount(String password) async {
+    try {
+      await _api.post<void>('/users/delete-account/', data: {'password': password});
+    } on DioException catch (e) {
+      throw _toAuthException(e);
+    }
+    await logout();
   }
 
   Future<void> logout() async {

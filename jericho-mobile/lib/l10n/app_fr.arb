@@ -621,5 +621,30 @@
         "type": "String"
       }
     }
+  },
+  "forgotPassword": "Mot de passe oublié ?",
+  "forgotTitle": "Mot de passe oublié",
+  "forgotBody": "Indique l'adresse e-mail de ton compte : nous t'envoyons un code pour choisir un nouveau mot de passe.",
+  "sendCode": "Recevoir un code",
+  "resetTitle": "Nouveau mot de passe",
+  "resetBody": "Saisis le code à 6 chiffres envoyé à {email}, puis choisis ton nouveau mot de passe.",
+  "resetCode": "Code reçu par e-mail",
+  "codeInvalid": "Le code fait 6 chiffres",
+  "newPassword": "Nouveau mot de passe",
+  "savePasswordLogin": "Enregistrer et me connecter",
+  "resendCode": "Renvoyer le code",
+  "codeSent": "Code envoyé. Pense à regarder dans les courriers indésirables.",
+  "changeEmail": "Changer d'adresse",
+  "deleteAccount": "Supprimer mon compte",
+  "deleteAccountTitle": "Supprimer ton compte ?",
+  "deleteAccountBody": "Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Saisis ton mot de passe pour confirmer.",
+  "deleteForever": "Supprimer définitivement",
+  "accountDeleted": "Ton compte a été supprimé.",
+  "@resetBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
   }
 }

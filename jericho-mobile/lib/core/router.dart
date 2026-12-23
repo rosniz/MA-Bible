@@ -43,6 +43,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/welcome/account',
         builder: (_, state) => AccountStepScreen(loginMode: state.uri.queryParameters['mode'] == 'login'),
       ),
+      GoRoute(
+        path: '/welcome/forgot',
+        builder: (_, state) => ForgotPasswordScreen(email: state.uri.queryParameters['email'] ?? ''),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => NavShell(shell: shell),
         branches: [

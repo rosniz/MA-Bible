@@ -17,6 +17,7 @@ import '../prayer/prayer_audio.dart';
 import '../reminders/reminder_tile.dart';
 
 const _appVersion = '1.0.0';
+const _danger = Color(0xFFF08A7E);
 
 class MeScreen extends ConsumerWidget {
   const MeScreen({super.key});
@@ -317,12 +318,99 @@ class MeScreen extends ConsumerWidget {
                 icon: const Icon(Icons.logout_rounded),
                 label: Text(l10n.logout),
               ),
+              const SizedBox(height: 8),
+              TextButton.icon(
+                onPressed: () async {
+                  Navigator.pop(ctx);
+                  final messenger = ScaffoldMessenger.of(context);
+                  final deleted = await showDialog<bool>(
+                    context: context,
+                    builder: (_) => const _DeleteAccountDialog(),
+                  );
+                  if (deleted == true) messenger.showSnackBar(SnackBar(content: Text(l10n.accountDeleted)));
+                },
+                style: TextButton.styleFrom(foregroundColor: _danger, minimumSize: const Size.fromHeight(44)),
+                icon: const Icon(Icons.delete_outline_rounded),
+                label: Text(l10n.deleteAccount),
+              ),
             ],
           ),
         ),
       );
     },
   );
+}
+
+/// Confirme la suppression du compte avec le mot de passe.
+class _DeleteAccountDialog extends ConsumerStatefulWidget {
+  const _DeleteAccountDialog();
+
+  @override
+  ConsumerState<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends ConsumerState<_DeleteAccountDialog> {
+  final _password = TextEditingController();
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> _delete() async {
+    final l10n = L10n.of(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authControllerProvider.notifier).deleteAccount(_password.text);
+      if (mounted) Navigator.pop(context, true);
+    } on AuthException catch (e) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = e.isNetwork ? l10n.networkError : (e.message ?? l10n.errorGeneric);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    return AlertDialog(
+      title: Text(l10n.deleteAccountTitle, style: fraunces(22)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.deleteAccountBody, style: inter(14, color: JColors.textMuted, height: 1.45)),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _password,
+            obscureText: true,
+            autofillHints: const [AutofillHints.password],
+            decoration: InputDecoration(labelText: l10n.password, errorText: _error, errorMaxLines: 3),
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: _busy ? null : () => Navigator.pop(context, false), child: Text(l10n.cancel)),
+        TextButton(
+          onPressed: _busy || _password.text.isEmpty ? null : _delete,
+          style: TextButton.styleFrom(foregroundColor: _danger),
+          child: _busy
+              ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+              : Text(l10n.deleteForever),
+        ),
+      ],
+    );
+  }
 }
 
 /// Une carte de réglage : icône dorée, titre, détail et chevron.

@@ -1335,4 +1335,63 @@ class L10nFr extends L10n {
 
   @override
   String get aboutLegalese => 'La Parole pour faire tomber les murailles.';
+
+  @override
+  String get forgotPassword => 'Mot de passe oublié ?';
+
+  @override
+  String get forgotTitle => 'Mot de passe oublié';
+
+  @override
+  String get forgotBody =>
+      'Indique l\'adresse e-mail de ton compte : nous t\'envoyons un code pour choisir un nouveau mot de passe.';
+
+  @override
+  String get sendCode => 'Recevoir un code';
+
+  @override
+  String get resetTitle => 'Nouveau mot de passe';
+
+  @override
+  String resetBody(String email) {
+    return 'Saisis le code à 6 chiffres envoyé à $email, puis choisis ton nouveau mot de passe.';
+  }
+
+  @override
+  String get resetCode => 'Code reçu par e-mail';
+
+  @override
+  String get codeInvalid => 'Le code fait 6 chiffres';
+
+  @override
+  String get newPassword => 'Nouveau mot de passe';
+
+  @override
+  String get savePasswordLogin => 'Enregistrer et me connecter';
+
+  @override
+  String get resendCode => 'Renvoyer le code';
+
+  @override
+  String get codeSent =>
+      'Code envoyé. Pense à regarder dans les courriers indésirables.';
+
+  @override
+  String get changeEmail => 'Changer d\'adresse';
+
+  @override
+  String get deleteAccount => 'Supprimer mon compte';
+
+  @override
+  String get deleteAccountTitle => 'Supprimer ton compte ?';
+
+  @override
+  String get deleteAccountBody =>
+      'Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Saisis ton mot de passe pour confirmer.';
+
+  @override
+  String get deleteForever => 'Supprimer définitivement';
+
+  @override
+  String get accountDeleted => 'Ton compte a été supprimé.';
 }

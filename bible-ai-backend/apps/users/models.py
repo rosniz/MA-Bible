@@ -1,8 +1,12 @@
 """
 Custom User model.
 """
+from datetime import timedelta
+
+from django.conf import settings
 from django.contrib.auth.models import AbstractUser, BaseUserManager
 from django.db import models
+from django.utils import timezone
 
 
 class UserManager(BaseUserManager):
@@ -54,3 +58,26 @@ class User(AbstractUser):
     
     def __str__(self):
         return self.email
+
+
+class PasswordResetCode(models.Model):
+    """Code à 6 chiffres envoyé par e-mail pour choisir un nouveau mot de passe.
+
+    Seule l'empreinte du code est gardée. Il expire après 15 minutes et
+    n'accepte que 5 essais.
+    """
+
+    LIFETIME = timedelta(minutes=15)
+    MAX_ATTEMPTS = 5
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='reset_codes')
+    code_hash = models.CharField(max_length=128)
+    created_at = models.DateTimeField(auto_now_add=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    @property
+    def usable(self):
+        return self.attempts < self.MAX_ATTEMPTS and timezone.now() - self.created_at < self.LIFETIME

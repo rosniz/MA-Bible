@@ -370,6 +370,19 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
                   return RegExp(r'^\d+$').hasMatch(s) ? l10n.passwordNumeric : null;
                 },
               ),
+              if (_login)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: _busy
+                        ? null
+                        : () => context.push('/welcome/forgot?email=${Uri.encodeQueryComponent(_email.text.trim())}'),
+                    child: Text(
+                      l10n.forgotPassword,
+                      style: inter(14, weight: FontWeight.w600, color: JColors.amber),
+                    ),
+                  ),
+                ),
               if (!_login) ...[
                 const SizedBox(height: 12),
                 _PasswordRule(label: l10n.pwRuleLength, ok: _password.text.length >= 8),
@@ -402,6 +415,208 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
       ),
     );
   }
+}
+
+// ── Mot de passe oublié : un code par e-mail, puis le nouveau mot de passe ──
+
+class ForgotPasswordScreen extends ConsumerStatefulWidget {
+  const ForgotPasswordScreen({super.key, this.email = ''});
+
+  final String email;
+
+  @override
+  ConsumerState<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+}
+
+class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
+  final _form = GlobalKey<FormState>();
+  late final _email = TextEditingController(text: widget.email);
+  final _code = TextEditingController();
+  final _password = TextEditingController();
+  bool _codeSent = false;
+  bool _obscure = true;
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _code.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await action();
+    } on AuthException catch (e) {
+      if (!mounted) return;
+      final l10n = L10n.of(context);
+      setState(() => _error = e.isNetwork ? l10n.networkError : (e.message ?? l10n.errorGeneric));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _sendCode() async {
+    if (!_form.currentState!.validate()) return;
+    final language = Localizations.localeOf(context).languageCode == 'en' ? 'en' : 'fr';
+    final messenger = ScaffoldMessenger.of(context);
+    final sent = L10n.of(context).codeSent;
+    await _run(() async {
+      await ref.read(authControllerProvider.notifier).requestPasswordReset(_email.text, language: language);
+      if (!mounted) return;
+      setState(() => _codeSent = true);
+      messenger.showSnackBar(SnackBar(content: Text(sent)));
+    });
+  }
+
+  Future<void> _save() async {
+    if (!_form.currentState!.validate()) return;
+    await _run(() async {
+      await ref
+          .read(authControllerProvider.notifier)
+          .confirmPasswordReset(email: _email.text, code: _code.text, password: _password.text);
+      if (!mounted) return;
+      if (ref.read(onboardingDoneProvider)) {
+        context.go('/me');
+      } else {
+        ref.read(onboardingDoneProvider.notifier).complete();
+        context.go('/today');
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final spinner = const SizedBox.square(
+      dimension: 22,
+      child: CircularProgressIndicator(strokeWidth: 2.5, color: JColors.onAmber),
+    );
+    return _StepScaffold(
+      title: _codeSent ? l10n.resetTitle : l10n.forgotTitle,
+      body: _codeSent ? l10n.resetBody(_email.text.trim()) : l10n.forgotBody,
+      footer: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FilledButton(
+            onPressed: _busy ? null : (_codeSent ? _save : _sendCode),
+            child: _busy ? spinner : Text(_codeSent ? l10n.savePasswordLogin : l10n.sendCode),
+          ),
+          if (_codeSent) ...[
+            const SizedBox(height: 4),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                TextButton(
+                  onPressed: _busy ? null : _sendCode,
+                  child: Text(
+                    l10n.resendCode,
+                    style: inter(14, weight: FontWeight.w600, color: JColors.amber),
+                  ),
+                ),
+                TextButton(
+                  onPressed: _busy
+                      ? null
+                      : () => setState(() {
+                          _codeSent = false;
+                          _error = null;
+                        }),
+                  child: Text(l10n.changeEmail, style: inter(14, color: JColors.textMuted)),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+      child: Form(
+        key: _form,
+        child: Column(
+          children: [
+            if (!_codeSent)
+              _Field(
+                controller: _email,
+                label: l10n.email,
+                icon: Icons.mail_outline_rounded,
+                keyboard: TextInputType.emailAddress,
+                autofill: const [AutofillHints.email],
+                action: TextInputAction.done,
+                onSubmitted: (_) => _sendCode(),
+                validator: (v) {
+                  final s = (v ?? '').trim();
+                  if (s.isEmpty) return l10n.fieldRequired;
+                  return RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(s) ? null : l10n.invalidEmail;
+                },
+              )
+            else ...[
+              _Field(
+                controller: _code,
+                label: l10n.resetCode,
+                icon: Icons.pin_outlined,
+                keyboard: TextInputType.number,
+                autofill: const [AutofillHints.oneTimeCode],
+                validator: (v) => RegExp(r'^\d{6}$').hasMatch((v ?? '').trim()) ? null : l10n.codeInvalid,
+              ),
+              const SizedBox(height: 12),
+              _Field(
+                controller: _password,
+                label: l10n.newPassword,
+                icon: Icons.lock_outline_rounded,
+                obscure: _obscure,
+                autofill: const [AutofillHints.newPassword],
+                action: TextInputAction.done,
+                onSubmitted: (_) => _save(),
+                onChanged: (_) => setState(() {}),
+                suffix: IconButton(
+                  tooltip: _obscure ? l10n.showPassword : l10n.hidePassword,
+                  icon: Icon(
+                    _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                    color: JColors.textMuted,
+                  ),
+                  onPressed: () => setState(() => _obscure = !_obscure),
+                ),
+                validator: (v) {
+                  final s = v ?? '';
+                  if (s.length < 8) return l10n.passwordTooShort;
+                  return RegExp(r'^\d+$').hasMatch(s) ? l10n.passwordNumeric : null;
+                },
+              ),
+              const SizedBox(height: 12),
+              _PasswordRule(label: l10n.pwRuleLength, ok: _password.text.length >= 8),
+              _PasswordRule(
+                label: l10n.pwRuleNotNumeric,
+                ok: _password.text.isNotEmpty && !RegExp(r'^\d+$').hasMatch(_password.text),
+              ),
+            ],
+            if (_error != null) ...[const SizedBox(height: 16), _ErrorBox(_error!)],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ErrorBox extends StatelessWidget {
+  const _ErrorBox(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: const Color(0x26F08A7E),
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: const Color(0x66F08A7E)),
+    ),
+    child: Text(text, style: inter(14, color: const Color(0xFFF7B4AB), height: 1.4)),
+  );
 }
 
 class _Field extends StatelessWidget {

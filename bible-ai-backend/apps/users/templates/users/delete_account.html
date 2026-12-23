@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supprimer mon compte Jéricho</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; background: #0E0F1A; color: #F3EFE6;
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display: flex; justify-content: center; padding: 32px 16px; box-sizing: border-box; }
+  main { width: 100%; max-width: 440px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; margin: 0 0 8px; }
+  p { color: #A9A6B8; margin: 0 0 20px; }
+  .card { background: #181A2B; border: 1px solid #2C2F4A; border-radius: 18px; padding: 20px; }
+  label { display: block; font-size: 14px; color: #A9A6B8; margin: 14px 0 6px; }
+  input[type=email], input[type=password] { width: 100%; box-sizing: border-box; padding: 12px 14px;
+         border-radius: 12px; border: 1px solid #2C2F4A; background: #0E0F1A; color: #F3EFE6; font-size: 16px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; }
+  .check label { margin: 0; color: #F3EFE6; }
+  button { margin-top: 20px; width: 100%; padding: 14px; border: 0; border-radius: 14px;
+         background: #E5604F; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .error { background: rgba(240,138,126,.15); border: 1px solid rgba(240,138,126,.4); color: #F7B4AB;
+         border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+  .errorlist { color: #F7B4AB; font-size: 13px; margin: 4px 0 0; padding-left: 18px; }
+  .brand { color: #F2B544; font-weight: 600; letter-spacing: .12em; font-size: 12px; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">JÉRICHO</div>
+  {% if deleted %}
+    <h1>Compte supprimé</h1>
+    <p>Ton compte et toutes ses données (combats, méditations, journal) ont été effacés. Que Dieu te garde.</p>
+  {% else %}
+    <h1>Supprimer mon compte</h1>
+    <p>Tu peux aussi le faire dans l'application : Moi, puis Mon compte. La suppression efface définitivement
+       ton compte, tes combats, tes méditations et ton journal. Les versets favoris et notes gardés sur ton
+       téléphone restent sur ton téléphone.</p>
+    <form method="post" class="card">
+      {% csrf_token %}
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+      <label for="id_email">{{ form.email.label }}</label>
+      {{ form.email }}{{ form.email.errors }}
+      <label for="id_password">{{ form.password.label }}</label>
+      {{ form.password }}{{ form.password.errors }}
+      <div class="check">{{ form.confirm }}<label for="id_confirm">{{ form.confirm.label }}</label></div>
+      {{ form.confirm.errors }}
+      <button type="submit">Supprimer définitivement</button>
+    </form>
+  {% endif %}
+</main>
+</body>
+</html>

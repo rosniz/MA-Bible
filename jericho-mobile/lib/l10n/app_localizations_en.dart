@@ -1323,4 +1323,62 @@ class L10nEn extends L10n {
 
   @override
   String get aboutLegalese => 'The Word that brings walls down.';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get forgotTitle => 'Forgot password';
+
+  @override
+  String get forgotBody =>
+      'Enter your account\'s email address: we\'ll send you a code to choose a new password.';
+
+  @override
+  String get sendCode => 'Get a code';
+
+  @override
+  String get resetTitle => 'New password';
+
+  @override
+  String resetBody(String email) {
+    return 'Enter the 6-digit code sent to $email, then choose your new password.';
+  }
+
+  @override
+  String get resetCode => 'Code received by email';
+
+  @override
+  String get codeInvalid => 'The code has 6 digits';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get savePasswordLogin => 'Save and sign in';
+
+  @override
+  String get resendCode => 'Send the code again';
+
+  @override
+  String get codeSent => 'Code sent. Remember to check your spam folder.';
+
+  @override
+  String get changeEmail => 'Change address';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'Your account, combats, meditations and journal will be erased for good. Your favorites and notes stay on this phone. Enter your password to confirm.';
+
+  @override
+  String get deleteForever => 'Delete for good';
+
+  @override
+  String get accountDeleted => 'Your account has been deleted.';
 }
