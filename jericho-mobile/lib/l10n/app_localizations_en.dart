@@ -788,4 +788,14 @@ class L10nEn extends L10n {
 
   @override
   String get widgetDone => '✓ Done';
+
+  @override
+  String get wallpaperTitle => 'Jéricho wallpaper';
+
+  @override
+  String get wallpaperBody => 'Verses scroll on your lock screen';
+
+  @override
+  String get wallpaperUnavailable =>
+      'Your phone doesn\'t support live wallpapers.';
 }

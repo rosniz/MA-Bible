@@ -15,7 +15,7 @@ import '../meditate/data/meditation.dart';
 /// Versets du jour : choisis pour encourager, fortifier et équiper au combat.
 /// Le verset change chaque jour, sans réseau.
 // TODO(api) : remplacer par le verset du jour personnalisé (profil, combat en cours).
-const _dailyVerses = <VerseRef>[
+const dailyVerses = <VerseRef>[
   (bookId: 6, chapter: 6, verse: 20),
   (bookId: 6, chapter: 1, verse: 9),
   (bookId: 19, chapter: 23, verse: 1),
@@ -47,7 +47,7 @@ const _dailyVerses = <VerseRef>[
 /// Le verset du jour pour une date donnée (le même partout : app et widget).
 VerseRef dailyVerseRef(DateTime date) {
   final dayOfYear = DateTime(date.year, date.month, date.day).difference(DateTime(date.year)).inDays;
-  return _dailyVerses[dayOfYear % _dailyVerses.length];
+  return dailyVerses[dayOfYear % dailyVerses.length];
 }
 
 final verseOfTheDayProvider = FutureProvider<Verse?>((ref) async {

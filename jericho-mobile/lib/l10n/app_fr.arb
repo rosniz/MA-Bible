@@ -339,5 +339,8 @@
   "play": "Lecture",
   "audioChannel": "Prière",
   "widgetPray": "Prier",
-  "widgetDone": "✓ Fait"
+  "widgetDone": "✓ Fait",
+  "wallpaperTitle": "Fond d'écran Jéricho",
+  "wallpaperBody": "Les versets défilent sur ton écran verrouillé",
+  "wallpaperUnavailable": "Ton téléphone ne propose pas les fonds d'écran animés."
 }

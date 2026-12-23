@@ -1473,6 +1473,24 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'✓ Fait'**
   String get widgetDone;
+
+  /// No description provided for @wallpaperTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fond d\'écran Jéricho'**
+  String get wallpaperTitle;
+
+  /// No description provided for @wallpaperBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les versets défilent sur ton écran verrouillé'**
+  String get wallpaperBody;
+
+  /// No description provided for @wallpaperUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton téléphone ne propose pas les fonds d\'écran animés.'**
+  String get wallpaperUnavailable;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

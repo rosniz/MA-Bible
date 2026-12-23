@@ -1,5 +1,7 @@
 package com.visiontech.jericho
 
+import android.app.WallpaperManager
+import android.content.ComponentName
 import android.content.Intent
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -25,9 +27,19 @@ class MainActivity : AudioServiceActivity() {
                         result.success(launchRoute)
                         launchRoute = null
                     }
+                    "setWallpaper" -> result.success(openWallpaperPreview())
                     else -> result.notImplemented()
                 }
             }
+        }
+    }
+
+    /** Aperçu système du fond d'écran animé, avec son bouton « Définir ». */
+    private fun openWallpaperPreview(): Boolean {
+        val preview = Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
+            .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, ComponentName(this, JerichoWallpaper::class.java))
+        return runCatching { startActivity(preview); true }.getOrElse {
+            runCatching { startActivity(Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER)); true }.getOrDefault(false)
         }
     }
 

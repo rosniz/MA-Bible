@@ -793,4 +793,14 @@ class L10nFr extends L10n {
 
   @override
   String get widgetDone => '✓ Fait';
+
+  @override
+  String get wallpaperTitle => 'Fond d\'écran Jéricho';
+
+  @override
+  String get wallpaperBody => 'Les versets défilent sur ton écran verrouillé';
+
+  @override
+  String get wallpaperUnavailable =>
+      'Ton téléphone ne propose pas les fonds d\'écran animés.';
 }

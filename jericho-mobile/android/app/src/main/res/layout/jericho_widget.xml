@@ -38,28 +38,31 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/verse_text"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="8dp"
-            android:layout_weight="1"
-            android:ellipsize="end"
-            android:fontFamily="serif"
-            android:lineSpacingMultiplier="1.15"
-            android:text="@string/widget_sample_verse"
-            android:textColor="#F3EFE6"
-            android:textSize="15sp" />
+            android:layout_weight="1">
 
-        <TextView
-            android:id="@+id/verse_ref"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:maxLines="1"
-            android:text="@string/widget_sample_ref"
-            android:textColor="#A8A4BF"
-            android:textSize="12sp" />
+            <AdapterViewFlipper
+                android:id="@+id/verse_flipper"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoStart="true"
+                android:flipInterval="10000"
+                android:inAnimation="@animator/verse_in"
+                android:loopViews="true"
+                android:outAnimation="@animator/verse_out" />
+
+            <TextView
+                android:id="@+id/verse_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fontFamily="serif"
+                android:text="@string/widget_empty"
+                android:textColor="#F3EFE6"
+                android:textSize="15sp" />
+        </FrameLayout>
     </LinearLayout>
 
     <LinearLayout

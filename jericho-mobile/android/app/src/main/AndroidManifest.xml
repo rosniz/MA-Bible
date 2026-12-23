@@ -8,11 +8,22 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-feature android:name="android.software.live_wallpaper" android:required="false" />
     <application
         android:label="Jéricho"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round">
+        <!-- Fond d'écran animé : les versets défilent, y compris sur l'écran verrouillé -->
+        <service android:name=".JerichoWallpaper" android:exported="true" android:label="@string/wallpaper_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/jericho_wallpaper" />
+        </service>
+        <service android:name=".JerichoVerseService" android:exported="false"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
         <!-- Widget d'écran d'accueil : verset du jour et combat en cours -->
         <receiver android:name=".JerichoWidget" android:exported="false" android:label="@string/widget_name">
             <intent-filter>

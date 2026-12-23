@@ -6,6 +6,7 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../bible/bible_providers.dart';
+import '../home_widget/home_widget_sync.dart';
 import '../onboarding/onboarding_state.dart';
 import '../reminders/reminder_tile.dart';
 
@@ -91,6 +92,20 @@ class MeScreen extends ConsumerWidget {
                   ),
                   const Divider(height: 1, indent: 20, endIndent: 20),
                   const ReminderTile(),
+                  const Divider(height: 1, indent: 20, endIndent: 20),
+                  ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                    leading: const Icon(Icons.wallpaper_rounded, color: JColors.amber),
+                    title: Text(l10n.wallpaperTitle, style: inter(16, weight: FontWeight.w500)),
+                    subtitle: Text(l10n.wallpaperBody, style: inter(13, color: JColors.textMuted)),
+                    trailing: const Icon(Icons.chevron_right_rounded, color: JColors.textMuted),
+                    onTap: () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      if (!await openWallpaperPicker()) {
+                        messenger.showSnackBar(SnackBar(content: Text(l10n.wallpaperUnavailable)));
+                      }
+                    },
+                  ),
                   const Divider(height: 1, indent: 20, endIndent: 20),
                   ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),

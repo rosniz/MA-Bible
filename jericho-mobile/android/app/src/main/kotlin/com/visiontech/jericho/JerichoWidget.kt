@@ -6,12 +6,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.view.View
 import android.widget.RemoteViews
-import org.json.JSONObject
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /**
  * Widget d'écran d'accueil : le verset du jour et le combat en cours.
@@ -21,65 +18,52 @@ import java.util.Locale
 class JerichoWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        ids.forEach { manager.updateAppWidget(it, build(context)) }
+        ids.forEach { manager.updateAppWidget(it, build(context, it)) }
+        manager.notifyAppWidgetViewDataChanged(ids, R.id.verse_flipper)
     }
 
     companion object {
         const val EXTRA_ROUTE = "jericho_route"
-        private const val PREFS = "jericho_widget"
-        private const val KEY = "data"
 
         fun save(context: Context, json: String) {
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, json).apply()
+            VerseData.save(context, json)
             refresh(context)
         }
 
         fun refresh(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, JerichoWidget::class.java))
-            ids.forEach { manager.updateAppWidget(it, build(context)) }
+            ids.forEach { manager.updateAppWidget(it, build(context, it)) }
+            manager.notifyAppWidgetViewDataChanged(ids, R.id.verse_flipper)
         }
 
-        private fun openApp(context: Context, route: String, code: Int): PendingIntent {
+        private fun openApp(context: Context, route: String, code: Int, mutable: Boolean = false): PendingIntent {
             val intent = Intent(context, MainActivity::class.java).apply {
                 putExtra(EXTRA_ROUTE, route)
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
             }
-            return PendingIntent.getActivity(
-                context, code, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
+            val mode = if (mutable) PendingIntent.FLAG_MUTABLE else PendingIntent.FLAG_IMMUTABLE
+            return PendingIntent.getActivity(context, code, intent, PendingIntent.FLAG_UPDATE_CURRENT or mode)
         }
 
-        fun build(context: Context): RemoteViews {
+        fun build(context: Context, widgetId: Int): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.jericho_widget)
-            val raw = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
-            views.setOnClickPendingIntent(R.id.verse_area, openApp(context, "/today", 1))
+            // Versets qui défilent tout seuls (toutes les 10 s).
+            val service = Intent(context, JerichoVerseService::class.java).apply {
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
+                data = Uri.parse(toUri(Intent.URI_INTENT_SCHEME))
+            }
+            views.setRemoteAdapter(R.id.verse_flipper, service)
+            views.setEmptyView(R.id.verse_flipper, R.id.verse_empty)
+            views.setPendingIntentTemplate(R.id.verse_flipper, openApp(context, "/today", 1, mutable = true))
+            views.setOnClickPendingIntent(R.id.verse_empty, openApp(context, "/today", 3))
             views.setViewVisibility(R.id.combat_area, View.GONE)
 
-            val data = raw?.let { runCatching { JSONObject(it) }.getOrNull() }
-            if (data == null) {
-                views.setTextViewText(R.id.verse_text, context.getString(R.string.widget_empty))
-                views.setTextViewText(R.id.verse_ref, "")
-                return views
-            }
+            val data = VerseData.load(context) ?: return views
             views.setTextViewText(R.id.label, data.optString("label"))
-
-            val days = data.optJSONArray("days")
-            var day: JSONObject? = null
-            if (days != null) for (i in 0 until days.length()) {
-                val d = days.getJSONObject(i)
-                if (d.optString("date") == today) { day = d; break }
-            }
-            if (day == null || !day.has("text")) {
-                views.setTextViewText(R.id.verse_text, context.getString(R.string.widget_empty))
-                views.setTextViewText(R.id.verse_ref, "")
-            } else {
-                views.setTextViewText(R.id.verse_text, "« " + day.getString("text") + " »")
-                views.setTextViewText(R.id.verse_ref, day.optString("ref"))
-            }
+            val day = VerseData.todayEntry(data)
+            val today = VerseData.today()
 
             val combat = data.optJSONObject("combat")
             if (combat != null && day != null && day.has("day")) {

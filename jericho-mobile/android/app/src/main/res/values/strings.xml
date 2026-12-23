@@ -6,4 +6,6 @@
     <string name="widget_empty">Ouvre Jéricho pour recevoir ton verset du jour.</string>
     <string name="widget_sample_verse">« Fortifie-toi et prends courage ! Ne t\'effraie point et ne t\'épouvante point, car l\'Éternel, ton Dieu, est avec toi. »</string>
     <string name="widget_sample_ref">Josué 1:9</string>
+    <string name="wallpaper_name">Jéricho</string>
+    <string name="wallpaper_description">Les versets de la Parole défilent sur ton écran.</string>
 </resources>

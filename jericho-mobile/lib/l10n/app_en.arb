@@ -229,5 +229,8 @@
   "play": "Play",
   "audioChannel": "Prayer",
   "widgetPray": "Pray",
-  "widgetDone": "✓ Done"
+  "widgetDone": "✓ Done",
+  "wallpaperTitle": "Jéricho wallpaper",
+  "wallpaperBody": "Verses scroll on your lock screen",
+  "wallpaperUnavailable": "Your phone doesn't support live wallpapers."
 }

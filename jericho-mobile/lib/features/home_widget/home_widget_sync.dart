@@ -49,6 +49,12 @@ Map<String, Object?> buildWidgetData({
           };
         }(),
     ],
+    // Versets qui défilent dans le widget et sur le fond d'écran.
+    'rotation': [
+      for (final r in dailyVerses)
+        if (bible.verse(r) case final v?)
+          {'text': v.text, 'ref': '${bible.book(v.bookId).name(locale)} ${v.chapter}:${v.number}'},
+    ],
     if (combat != null)
       'combat': {
         'id': combat.id,
@@ -60,10 +66,24 @@ Map<String, Object?> buildWidgetData({
   };
 }
 
+const _channel = MethodChannel('jericho/widget');
+
+/// Ouvre l'aperçu système du fond d'écran animé Jéricho.
+/// Renvoie faux si le téléphone ne propose pas les fonds d'écran animés.
+Future<bool> openWallpaperPicker() async {
+  try {
+    return await _channel.invokeMethod<bool>('setWallpaper') ?? false;
+  } on MissingPluginException {
+    return false;
+  } on PlatformException {
+    return false;
+  }
+}
+
 /// Garde le widget d'écran d'accueil à jour, et ouvre l'écran touché dans le widget.
 /// À observer une fois, à la racine de l'app.
 final homeWidgetSyncProvider = Provider<void>((ref) {
-  const channel = MethodChannel('jericho/widget');
+  const channel = _channel;
   void open(String route) => ref.read(routerProvider).push(route);
 
   channel.setMethodCallHandler((call) async {
