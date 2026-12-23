@@ -256,5 +256,6 @@
   "planMarkUnread": "Read · mark as unread",
   "planMeditate": "Meditate on this passage",
   "planFinished": "Plan completed! May the Word bear fruit in you.",
-  "planDayDone": "Day {day} read. Keep going tomorrow!"
+  "planDayDone": "Day {day} read. Keep going tomorrow!",
+  "verseForCombat": "For your battle: {title}"
 }

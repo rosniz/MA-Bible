@@ -400,5 +400,13 @@
         "type": "int"
       }
     }
+  },
+  "verseForCombat": "Pour ton combat : {title}",
+  "@verseForCombat": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -100,7 +100,7 @@ class MeditateScreen extends ConsumerWidget {
                   icon: Icons.wb_twilight_rounded,
                   title: l10n.meditateVerseOfDay,
                   subtitle: verse.text,
-                  onTap: () => context.push('/meditation/new?${MeditationStart(bookId: verse.bookId, chapter: verse.chapter, verseStart: verse.number).toQuery()}'),
+                  onTap: () => context.push('/meditation/new?${verse.meditationStart.toQuery()}'),
                 ),
               if (combat != null)
                 _StartTile(

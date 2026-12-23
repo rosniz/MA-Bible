@@ -11,6 +11,7 @@ import '../bible/bible_providers.dart';
 import '../bible/data/bible_repository.dart';
 import '../combats/combat_providers.dart';
 import '../combats/data/combat_models.dart';
+import '../today/daily_verse.dart';
 import '../today/today_screen.dart';
 
 /// Nombre de jours préparés d'avance : le widget change de verset à minuit
@@ -27,7 +28,14 @@ Map<String, Object?> buildWidgetData({
   required L10n l10n,
   required Locale locale,
   Combat? combat,
+  DailyVerse? todayVerse,
 }) {
+  final today0 = DateTime(now.year, now.month, now.day);
+  Map<String, String>? verseAt(DateTime date) {
+    final v = date == today0 && todayVerse != null ? todayVerse : localDailyVerse(bible, date);
+    return v == null ? null : {'text': v.text, 'ref': v.reference(bible, locale)};
+  }
+
   final today = DateTime(now.year, now.month, now.day);
   return {
     'label': l10n.verseOfTheDay.toUpperCase(),
@@ -37,23 +45,19 @@ Map<String, Object?> buildWidgetData({
       for (var i = 0; i < widgetHorizonDays; i++)
         () {
           final date = DateTime(today.year, today.month, today.day + i);
-          final verse = bible.verse(dailyVerseRef(date));
+          final verse = verseAt(date);
           final n = combat == null ? null : (combat.currentDay + i).clamp(1, combat.durationDays);
           return {
             'date': _iso(date),
-            if (verse != null) ...{
-              'text': verse.text,
-              'ref': '${bible.book(verse.bookId).name(locale)} ${verse.chapter}:${verse.number}',
-            },
+            ...?verse,
             if (combat != null) ...{'day': n, 'dayText': l10n.dayOf(n!, combat.durationDays)},
           };
         }(),
     ],
     // Versets qui défilent dans le widget et sur le fond d'écran.
     'rotation': [
-      for (final r in dailyVerses)
-        if (bible.verse(r) case final v?)
-          {'text': v.text, 'ref': '${bible.book(v.bookId).name(locale)} ${v.chapter}:${v.number}'},
+      for (var i = 0; i < 30; i++)
+        ?verseAt(DateTime(today.year, today.month, today.day + i)),
     ],
     if (combat != null)
       'combat': {
@@ -103,6 +107,7 @@ final homeWidgetSyncProvider = Provider<void>((ref) {
       l10n: lookupL10n(locale),
       locale: locale,
       combat: ref.read(currentCombatProvider),
+      todayVerse: ref.read(combatVerseProvider).value,
     );
     try {
       await channel.invokeMethod('update', jsonEncode(data));
@@ -115,6 +120,7 @@ final homeWidgetSyncProvider = Provider<void>((ref) {
 
   ref.listen(bibleRepositoryProvider, (_, _) => unawaited(push()));
   ref.listen(combatsProvider, (_, _) => unawaited(push()));
+  ref.listen(combatVerseProvider, (_, _) => unawaited(push()));
   unawaited(push());
 
   // App lancée en touchant le widget.

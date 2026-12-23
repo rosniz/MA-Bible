@@ -71,6 +71,23 @@ class CombatApiTests(APITestCase):
     def test_invalid_duration(self):
         self.assertEqual(self.create(duration_days=10).status_code, 400)
 
+    def test_verse_of_the_day(self):
+        url = BASE + 'verse-of-the-day/'
+        self.assertEqual(self.client.get(url).status_code, 204)  # pas de combat
+        cid = self.create().data['id']
+        r = self.client.get(url)  # jour pas encore ouvert : verset d'ancrage (Jéricho en secours)
+        self.assertEqual(r.status_code, 200, r.content)
+        self.assertEqual(r.data['source'], 'anchor')
+        self.assertEqual(r.data['combat']['id'], cid)
+        self.assertEqual(r.data['verse']['book_id'], 6)
+        with patch('apps.combats.services.call_model', return_value=model_reply(start=18, end=19)):
+            self.client.get(f'{BASE}{cid}/days/1/')
+        r = self.client.get(url)  # jour ouvert : son verset
+        self.assertEqual(r.data['source'], 'day')
+        self.assertEqual((r.data['verse']['verse_start'], r.data['verse']['verse_end']), (18, 19))
+        self.client.force_authenticate(self.other)
+        self.assertEqual(self.client.get(url).status_code, 204)
+
     def test_other_user_cannot_see(self):
         cid = self.create().data['id']
         self.client.force_authenticate(self.other)

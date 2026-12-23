@@ -879,4 +879,9 @@ class L10nEn extends L10n {
   String planDayDone(int day) {
     return 'Day $day read. Keep going tomorrow!';
   }
+
+  @override
+  String verseForCombat(String title) {
+    return 'For your battle: $title';
+  }
 }

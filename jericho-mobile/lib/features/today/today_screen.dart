@@ -8,44 +8,14 @@ import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../bible/bible_providers.dart';
 import '../bible/data/bible_models.dart';
+import '../bible/data/bible_repository.dart';
+import 'daily_verse.dart';
+import 'daily_verses.dart';
 import '../combats/combat_providers.dart';
 import '../combats/presentation/combats_screen.dart';
-import '../meditate/data/meditation.dart';
 import '../plans/data/reading_plans.dart';
 import '../plans/plan_providers.dart';
 import '../share/share_card.dart';
-
-/// Versets du jour : choisis pour encourager, fortifier et équiper au combat.
-/// Le verset change chaque jour, sans réseau.
-// TODO(api) : remplacer par le verset du jour personnalisé (profil, combat en cours).
-const dailyVerses = <VerseRef>[
-  (bookId: 6, chapter: 6, verse: 20),
-  (bookId: 6, chapter: 1, verse: 9),
-  (bookId: 19, chapter: 23, verse: 1),
-  (bookId: 19, chapter: 46, verse: 2),
-  (bookId: 19, chapter: 91, verse: 1),
-  (bookId: 20, chapter: 3, verse: 5),
-  (bookId: 23, chapter: 40, verse: 31),
-  (bookId: 23, chapter: 41, verse: 10),
-  (bookId: 23, chapter: 54, verse: 17),
-  (bookId: 24, chapter: 29, verse: 11),
-  (bookId: 24, chapter: 33, verse: 3),
-  (bookId: 40, chapter: 11, verse: 28),
-  (bookId: 43, chapter: 14, verse: 27),
-  (bookId: 43, chapter: 16, verse: 33),
-  (bookId: 45, chapter: 8, verse: 28),
-  (bookId: 45, chapter: 8, verse: 37),
-  (bookId: 47, chapter: 10, verse: 4),
-  (bookId: 48, chapter: 6, verse: 9),
-  (bookId: 49, chapter: 6, verse: 10),
-  (bookId: 50, chapter: 4, verse: 6),
-  (bookId: 50, chapter: 4, verse: 13),
-  (bookId: 55, chapter: 1, verse: 7),
-  (bookId: 58, chapter: 11, verse: 1),
-  (bookId: 59, chapter: 4, verse: 7),
-  (bookId: 62, chapter: 4, verse: 4),
-  (bookId: 62, chapter: 5, verse: 4),
-];
 
 /// Le verset du jour pour une date donnée (le même partout : app et widget).
 VerseRef dailyVerseRef(DateTime date) {
@@ -53,9 +23,28 @@ VerseRef dailyVerseRef(DateTime date) {
   return dailyVerses[dayOfYear % dailyVerses.length];
 }
 
-final verseOfTheDayProvider = FutureProvider<Verse?>((ref) async {
-  final repo = await ref.watch(bibleRepositoryProvider.future);
-  return repo.verse(dailyVerseRef(DateTime.now()));
+/// Verset du jour de la liste, sans réseau.
+DailyVerse? localDailyVerse(BibleRepository bible, DateTime date) {
+  final v = bible.verse(dailyVerseRef(date));
+  return v == null
+      ? null
+      : DailyVerse(bookId: v.bookId, chapter: v.chapter, verseStart: v.number, verseEnd: v.number, text: v.text);
+}
+
+/// Verset choisi par le serveur pour le combat en cours (null sans combat actif).
+final combatVerseProvider = FutureProvider<DailyVerse?>((ref) async {
+  final repo = ref.watch(combatRepositoryProvider);
+  final combat = ref.watch(currentCombatProvider.select((c) => c == null ? null : (c.id, c.currentDay)));
+  if (repo == null || combat == null) return null;
+  return repo.verseOfTheDay();
+});
+
+/// Le verset du jour : celui du combat en cours s'il y en a un, sinon celui de la liste.
+final verseOfTheDayProvider = FutureProvider<DailyVerse?>((ref) async {
+  final combatVerse = ref.watch(combatVerseProvider).value;
+  if (combatVerse != null) return combatVerse;
+  final bible = await ref.watch(bibleRepositoryProvider.future);
+  return localDailyVerse(bible, DateTime.now());
 });
 
 class TodayScreen extends ConsumerWidget {
@@ -117,9 +106,7 @@ class _VerseOfTheDayCard extends ConsumerWidget {
     final l10n = L10n.of(context);
     final verse = ref.watch(verseOfTheDayProvider).value;
     final repo = ref.watch(bibleRepositoryProvider).value;
-    final reference = verse == null || repo == null
-        ? ''
-        : '${repo.book(verse.bookId).name(Localizations.localeOf(context))} ${verse.chapter}:${verse.number}';
+    final reference = verse == null || repo == null ? '' : verse.reference(repo, Localizations.localeOf(context));
 
     return Card(
       child: Padding(
@@ -128,12 +115,17 @@ class _VerseOfTheDayCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l10n.verseOfTheDay, style: inter(11, weight: FontWeight.w600, letterSpacing: 1.4, color: JColors.amber)),
+            if (verse?.combatTitle case final title?) ...[
+              const SizedBox(height: 4),
+              Text(l10n.verseForCombat(title),
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: inter(12, color: JColors.textMuted)),
+            ],
             const SizedBox(height: 14),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
               child: Text(
                 verse == null ? ' ' : '« ${verse.text} »',
-                key: ValueKey(verse?.ref),
+                key: ValueKey(verse?.text),
                 style: fraunces(20, weight: FontWeight.w500, height: 1.45),
               ),
             ),
@@ -146,7 +138,7 @@ class _VerseOfTheDayCard extends ConsumerWidget {
                   tooltip: l10n.meditate,
                   onTap: verse == null
                       ? null
-                      : () => context.push('/meditation/new?${MeditationStart(bookId: verse.bookId, chapter: verse.chapter, verseStart: verse.number).toQuery()}'),
+                      : () => context.push('/meditation/new?${verse.meditationStart.toQuery()}'),
                 ),
                 const SizedBox(width: 8),
                 _RoundIconButton(

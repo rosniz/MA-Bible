@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 
 import '../../../core/storage/user_store.dart';
+import '../../today/daily_verse.dart';
 import 'combat_models.dart';
 
 /// Accès à l'API des combats, avec une copie locale des dernières réponses
@@ -29,6 +30,30 @@ class CombatRepository {
     final res = await _api.get<List<dynamic>>('/combats/');
     _store.setSetting(_listKey, jsonEncode(res.data));
     return _parseList(res.data!);
+  }
+
+  String get _verseKey => 'combats.$_userId.verse';
+
+  /// Verset du jour lié au combat en cours. Copie locale pour la journée (hors ligne).
+  Future<DailyVerse?> verseOfTheDay() async {
+    final now = DateTime.now();
+    final today = '${now.year}-${now.month}-${now.day}';
+    DailyVerse? cached() {
+      final raw = _store.getSetting(_verseKey);
+      if (raw == null) return null;
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      return j['date'] == today && j['verse'] is Map ? DailyVerse.fromApi((j['verse'] as Map).cast()) : null;
+    }
+
+    try {
+      final res = await _api.get<dynamic>('/combats/verse-of-the-day/');
+      final data = res.data;
+      final verse = res.statusCode == 200 && data is Map ? DailyVerse.fromApi(data.cast<String, dynamic>()) : null;
+      _store.setSetting(_verseKey, verse == null ? null : jsonEncode({'date': today, 'verse': verse.toJson()}));
+      return verse;
+    } on DioException {
+      return cached();
+    }
   }
 
   CombatDay? cachedDay(int combatId, int day) {

@@ -1635,6 +1635,12 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Jour {day} lu. Continue demain !'**
   String planDayDone(int day);
+
+  /// No description provided for @verseForCombat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour ton combat : {title}'**
+  String verseForCombat(String title);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

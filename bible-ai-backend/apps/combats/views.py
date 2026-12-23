@@ -13,7 +13,8 @@ from .catalog import CATEGORIES
 from .models import Combat, CombatDay
 from .serializers import (CombatDaySerializer, CombatSerializer, JournalEntrySerializer,
                           StepSerializer, VictorySerializer)
-from .services import get_or_create_day
+from .catalog import JERICHO_VERSE
+from .services import anchor_verse, get_or_create_day, resolve_verse
 from .voice import VoiceUnavailable, get_or_create_audio
 
 
@@ -56,6 +57,32 @@ class CombatViewSet(mixins.ListModelMixin, mixins.CreateModelMixin,
         if n > combat.current_day() and combat.status == Combat.STATUS_ACTIVE:
             raise ValidationError({'detail': 'Ce jour n\'est pas encore arrivé.'})
         return n
+
+    @extend_schema(summary='Verset du jour lié au combat en cours (204 sans combat actif)')
+    @action(detail=False, methods=['get'], url_path='verse-of-the-day')
+    def verse_of_the_day(self, request):
+        """Le verset du jour du combat actif le plus récent : celui du jour du combat
+        s'il a déjà été ouvert, sinon un verset d'ancrage de la catégorie. Jamais d'appel à l'IA."""
+        combat = (Combat.objects.filter(user=request.user, status=Combat.STATUS_ACTIVE)
+                  .order_by('-started_on', '-id').first())
+        if combat is None:
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        n = combat.current_day()
+        day = combat.days.filter(day_number=n, is_fallback=False).first()
+        verse = (day.content or {}).get('verse') if day else None
+        source = 'day'
+        if not verse or not verse.get('text'):
+            source = 'anchor'
+            verse = resolve_verse(*anchor_verse(combat, n)) or resolve_verse(*JERICHO_VERSE)
+        if verse is None:
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        return Response({
+            'combat': {'id': combat.id, 'title': combat.title, 'category': combat.category},
+            'day': n,
+            'source': source,
+            'verse': {k: verse.get(k) for k in
+                      ('book_id', 'chapter', 'verse_start', 'verse_end', 'reference', 'text')},
+        })
 
     @extend_schema(summary='Contenu d\'un jour (généré au premier accès)',
                    responses=CombatDaySerializer)
