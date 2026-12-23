@@ -241,5 +241,20 @@
   "shareEyebrowVictory": "Victory",
   "shareVictory": "Share my victory",
   "victoryShareHeadline": "{days} days of battle",
-  "victoryShareBody": "The wall has fallen. To God be the glory!"
+  "victoryShareBody": "The wall has fallen. To God be the glory!",
+  "plansTitle": "Reading plans",
+  "plansIntro": "Move through the Word one day at a time, at your own pace.",
+  "plansActive": "In progress",
+  "plansAll": "All plans",
+  "planSummary": "{days} days · {chapters} chapters",
+  "planProgress": "{done} of {total} days read",
+  "planStart": "Start this plan",
+  "planStop": "Stop this plan",
+  "planStopConfirm": "Your progress on this plan will be erased.",
+  "planToday": "Today's reading",
+  "planMarkRead": "I've read it",
+  "planMarkUnread": "Read · mark as unread",
+  "planMeditate": "Meditate on this passage",
+  "planFinished": "Plan completed! May the Word bear fruit in you.",
+  "planDayDone": "Day {day} read. Keep going tomorrow!"
 }

@@ -11,6 +11,9 @@ import '../features/me/me_screen.dart';
 import '../features/meditate/data/meditation.dart';
 import '../features/meditate/presentation/meditate_screen.dart';
 import '../features/meditate/presentation/meditation_chat_screen.dart';
+import '../features/plans/presentation/plan_day_screen.dart';
+import '../features/plans/presentation/plan_screen.dart';
+import '../features/plans/presentation/plans_screen.dart';
 import '../features/prayer/prayer_screen.dart';
 import '../features/onboarding/onboarding_screens.dart';
 import '../features/onboarding/onboarding_state.dart';
@@ -60,6 +63,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Plein écran, au-dessus de la barre d'onglets.
       GoRoute(path: '/bible/search', builder: (_, _) => const BibleSearchScreen()),
       GoRoute(path: '/combat/new', builder: (_, _) => const NewCombatScreen()),
+      GoRoute(path: '/plans', builder: (_, _) => const PlansScreen()),
+      GoRoute(
+        path: '/plan/:id',
+        builder: (_, state) => PlanScreen(planId: state.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'day/:day',
+            builder: (_, state) => PlanDayScreen(
+              planId: state.pathParameters['id']!,
+              day: int.tryParse(state.pathParameters['day']!) ?? 0,
+            ),
+          ),
+        ],
+      ),
       GoRoute(
         path: '/meditation/new',
         builder: (_, state) => MeditationChatScreen(start: MeditationStart.fromQuery(state.uri.queryParameters)),

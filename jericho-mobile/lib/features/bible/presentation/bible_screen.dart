@@ -159,6 +159,12 @@ class _ReaderHeader extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           _SquareButton(
+            tooltip: l10n.plansTitle,
+            onTap: () => context.push('/plans'),
+            child: const Icon(Icons.event_note_rounded, size: 22),
+          ),
+          const SizedBox(width: 8),
+          _SquareButton(
             tooltip: l10n.search,
             onTap: onSearch,
             child: const Icon(Icons.search_rounded, size: 22),

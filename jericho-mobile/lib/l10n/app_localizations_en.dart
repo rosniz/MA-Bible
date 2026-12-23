@@ -827,4 +827,56 @@ class L10nEn extends L10n {
 
   @override
   String get victoryShareBody => 'The wall has fallen. To God be the glory!';
+
+  @override
+  String get plansTitle => 'Reading plans';
+
+  @override
+  String get plansIntro =>
+      'Move through the Word one day at a time, at your own pace.';
+
+  @override
+  String get plansActive => 'In progress';
+
+  @override
+  String get plansAll => 'All plans';
+
+  @override
+  String planSummary(int days, int chapters) {
+    return '$days days · $chapters chapters';
+  }
+
+  @override
+  String planProgress(int done, int total) {
+    return '$done of $total days read';
+  }
+
+  @override
+  String get planStart => 'Start this plan';
+
+  @override
+  String get planStop => 'Stop this plan';
+
+  @override
+  String get planStopConfirm => 'Your progress on this plan will be erased.';
+
+  @override
+  String get planToday => 'Today\'s reading';
+
+  @override
+  String get planMarkRead => 'I\'ve read it';
+
+  @override
+  String get planMarkUnread => 'Read · mark as unread';
+
+  @override
+  String get planMeditate => 'Meditate on this passage';
+
+  @override
+  String get planFinished => 'Plan completed! May the Word bear fruit in you.';
+
+  @override
+  String planDayDone(int day) {
+    return 'Day $day read. Keep going tomorrow!';
+  }
 }

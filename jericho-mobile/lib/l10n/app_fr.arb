@@ -358,5 +358,47 @@
       }
     }
   },
-  "victoryShareBody": "La muraille est tombée. À Dieu soit la gloire !"
+  "victoryShareBody": "La muraille est tombée. À Dieu soit la gloire !",
+  "plansTitle": "Plans de lecture",
+  "plansIntro": "Avance dans la Parole, un jour après l'autre, à ton rythme.",
+  "plansActive": "En cours",
+  "plansAll": "Tous les plans",
+  "planSummary": "{days} jours · {chapters} chapitres",
+  "@planSummary": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "chapters": {
+        "type": "int"
+      }
+    }
+  },
+  "planProgress": "{done} sur {total} jours lus",
+  "@planProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "planStart": "Commencer ce plan",
+  "planStop": "Arrêter ce plan",
+  "planStopConfirm": "Ta progression sur ce plan sera effacée.",
+  "planToday": "Lecture du jour",
+  "planMarkRead": "J'ai lu",
+  "planMarkUnread": "Lu · marquer comme non lu",
+  "planMeditate": "Méditer ce passage",
+  "planFinished": "Plan terminé ! Que la Parole porte du fruit en toi.",
+  "planDayDone": "Jour {day} lu. Continue demain !",
+  "@planDayDone": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  }
 }

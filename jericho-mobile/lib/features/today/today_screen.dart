@@ -11,6 +11,8 @@ import '../bible/data/bible_models.dart';
 import '../combats/combat_providers.dart';
 import '../combats/presentation/combats_screen.dart';
 import '../meditate/data/meditation.dart';
+import '../plans/data/reading_plans.dart';
+import '../plans/plan_providers.dart';
 import '../share/share_card.dart';
 
 /// Versets du jour : choisis pour encourager, fortifier et équiper au combat.
@@ -89,6 +91,8 @@ class TodayScreen extends ConsumerWidget {
             const _VerseOfTheDayCard(),
             const SizedBox(height: 16),
             const _ContinueReadingCard(),
+            const SizedBox(height: 16),
+            const _PlanCard(),
             if (combat == null) ...[
               const SizedBox(height: 16),
               _TeaserCard(
@@ -169,6 +173,35 @@ class _VerseOfTheDayCard extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Lecture du jour du plan en cours, ou invitation à en choisir un.
+class _PlanCard extends ConsumerWidget {
+  const _PlanCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = L10n.of(context);
+    final locale = Localizations.localeOf(context);
+    final current = ref.watch(currentPlanProvider);
+    final bible = ref.watch(bibleRepositoryProvider).value;
+    if (current == null || bible == null) {
+      return _TeaserCard(
+        icon: Icons.event_note_rounded,
+        title: l10n.plansTitle,
+        body: l10n.plansIntro,
+        onTap: () => context.push('/plans'),
+      );
+    }
+    final (:plan, :day) = current;
+    return _TeaserCard(
+      icon: plan.icon,
+      title: '${l10n.planToday} · ${l10n.dayN(day)}',
+      body: '${readingLabelFor(plan.days[day - 1], bible.book, locale)}\n${plan.title(locale)}',
+      action: l10n.read,
+      onTap: () => context.push('/plan/${plan.id}/day/$day'),
     );
   }
 }

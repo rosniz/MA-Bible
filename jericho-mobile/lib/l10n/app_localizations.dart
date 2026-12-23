@@ -1545,6 +1545,96 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'La muraille est tombée. À Dieu soit la gloire !'**
   String get victoryShareBody;
+
+  /// No description provided for @plansTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plans de lecture'**
+  String get plansTitle;
+
+  /// No description provided for @plansIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avance dans la Parole, un jour après l\'autre, à ton rythme.'**
+  String get plansIntro;
+
+  /// No description provided for @plansActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours'**
+  String get plansActive;
+
+  /// No description provided for @plansAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les plans'**
+  String get plansAll;
+
+  /// No description provided for @planSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days} jours · {chapters} chapitres'**
+  String planSummary(int days, int chapters);
+
+  /// No description provided for @planProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} sur {total} jours lus'**
+  String planProgress(int done, int total);
+
+  /// No description provided for @planStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer ce plan'**
+  String get planStart;
+
+  /// No description provided for @planStop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter ce plan'**
+  String get planStop;
+
+  /// No description provided for @planStopConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta progression sur ce plan sera effacée.'**
+  String get planStopConfirm;
+
+  /// No description provided for @planToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lecture du jour'**
+  String get planToday;
+
+  /// No description provided for @planMarkRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai lu'**
+  String get planMarkRead;
+
+  /// No description provided for @planMarkUnread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lu · marquer comme non lu'**
+  String get planMarkUnread;
+
+  /// No description provided for @planMeditate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Méditer ce passage'**
+  String get planMeditate;
+
+  /// No description provided for @planFinished.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan terminé ! Que la Parole porte du fruit en toi.'**
+  String get planFinished;
+
+  /// No description provided for @planDayDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour {day} lu. Continue demain !'**
+  String planDayDone(int day);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

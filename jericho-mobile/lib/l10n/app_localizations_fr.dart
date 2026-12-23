@@ -833,4 +833,57 @@ class L10nFr extends L10n {
   @override
   String get victoryShareBody =>
       'La muraille est tombée. À Dieu soit la gloire !';
+
+  @override
+  String get plansTitle => 'Plans de lecture';
+
+  @override
+  String get plansIntro =>
+      'Avance dans la Parole, un jour après l\'autre, à ton rythme.';
+
+  @override
+  String get plansActive => 'En cours';
+
+  @override
+  String get plansAll => 'Tous les plans';
+
+  @override
+  String planSummary(int days, int chapters) {
+    return '$days jours · $chapters chapitres';
+  }
+
+  @override
+  String planProgress(int done, int total) {
+    return '$done sur $total jours lus';
+  }
+
+  @override
+  String get planStart => 'Commencer ce plan';
+
+  @override
+  String get planStop => 'Arrêter ce plan';
+
+  @override
+  String get planStopConfirm => 'Ta progression sur ce plan sera effacée.';
+
+  @override
+  String get planToday => 'Lecture du jour';
+
+  @override
+  String get planMarkRead => 'J\'ai lu';
+
+  @override
+  String get planMarkUnread => 'Lu · marquer comme non lu';
+
+  @override
+  String get planMeditate => 'Méditer ce passage';
+
+  @override
+  String get planFinished =>
+      'Plan terminé ! Que la Parole porte du fruit en toi.';
+
+  @override
+  String planDayDone(int day) {
+    return 'Jour $day lu. Continue demain !';
+  }
 }
