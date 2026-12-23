@@ -2133,6 +2133,78 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Étape faite'**
   String get stepDone;
+
+  /// No description provided for @themeOfDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème du jour'**
+  String get themeOfDay;
+
+  /// No description provided for @prayWithFaith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prie avec foi'**
+  String get prayWithFaith;
+
+  /// No description provided for @prayWithFaithBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ferme les yeux, calme ton cœur et laisse-toi conduire dans la prière.'**
+  String get prayWithFaithBody;
+
+  /// No description provided for @prayerContent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Contenu de la prière'**
+  String get prayerContent;
+
+  /// No description provided for @prayerTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Astuce : mets des écouteurs, ferme les yeux et concentre-toi sur la voix et la présence de Dieu.'**
+  String get prayerTip;
+
+  /// No description provided for @markPrayerDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer la prière comme faite'**
+  String get markPrayerDone;
+
+  /// No description provided for @prayerMarked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prière faite'**
+  String get prayerMarked;
+
+  /// No description provided for @guidedPrayerMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prière guidée · {minutes} min'**
+  String guidedPrayerMinutes(int minutes);
+
+  /// No description provided for @forward10.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avancer de 10 secondes'**
+  String get forward10;
+
+  /// No description provided for @previousPart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partie précédente'**
+  String get previousPart;
+
+  /// No description provided for @playbackSpeed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vitesse de lecture'**
+  String get playbackSpeed;
+
+  /// No description provided for @prayerVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voix de la prière'**
+  String get prayerVoice;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

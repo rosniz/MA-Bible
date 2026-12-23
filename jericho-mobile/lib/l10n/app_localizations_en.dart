@@ -1171,4 +1171,44 @@ class L10nEn extends L10n {
 
   @override
   String get stepDone => 'Step done';
+
+  @override
+  String get themeOfDay => 'Theme of the day';
+
+  @override
+  String get prayWithFaith => 'Pray with faith';
+
+  @override
+  String get prayWithFaithBody =>
+      'Close your eyes, quiet your heart and let yourself be guided in prayer.';
+
+  @override
+  String get prayerContent => 'Prayer outline';
+
+  @override
+  String get prayerTip =>
+      'Tip: put on headphones, close your eyes and focus on the voice and on God\'s presence.';
+
+  @override
+  String get markPrayerDone => 'Mark prayer as done';
+
+  @override
+  String get prayerMarked => 'Prayer done';
+
+  @override
+  String guidedPrayerMinutes(int minutes) {
+    return 'Guided prayer · $minutes min';
+  }
+
+  @override
+  String get forward10 => 'Forward 10 seconds';
+
+  @override
+  String get previousPart => 'Previous part';
+
+  @override
+  String get playbackSpeed => 'Playback speed';
+
+  @override
+  String get prayerVoice => 'Prayer voice';
 }

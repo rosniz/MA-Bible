@@ -1181,4 +1181,44 @@ class L10nFr extends L10n {
 
   @override
   String get stepDone => 'Étape faite';
+
+  @override
+  String get themeOfDay => 'Thème du jour';
+
+  @override
+  String get prayWithFaith => 'Prie avec foi';
+
+  @override
+  String get prayWithFaithBody =>
+      'Ferme les yeux, calme ton cœur et laisse-toi conduire dans la prière.';
+
+  @override
+  String get prayerContent => 'Contenu de la prière';
+
+  @override
+  String get prayerTip =>
+      'Astuce : mets des écouteurs, ferme les yeux et concentre-toi sur la voix et la présence de Dieu.';
+
+  @override
+  String get markPrayerDone => 'Marquer la prière comme faite';
+
+  @override
+  String get prayerMarked => 'Prière faite';
+
+  @override
+  String guidedPrayerMinutes(int minutes) {
+    return 'Prière guidée · $minutes min';
+  }
+
+  @override
+  String get forward10 => 'Avancer de 10 secondes';
+
+  @override
+  String get previousPart => 'Partie précédente';
+
+  @override
+  String get playbackSpeed => 'Vitesse de lecture';
+
+  @override
+  String get prayerVoice => 'Voix de la prière';
 }

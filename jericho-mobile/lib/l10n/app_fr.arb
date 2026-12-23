@@ -559,5 +559,24 @@
   "takeNote": "Prendre une note",
   "listenPrayer": "Écouter la prière",
   "shareDay": "Partager ce jour",
-  "stepDone": "Étape faite"
+  "stepDone": "Étape faite",
+  "themeOfDay": "Thème du jour",
+  "prayWithFaith": "Prie avec foi",
+  "prayWithFaithBody": "Ferme les yeux, calme ton cœur et laisse-toi conduire dans la prière.",
+  "prayerContent": "Contenu de la prière",
+  "prayerTip": "Astuce : mets des écouteurs, ferme les yeux et concentre-toi sur la voix et la présence de Dieu.",
+  "markPrayerDone": "Marquer la prière comme faite",
+  "prayerMarked": "Prière faite",
+  "guidedPrayerMinutes": "Prière guidée · {minutes} min",
+  "forward10": "Avancer de 10 secondes",
+  "previousPart": "Partie précédente",
+  "playbackSpeed": "Vitesse de lecture",
+  "prayerVoice": "Voix de la prière",
+  "@guidedPrayerMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

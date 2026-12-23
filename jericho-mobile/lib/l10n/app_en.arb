@@ -339,5 +339,17 @@
   "takeNote": "Take a note",
   "listenPrayer": "Listen to the prayer",
   "shareDay": "Share this day",
-  "stepDone": "Step done"
+  "stepDone": "Step done",
+  "themeOfDay": "Theme of the day",
+  "prayWithFaith": "Pray with faith",
+  "prayWithFaithBody": "Close your eyes, quiet your heart and let yourself be guided in prayer.",
+  "prayerContent": "Prayer outline",
+  "prayerTip": "Tip: put on headphones, close your eyes and focus on the voice and on God's presence.",
+  "markPrayerDone": "Mark prayer as done",
+  "prayerMarked": "Prayer done",
+  "guidedPrayerMinutes": "Guided prayer · {minutes} min",
+  "forward10": "Forward 10 seconds",
+  "previousPart": "Previous part",
+  "playbackSpeed": "Playback speed",
+  "prayerVoice": "Prayer voice"
 }
