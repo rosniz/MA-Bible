@@ -416,5 +416,19 @@
   "changePassword": "Change my password",
   "currentPassword": "Current password",
   "firstNameSaved": "First name saved",
-  "passwordChanged": "Password changed"
+  "passwordChanged": "Password changed",
+  "readAloud": "Read aloud",
+  "stopReading": "Stop reading",
+  "readingVerse": "Verse {verse}",
+  "noTtsVoice": "No voice is installed for this language. Add one in Android settings, under “Text-to-speech”.",
+  "ambience": "Background music",
+  "ambienceHint": "Soft music, looping under your reading or prayer.",
+  "ambienceDawn": "Dawn",
+  "ambienceDawnBody": "Bright, peaceful pads",
+  "ambienceOrgan": "Organ",
+  "ambienceOrganBody": "Slow, prayerful organ chords",
+  "ambienceBreeze": "Breeze",
+  "ambienceBreezeBody": "Wind and distant chimes",
+  "ambiencePlay": "Play music",
+  "volume": "Volume"
 }

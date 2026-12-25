@@ -66,3 +66,21 @@ class PrayerVoiceTests(APITestCase):
             cid = self.client.post(BASE, {'category': 'healing', 'title': 'Autre',
                                           'duration_days': 7}, format='json').data['id']
         self.assertEqual(self.client.get(f'{BASE}{cid}/days/1/audio/').status_code, 400)
+
+
+class ChunkTests(APITestCase):
+    """Le format long est découpé en morceaux de phrases entières."""
+
+    def test_long_text_split_on_sentences(self):
+        from apps.combats.voice import chunks
+        sentence = 'Seigneur, je te loue pour ta fidélité envers moi chaque jour.'
+        text = ' '.join([sentence] * 40)  # ~440 mots
+        pieces = chunks(text, max_words=120)
+        self.assertGreater(len(pieces), 3)
+        self.assertTrue(all(len(p.split()) <= 120 for p in pieces))
+        self.assertEqual(' '.join(pieces), text)
+        self.assertTrue(all(p.endswith('.') for p in pieces))
+
+    def test_short_text_kept_whole(self):
+        from apps.combats.voice import chunks
+        self.assertEqual(chunks('Amen.'), ['Amen.'])

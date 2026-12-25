@@ -97,6 +97,9 @@ RÈGLES
    ou une détresse, encourage à se faire aider.
 5. La prière est écrite pour être lue à voix haute, yeux fermés : phrases fluides,
    pas de références entre parenthèses, pas de listes, pas d'abréviations.
+   FORMAT LONG : la prière complète doit pouvoir être lue lentement en 8 à 10 minutes
+   (environ 1 000 à 1 200 mots au total), avec de la profondeur et sans remplissage ni
+   répétition. Pour un enfant, la moitié de ces longueurs suffit.
 6. Choisis UN passage biblique (1 à {MAX_VERSES} versets) adapté au jour. Repères possibles : {anchors}.
    Le livre est donné par son numéro dans l'ordre canonique protestant (1 = Genèse, 66 = Apocalypse).
 {'7. Dans "verse", ajoute "text" : le passage exact dans la World English Bible.' if combat.language == 'en' else ''}
@@ -105,13 +108,13 @@ Rédige en {lang}. Réponds UNIQUEMENT avec ce JSON :
 {{
   "theme": "titre du jour, 3 à 7 mots",
   "verse": {{"book": 6, "chapter": 6, "verse_start": 20, "verse_end": 20}},
-  "meditation": "méditation de 4 à 7 phrases qui relie le verset au combat",
+  "meditation": "méditation de 3 à 4 paragraphes (250 à 350 mots), séparés par une ligne vide, qui relie le verset au combat et à la vie concrète",
   "prayer": {{
-    "praise": "louange, 2 à 3 phrases",
-    "repentance": "repentance et pardon, 2 à 3 phrases",
-    "proclamation": "proclamation de la Parole du jour, 2 à 4 phrases",
-    "warfare": "prière de combat ciblée sur ce combat, 3 à 5 phrases",
-    "thanksgiving": "action de grâce, 2 à 3 phrases, terminer par Amen"
+    "praise": "louange qui contemple qui est Dieu, 6 à 8 phrases",
+    "repentance": "repentance et pardon, 6 à 8 phrases",
+    "proclamation": "proclamation qui reprend et déploie la Parole du jour, 8 à 10 phrases",
+    "warfare": "prière de combat ciblée sur ce combat, en plusieurs mouvements, 12 à 16 phrases",
+    "thanksgiving": "action de grâce, 5 à 7 phrases, terminer par Amen"
   }},
   "declaration": "une phrase courte à déclarer à voix haute",
   "action": "une action concrète et simple pour aujourd'hui"
@@ -120,7 +123,7 @@ Rédige en {lang}. Réponds UNIQUEMENT avec ce JSON :
 
 # --- Validation et secours ---------------------------------------------------
 
-def _clean_text(value, limit=3000) -> str:
+def _clean_text(value, limit=8000) -> str:
     return str(value or '').strip()[:limit]
 
 
@@ -218,7 +221,8 @@ def fallback_content(combat: Combat, day_number: int) -> dict:
 def call_model(prompt: str) -> dict:
     """Appel isolé pour pouvoir être remplacé dans les tests."""
     from apps.ai_engine.services import AIClient
-    return AIClient().generate_json(prompt)
+    # Format long : jusqu'à ~1 500 mots de texte dans le JSON.
+    return AIClient().generate_json(prompt, max_output_tokens=8192)
 
 
 def get_or_create_day(combat: Combat, day_number: int) -> CombatDay:

@@ -8,6 +8,7 @@ Le MP3 est gardé en base : il n'est généré qu'une fois par jour et par voix.
 """
 import base64
 import logging
+import re
 from concurrent.futures import ThreadPoolExecutor
 
 import lameenc
@@ -21,6 +22,8 @@ logger = logging.getLogger(__name__)
 
 SAMPLE_RATE = 24000  # PCM 16 bits mono renvoyé par le modèle
 SILENCE_BETWEEN_PARTS_MS = 2500
+SILENCE_BETWEEN_CHUNKS_MS = 400
+CHUNK_WORDS = 120  # par morceau synthétisé (format long découpé)
 MP3_KBPS = 64
 
 STYLE = ('calm, warm and reverent voice, speaking slowly and gently, '
@@ -86,26 +89,50 @@ def _pcm_ms(pcm: bytes) -> int:
     return len(pcm) * 1000 // (SAMPLE_RATE * 2)
 
 
+def chunks(text: str, max_words: int = CHUNK_WORDS) -> list[str]:
+    """Découpe un long texte en morceaux de phrases entières : chaque morceau est
+    synthétisé à part, en parallèle, pour garder une attente courte en format long."""
+    sentences = [x for x in re.split(r'(?<=[.!?…»])\s+', text.strip()) if x]
+    out, current = [], []
+    for sentence in sentences:
+        if current and len(' '.join(current + [sentence]).split()) > max_words:
+            out.append(' '.join(current))
+            current = []
+        current.append(sentence)
+    if current:
+        out.append(' '.join(current))
+    return out or [text]
+
+
 def build_audio(day: CombatDay, voice: str) -> tuple[bytes, list[dict], int]:
     parts = script(day)
+    pieces = [(i, piece) for i, (_, text) in enumerate(parts) for piece in chunks(text)]
     try:
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            pcms = list(pool.map(lambda p: synthesize(p[1], voice), parts))
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            pcms = list(pool.map(lambda p: synthesize(p[1], voice), pieces))
     except Exception as exc:
         logger.warning('Voix du jour %s indisponible : %s', day.pk, exc)
         raise VoiceUnavailable from exc
 
-    silence = b'\x00\x00' * (SAMPLE_RATE * SILENCE_BETWEEN_PARTS_MS // 1000)
-    pcm, timeline, cursor = bytearray(), [], 0
-    for i, ((key, _), chunk) in enumerate(zip(parts, pcms)):
+    # Les morceaux d'une même partie, recollés avec un court souffle entre eux.
+    breath = b'\x00\x00' * (SAMPLE_RATE * SILENCE_BETWEEN_CHUNKS_MS // 1000)
+    by_part: list[bytearray] = [bytearray() for _ in parts]
+    for (i, _), chunk in zip(pieces, pcms):
         if len(chunk) % 2:
             chunk = chunk[:-1]
+        if by_part[i]:
+            by_part[i] += breath
+        by_part[i] += chunk
+
+    silence = b'\x00\x00' * (SAMPLE_RATE * SILENCE_BETWEEN_PARTS_MS // 1000)
+    pcm, timeline, cursor = bytearray(), [], 0
+    for i, ((key, _), chunk) in enumerate(zip(parts, by_part)):
         if i:
             pcm += silence
             cursor += SILENCE_BETWEEN_PARTS_MS
         timeline.append({'part': key, 'start_ms': cursor})
         pcm += chunk
-        cursor += _pcm_ms(chunk)
+        cursor += _pcm_ms(bytes(chunk))
 
     encoder = lameenc.Encoder()
     encoder.set_bit_rate(MP3_KBPS)

@@ -2595,6 +2595,90 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Mot de passe modifié'**
   String get passwordChanged;
+
+  /// No description provided for @readAloud.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire à voix haute'**
+  String get readAloud;
+
+  /// No description provided for @stopReading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter la lecture'**
+  String get stopReading;
+
+  /// No description provided for @readingVerse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Verset {verse}'**
+  String readingVerse(int verse);
+
+  /// No description provided for @noTtsVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune voix n\'est installée pour cette langue. Ajoute-la dans les réglages Android, rubrique « Synthèse vocale ».'**
+  String get noTtsVoice;
+
+  /// No description provided for @ambience.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ambiance musicale'**
+  String get ambience;
+
+  /// No description provided for @ambienceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une musique douce, jouée en boucle sous ta lecture ou ta prière.'**
+  String get ambienceHint;
+
+  /// No description provided for @ambienceDawn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aube'**
+  String get ambienceDawn;
+
+  /// No description provided for @ambienceDawnBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nappes lumineuses et apaisées'**
+  String get ambienceDawnBody;
+
+  /// No description provided for @ambienceOrgan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Orgue'**
+  String get ambienceOrgan;
+
+  /// No description provided for @ambienceOrganBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accords d\'orgue, lents et recueillis'**
+  String get ambienceOrganBody;
+
+  /// No description provided for @ambienceBreeze.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brise'**
+  String get ambienceBreeze;
+
+  /// No description provided for @ambienceBreezeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Souffle du vent et carillons lointains'**
+  String get ambienceBreezeBody;
+
+  /// No description provided for @ambiencePlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jouer la musique'**
+  String get ambiencePlay;
+
+  /// No description provided for @volume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Volume'**
+  String get volume;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

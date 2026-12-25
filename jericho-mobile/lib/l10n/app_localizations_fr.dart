@@ -1429,4 +1429,50 @@ class L10nFr extends L10n {
 
   @override
   String get passwordChanged => 'Mot de passe modifié';
+
+  @override
+  String get readAloud => 'Lire à voix haute';
+
+  @override
+  String get stopReading => 'Arrêter la lecture';
+
+  @override
+  String readingVerse(int verse) {
+    return 'Verset $verse';
+  }
+
+  @override
+  String get noTtsVoice =>
+      'Aucune voix n\'est installée pour cette langue. Ajoute-la dans les réglages Android, rubrique « Synthèse vocale ».';
+
+  @override
+  String get ambience => 'Ambiance musicale';
+
+  @override
+  String get ambienceHint =>
+      'Une musique douce, jouée en boucle sous ta lecture ou ta prière.';
+
+  @override
+  String get ambienceDawn => 'Aube';
+
+  @override
+  String get ambienceDawnBody => 'Nappes lumineuses et apaisées';
+
+  @override
+  String get ambienceOrgan => 'Orgue';
+
+  @override
+  String get ambienceOrganBody => 'Accords d\'orgue, lents et recueillis';
+
+  @override
+  String get ambienceBreeze => 'Brise';
+
+  @override
+  String get ambienceBreezeBody => 'Souffle du vent et carillons lointains';
+
+  @override
+  String get ambiencePlay => 'Jouer la musique';
+
+  @override
+  String get volume => 'Volume';
 }

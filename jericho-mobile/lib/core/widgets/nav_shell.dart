@@ -1,19 +1,30 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../../features/bible/read_aloud.dart';
+import '../audio/ambience.dart';
 import '../theme.dart';
 
 /// Coquille des 5 onglets. Le bouton « Méditer » est mis en avant au centre.
-class NavShell extends StatelessWidget {
+class NavShell extends ConsumerWidget {
   const NavShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
-  void _go(int index) => shell.goBranch(index, initialLocation: index == shell.currentIndex);
+  static const _bibleTab = 1;
+
+  void _go(WidgetRef ref, int index) {
+    // En quittant la Bible, la musique d'ambiance se tait, sauf si le téléphone lit à voix haute.
+    if (shell.currentIndex == _bibleTab && index != _bibleTab && ref.read(readAloudProvider) == null) {
+      ref.read(ambienceProvider.notifier).stop();
+    }
+    shell.goBranch(index, initialLocation: index == shell.currentIndex);
+  }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = L10n.of(context);
     final items = [
       (Icons.wb_twilight_rounded, l10n.navToday),
@@ -45,12 +56,16 @@ class NavShell extends StatelessWidget {
                       for (var i = 0; i < items.length; i++)
                         Expanded(
                           child: i == 2
-                              ? _CenterLabel(label: items[i].$2, selected: shell.currentIndex == i, onTap: () => _go(i))
+                              ? _CenterLabel(
+                                  label: items[i].$2,
+                                  selected: shell.currentIndex == i,
+                                  onTap: () => _go(ref, i),
+                                )
                               : _NavItem(
                                   icon: items[i].$1,
                                   label: items[i].$2,
                                   selected: shell.currentIndex == i,
-                                  onTap: () => _go(i),
+                                  onTap: () => _go(ref, i),
                                 ),
                         ),
                     ],
@@ -63,7 +78,9 @@ class NavShell extends StatelessWidget {
             top: 0,
             left: 0,
             right: 0,
-            child: Center(child: _CenterCircle(label: items[2].$2, onTap: () => _go(2))),
+            child: Center(
+              child: _CenterCircle(label: items[2].$2, onTap: () => _go(ref, 2)),
+            ),
           ),
         ],
       ),
@@ -95,10 +112,12 @@ class _NavItem extends StatelessWidget {
           children: [
             Icon(icon, size: 24, color: color),
             const SizedBox(height: 4),
-            Text(label,
-                style: inter(11, weight: selected ? FontWeight.w600 : FontWeight.w500, color: color),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis),
+            Text(
+              label,
+              style: inter(11, weight: selected ? FontWeight.w600 : FontWeight.w500, color: color),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ],
         ),
       ),
@@ -118,21 +137,25 @@ class _CenterLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Align(
-          alignment: Alignment.bottomCenter,
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 11),
-            child: ExcludeSemantics(
-              child: Text(label,
-                  style: inter(11,
-                      weight: selected ? FontWeight.w600 : FontWeight.w500,
-                      color: selected ? JColors.amber : JColors.textMuted)),
+    onTap: onTap,
+    behavior: HitTestBehavior.opaque,
+    child: Align(
+      alignment: Alignment.bottomCenter,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 11),
+        child: ExcludeSemantics(
+          child: Text(
+            label,
+            style: inter(
+              11,
+              weight: selected ? FontWeight.w600 : FontWeight.w500,
+              color: selected ? JColors.amber : JColors.textMuted,
             ),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Le cercle doré « Méditer », posé à cheval sur le haut de la barre.
@@ -144,22 +167,22 @@ class _CenterCircle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        button: true,
-        label: label,
-        excludeSemantics: true,
-        child: GestureDetector(
-          onTap: onTap,
-          child: Container(
-            width: 58,
-            height: 58,
-            decoration: BoxDecoration(
-              color: JColors.amber,
-              shape: BoxShape.circle,
-              border: Border.all(color: JColors.background, width: 4),
-              boxShadow: const [BoxShadow(color: Color(0x40F2B544), blurRadius: 18)],
-            ),
-            child: const Icon(Icons.auto_awesome_rounded, color: JColors.onAmber, size: 24),
-          ),
+    button: true,
+    label: label,
+    excludeSemantics: true,
+    child: GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 58,
+        height: 58,
+        decoration: BoxDecoration(
+          color: JColors.amber,
+          shape: BoxShape.circle,
+          border: Border.all(color: JColors.background, width: 4),
+          boxShadow: const [BoxShadow(color: Color(0x40F2B544), blurRadius: 18)],
         ),
-      );
+        child: const Icon(Icons.auto_awesome_rounded, color: JColors.onAmber, size: 24),
+      ),
+    ),
+  );
 }

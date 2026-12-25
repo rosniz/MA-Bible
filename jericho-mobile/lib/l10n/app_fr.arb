@@ -657,5 +657,26 @@
   "changePassword": "Changer mon mot de passe",
   "currentPassword": "Mot de passe actuel",
   "firstNameSaved": "Prénom enregistré",
-  "passwordChanged": "Mot de passe modifié"
+  "passwordChanged": "Mot de passe modifié",
+  "readAloud": "Lire à voix haute",
+  "stopReading": "Arrêter la lecture",
+  "readingVerse": "Verset {verse}",
+  "@readingVerse": {
+    "placeholders": {
+      "verse": {
+        "type": "int"
+      }
+    }
+  },
+  "noTtsVoice": "Aucune voix n'est installée pour cette langue. Ajoute-la dans les réglages Android, rubrique « Synthèse vocale ».",
+  "ambience": "Ambiance musicale",
+  "ambienceHint": "Une musique douce, jouée en boucle sous ta lecture ou ta prière.",
+  "ambienceDawn": "Aube",
+  "ambienceDawnBody": "Nappes lumineuses et apaisées",
+  "ambienceOrgan": "Orgue",
+  "ambienceOrganBody": "Accords d'orgue, lents et recueillis",
+  "ambienceBreeze": "Brise",
+  "ambienceBreezeBody": "Souffle du vent et carillons lointains",
+  "ambiencePlay": "Jouer la musique",
+  "volume": "Volume"
 }

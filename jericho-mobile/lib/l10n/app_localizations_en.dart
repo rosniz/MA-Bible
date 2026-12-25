@@ -1416,4 +1416,50 @@ class L10nEn extends L10n {
 
   @override
   String get passwordChanged => 'Password changed';
+
+  @override
+  String get readAloud => 'Read aloud';
+
+  @override
+  String get stopReading => 'Stop reading';
+
+  @override
+  String readingVerse(int verse) {
+    return 'Verse $verse';
+  }
+
+  @override
+  String get noTtsVoice =>
+      'No voice is installed for this language. Add one in Android settings, under “Text-to-speech”.';
+
+  @override
+  String get ambience => 'Background music';
+
+  @override
+  String get ambienceHint =>
+      'Soft music, looping under your reading or prayer.';
+
+  @override
+  String get ambienceDawn => 'Dawn';
+
+  @override
+  String get ambienceDawnBody => 'Bright, peaceful pads';
+
+  @override
+  String get ambienceOrgan => 'Organ';
+
+  @override
+  String get ambienceOrganBody => 'Slow, prayerful organ chords';
+
+  @override
+  String get ambienceBreeze => 'Breeze';
+
+  @override
+  String get ambienceBreezeBody => 'Wind and distant chimes';
+
+  @override
+  String get ambiencePlay => 'Play music';
+
+  @override
+  String get volume => 'Volume';
 }

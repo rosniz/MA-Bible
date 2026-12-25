@@ -7,6 +7,8 @@ import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/audio/ambience.dart';
+import '../../core/audio/ambience_sheet.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/dawn_scene.dart';
 import '../../l10n/app_localizations.dart';
@@ -33,6 +35,7 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> with SingleTickerPr
   final _player = AudioPlayer();
   late final _breath = AnimationController(vsync: this, duration: const Duration(seconds: 5))..repeat(reverse: true);
   final _subs = <StreamSubscription<Object?>>[];
+  late final Ambience _ambience = ref.read(ambienceProvider.notifier);
 
   _Phase _phase = _Phase.loading;
   PrayerRecording? _recording;
@@ -46,6 +49,8 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> with SingleTickerPr
   @override
   void initState() {
     super.initState();
+    // La musique d'ambiance continue écran éteint, avec la prière ; elle s'arrête en quittant.
+    _ambience.hold();
     _subs
       ..add(_player.positionStream.listen((p) => setState(() => _position = p)))
       ..add(
@@ -64,6 +69,9 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> with SingleTickerPr
     }
     _player.dispose();
     _breath.dispose();
+    _ambience
+      ..release()
+      ..stop();
     super.dispose();
   }
 
@@ -237,6 +245,14 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> with SingleTickerPr
                             style: inter(13, color: JColors.textMuted),
                           ),
                       ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.ambience,
+                    onPressed: () => showAmbienceSheet(context),
+                    icon: Icon(
+                      Icons.music_note_outlined,
+                      color: ref.watch(ambienceProvider).playing ? JColors.amber : null,
                     ),
                   ),
                   PopupMenuButton<PrayerVoice>(

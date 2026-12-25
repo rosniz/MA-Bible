@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/audio/ambience.dart';
+import '../../../core/audio/ambience_sheet.dart';
 import '../../../core/theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../meditate/data/meditation.dart';
@@ -10,6 +12,7 @@ import '../../onboarding/onboarding_screens.dart';
 import '../../share/share_card.dart';
 import '../bible_providers.dart';
 import '../data/bible_models.dart';
+import '../read_aloud.dart';
 import 'book_picker_sheet.dart';
 import 'note_sheet.dart';
 
@@ -23,6 +26,7 @@ class BibleScreen extends ConsumerStatefulWidget {
 class _BibleScreenState extends ConsumerState<BibleScreen> {
   final _selection = <VerseRef>{};
   final _scroll = ScrollController();
+  final _verseKeys = <int, GlobalKey>{};
 
   void _goTo(void Function() move) {
     move();
@@ -36,10 +40,55 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
     super.dispose();
   }
 
+  /// Lit le chapitre à voix haute, depuis le premier verset sélectionné s'il y en a.
+  Future<void> _readAloud() async {
+    final from = _selection.isEmpty ? 1 : _selection.map((r) => r.verse).reduce((a, b) => a < b ? a : b);
+    setState(_selection.clear);
+    final result = await ref.read(readAloudProvider.notifier).start(fromVerse: from);
+    if (result == ReadAloudStart.noVoice && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(L10n.of(context).noTtsVoice)));
+    }
+  }
+
+  /// Garde le verset lu à l'écran, au premier quart de la page.
+  void _follow(int verse) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients) return;
+      final ctx = _verseKeys[verse]?.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.25,
+          duration: const Duration(milliseconds: 450),
+          curve: Curves.easeInOut,
+        );
+        return;
+      }
+      // Verset pas encore construit (page défilée ailleurs) : on s'en approche, puis on ajuste.
+      final count = ref.read(chapterVersesProvider(ref.read(readerPositionProvider))).value?.length ?? 0;
+      if (count == 0) return;
+      _scroll.jumpTo(_scroll.position.maxScrollExtent * (verse - 1) / count);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final ctx = _verseKeys[verse]?.currentContext;
+        if (ctx != null && mounted) Scrollable.ensureVisible(ctx, alignment: 0.25);
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final repoAsync = ref.watch(bibleRepositoryProvider);
+    final reading = ref.watch(readAloudProvider);
+    ref.listen(readerPositionProvider, (prev, next) {
+      // La lecture à voix haute tourne la page toute seule.
+      if (prev == next) return;
+      setState(_selection.clear);
+      if (_scroll.hasClients) _scroll.jumpTo(0);
+    });
+    ref.listen(readAloudProvider, (prev, next) {
+      if (next != null && next.verse != prev?.verse) _follow(next.verse);
+    });
 
     return Scaffold(
       body: SafeArea(
@@ -59,6 +108,8 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
                   onPickBook: () =>
                       showBookPicker(context, repo.books, (b, c) => _goTo(() => position.open(b, c)), current: pos),
                   onSearch: () => context.push('/bible/search'),
+                  reading: reading != null,
+                  onReadAloud: reading == null ? _readAloud : ref.read(readAloudProvider.notifier).stop,
                 ),
                 Expanded(
                   child: GestureDetector(
@@ -72,6 +123,8 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
                       title: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
                       chapterCount: book.chapterCount,
                       controller: _scroll,
+                      verseKeys: _verseKeys,
+                      readingVerse: reading?.verse,
                       selection: _selection,
                       onToggle: (r) =>
                           setState(() => _selection.contains(r) ? _selection.remove(r) : _selection.add(r)),
@@ -83,6 +136,16 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
                           : () => _goTo(() => position.next(repo.books)),
                     ),
                   ),
+                ),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  child: reading == null || _selection.isNotEmpty
+                      ? const SizedBox(width: double.infinity)
+                      : _ReadAloudBar(
+                          label: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
+                          state: reading,
+                        ),
                 ),
                 AnimatedSize(
                   duration: const Duration(milliseconds: 220),
@@ -129,12 +192,16 @@ class _ReaderHeader extends StatelessWidget {
     required this.translation,
     required this.onPickBook,
     required this.onSearch,
+    required this.reading,
+    required this.onReadAloud,
   });
 
   final String title;
   final String translation;
   final VoidCallback onPickBook;
   final VoidCallback onSearch;
+  final bool reading;
+  final VoidCallback onReadAloud;
 
   @override
   Widget build(BuildContext context) {
@@ -154,16 +221,32 @@ class _ReaderHeader extends StatelessWidget {
                 onPressed: () => context.go('/bible'),
               ),
               const SizedBox(width: 2),
-              const JerichoLogo(size: 22),
+              const JerichoMark(size: 34),
               const Spacer(),
               _RoundButton(tooltip: l10n.search, onTap: onSearch, child: const Icon(Icons.search_rounded, size: 22)),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               _RoundButton(
                 tooltip: l10n.plansTitle,
                 onTap: () => context.push('/plans'),
                 child: const Icon(Icons.event_note_outlined, size: 21),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
+              _RoundButton(
+                tooltip: reading ? l10n.stopReading : l10n.readAloud,
+                onTap: onReadAloud,
+                active: reading,
+                child: Icon(reading ? Icons.stop_rounded : Icons.record_voice_over_outlined, size: 21),
+              ),
+              const SizedBox(width: 6),
+              Consumer(
+                builder: (context, ref, _) => _RoundButton(
+                  tooltip: l10n.ambience,
+                  onTap: () => showAmbienceSheet(context),
+                  active: ref.watch(ambienceProvider).playing,
+                  child: const Icon(Icons.music_note_outlined, size: 21),
+                ),
+              ),
+              const SizedBox(width: 6),
               Consumer(
                 builder: (context, ref, _) => _RoundButton(
                   tooltip: l10n.textSize,
@@ -245,22 +328,26 @@ class _Pill extends StatelessWidget {
 }
 
 class _RoundButton extends StatelessWidget {
-  const _RoundButton({required this.tooltip, required this.onTap, required this.child});
+  const _RoundButton({required this.tooltip, required this.onTap, required this.child, this.active = false});
 
   final String tooltip;
   final VoidCallback onTap;
   final Widget child;
+  final bool active;
 
   @override
   Widget build(BuildContext context) => Tooltip(
     message: tooltip,
     child: Material(
-      color: JColors.surface,
-      shape: const CircleBorder(side: BorderSide(color: JColors.border)),
+      color: active ? JColors.amberSurface : JColors.surface,
+      shape: CircleBorder(side: BorderSide(color: active ? JColors.amber : JColors.border)),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onTap,
-        child: SizedBox.square(dimension: 44, child: Center(child: child)),
+        child: IconTheme.merge(
+          data: IconThemeData(color: active ? JColors.amber : null),
+          child: SizedBox.square(dimension: 44, child: Center(child: child)),
+        ),
       ),
     ),
   );
@@ -272,6 +359,8 @@ class _ChapterView extends ConsumerWidget {
     required this.title,
     required this.chapterCount,
     required this.controller,
+    required this.verseKeys,
+    required this.readingVerse,
     required this.selection,
     required this.onToggle,
     required this.onPrevious,
@@ -282,6 +371,8 @@ class _ChapterView extends ConsumerWidget {
   final String title;
   final int chapterCount;
   final ScrollController controller;
+  final Map<int, GlobalKey> verseKeys;
+  final int? readingVerse;
   final Set<VerseRef> selection;
   final ValueChanged<VerseRef> onToggle;
   final VoidCallback? onPrevious;
@@ -336,7 +427,9 @@ class _ChapterView extends ConsumerWidget {
           }
           final v = verses[i - 1];
           return _VerseTile(
+            key: verseKeys.putIfAbsent(v.number, GlobalKey.new),
             verse: v,
+            reading: readingVerse == v.number,
             scale: scale,
             highlight: highlights[v.ref],
             hasNote: notes.containsKey(v.ref),
@@ -353,7 +446,9 @@ class _ChapterView extends ConsumerWidget {
 
 class _VerseTile extends StatelessWidget {
   const _VerseTile({
+    super.key,
     required this.verse,
+    required this.reading,
     required this.scale,
     required this.highlight,
     required this.hasNote,
@@ -364,6 +459,7 @@ class _VerseTile extends StatelessWidget {
   });
 
   final Verse verse;
+  final bool reading;
   final double scale;
   final HighlightColor? highlight;
   final bool hasNote;
@@ -384,9 +480,14 @@ class _VerseTile extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
-            color: selected ? JColors.amber.withValues(alpha: 0.28) : highlightTint(highlight),
+            color: selected
+                ? JColors.amber.withValues(alpha: 0.28)
+                : (reading ? JColors.amber.withValues(alpha: 0.10) : highlightTint(highlight)),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: selected ? JColors.amber : Colors.transparent, width: 1.5),
+            border: Border.all(
+              color: selected ? JColors.amber : (reading ? JColors.amberBorder : Colors.transparent),
+              width: 1.5,
+            ),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -456,6 +557,81 @@ Color highlightTint(HighlightColor? c) => switch (c) {
   HighlightColor.green => JColors.highlightGreen,
   null => Colors.transparent,
 };
+
+/// Barre de lecture à voix haute : verset lu, vitesse, lecture ou pause, ambiance, arrêt.
+class _ReadAloudBar extends ConsumerWidget {
+  const _ReadAloudBar({required this.label, required this.state});
+
+  final String label;
+  final ReadAloudState state;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = L10n.of(context);
+    final reader = ref.read(readAloudProvider.notifier);
+    final music = ref.watch(ambienceProvider).playing;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+      decoration: const BoxDecoration(
+        color: JColors.surface,
+        border: Border(top: BorderSide(color: JColors.border)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      child: Row(
+        children: [
+          Material(
+            color: JColors.amber,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: state.playing ? reader.pause : reader.resume,
+              child: SizedBox.square(
+                dimension: 48,
+                child: Icon(
+                  state.playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                  color: JColors.onAmber,
+                  size: 28,
+                  semanticLabel: state.playing ? l10n.pause : l10n.play,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: inter(14, weight: FontWeight.w600),
+                ),
+                const SizedBox(height: 2),
+                Text(l10n.readingVerse(state.verse), style: inter(12.5, color: JColors.textMuted)),
+              ],
+            ),
+          ),
+          Tooltip(
+            message: l10n.playbackSpeed,
+            child: TextButton(
+              style: TextButton.styleFrom(foregroundColor: JColors.text, minimumSize: const Size(48, 44)),
+              onPressed: reader.cycleSpeed,
+              child: Text('${state.speed.toStringAsFixed(state.speed == 1 ? 1 : 2)}×'),
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.ambience,
+            onPressed: () => showAmbienceSheet(context),
+            icon: Icon(Icons.music_note_outlined, color: music ? JColors.amber : JColors.textMuted),
+          ),
+          IconButton(tooltip: l10n.stopReading, onPressed: reader.stop, icon: const Icon(Icons.close_rounded)),
+        ],
+      ),
+    );
+  }
+}
 
 class _ChapterNavButton extends StatelessWidget {
   const _ChapterNavButton({required this.icon, required this.label, required this.onTap, this.trailing = false});
