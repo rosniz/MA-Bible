@@ -13,7 +13,7 @@ import 'package:jericho/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _FakeRepo extends MeditationRepository {
-  _FakeRepo() : super(Dio());
+  _FakeRepo(UserStore store) : super(Dio(), store, 1);
 
   final sent = <String>[];
 
@@ -38,7 +38,7 @@ class _FakeRepo extends MeditationRepository {
 
 void main() {
   testWidgets('Méditation libre : relance, réponse du guide, puis suite', (tester) async {
-    final repo = _FakeRepo();
+    final repo = _FakeRepo(UserStore.inMemory());
     await tester.pumpWidget(ProviderScope(
       overrides: [
         userStoreProvider.overrideWithValue(UserStore.inMemory()),

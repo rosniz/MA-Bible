@@ -1475,4 +1475,38 @@ class L10nFr extends L10n {
 
   @override
   String get volume => 'Volume';
+
+  @override
+  String get offlineTitle => 'Hors ligne';
+
+  @override
+  String get offlineHint =>
+      'Le jour en cours de tes combats est préparé à l\'avance : tu peux le lire, prier et cocher tes étapes sans réseau. Elles seront envoyées au retour de la connexion.';
+
+  @override
+  String get offlineDownloadTitle => 'Télécharger la prière lue à l\'avance';
+
+  @override
+  String get offlineWifi => 'En Wi-Fi seulement';
+
+  @override
+  String get offlineAlways => 'En Wi-Fi et données mobiles';
+
+  @override
+  String get offlineNever => 'Jamais';
+
+  @override
+  String offlineStorage(String size) {
+    return 'Prières enregistrées : $size';
+  }
+
+  @override
+  String get offlineClear => 'Libérer l\'espace';
+
+  @override
+  String get offlineCleared => 'Espace libéré';
+
+  @override
+  String get stepSavedOffline =>
+      'Enregistré sur le téléphone : ce sera envoyé au retour du réseau.';
 }

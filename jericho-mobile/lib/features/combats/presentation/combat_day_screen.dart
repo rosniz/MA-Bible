@@ -165,10 +165,18 @@ Future<void> _setStep(
     final completed = await ref
         .read(combatDayProvider((combatId: combatId, day: day.day)).notifier)
         .setStep(step, value);
+    if (context.mounted) _savedOffline(context, ref);
     if (completed && context.mounted) await _stoneFell(context, ref, combatId);
   } catch (_) {
     if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.networkError)));
   }
+}
+
+/// Étape gardée sur le téléphone faute de réseau : on le dit, une fois par écran.
+void _savedOffline(BuildContext context, WidgetRef ref) {
+  if (!context.mounted || !(ref.read(combatRepositoryProvider)?.hasPendingSteps ?? false)) return;
+  final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+  messenger.showSnackBar(SnackBar(content: Text(L10n.of(context).stepSavedOffline)));
 }
 
 /// « Marquer comme complété » : coche toutes les étapes restantes.
@@ -184,6 +192,7 @@ Future<void> _completeAll(BuildContext context, WidgetRef ref, int combatId, Com
       if (day.steps[step] ?? false) continue;
       completed = await notifier.setStep(step, true);
     }
+    if (context.mounted) _savedOffline(context, ref);
     if (completed && context.mounted) await _stoneFell(context, ref, combatId);
   } catch (_) {
     if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.networkError)));

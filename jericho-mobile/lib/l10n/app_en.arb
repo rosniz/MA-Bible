@@ -430,5 +430,15 @@
   "ambienceBreeze": "Breeze",
   "ambienceBreezeBody": "Wind and distant chimes",
   "ambiencePlay": "Play music",
-  "volume": "Volume"
+  "volume": "Volume",
+  "offlineTitle": "Offline",
+  "offlineHint": "Today's step of your battles is prepared in advance: read, pray and tick your steps without a connection. They are sent when you're back online.",
+  "offlineDownloadTitle": "Download the spoken prayer in advance",
+  "offlineWifi": "On Wi-Fi only",
+  "offlineAlways": "On Wi-Fi and mobile data",
+  "offlineNever": "Never",
+  "offlineStorage": "Saved prayers: {size}",
+  "offlineClear": "Free up space",
+  "offlineCleared": "Space freed",
+  "stepSavedOffline": "Saved on your phone: it will be sent when you're back online."
 }

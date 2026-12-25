@@ -17,6 +17,11 @@ class CombatRepository {
 
   String get _listKey => 'combats.$_userId.list';
   String _dayKey(int combatId, int day) => 'combats.$_userId.day.$combatId.$day';
+  String _journalKey(int combatId) => 'combats.$_userId.journal.$combatId';
+  String get _pendingKey => 'combats.$_userId.pendingSteps';
+
+  /// Les envois d'étapes passent un par un, dans l'ordre où elles ont été cochées.
+  static Future<void> _queueLock = Future.value();
 
   // --- Lecture ---------------------------------------------------------------
 
@@ -68,12 +73,30 @@ class CombatRepository {
       '/combats/$combatId/days/$day/',
       options: Options(receiveTimeout: const Duration(seconds: 90)),
     );
-    return _saveDay(combatId, res.data!);
+    var result = _saveDay(combatId, res.data!);
+    // Les étapes cochées hors ligne, pas encore envoyées, restent cochées.
+    for (final item in _pending()) {
+      if (item['combat'] != combatId || item['day'] != day) continue;
+      final step = DayStep.values.asNameMap()[item['step']];
+      if (step == null) continue;
+      result = _applyLocally(combatId, day, step, item['done'] as bool) ?? result;
+    }
+    return result;
   }
 
+  /// Le journal du combat, avec repli sur la dernière copie sans réseau.
   Future<List<JournalEntry>> journal(int combatId) async {
-    final res = await _api.get<List<dynamic>>('/combats/$combatId/journal/');
-    return [for (final e in res.data!) JournalEntry.fromJson(e as Map<String, dynamic>)];
+    List<dynamic> data;
+    try {
+      final res = await _api.get<List<dynamic>>('/combats/$combatId/journal/');
+      data = res.data!;
+      _store.setSetting(_journalKey(combatId), jsonEncode(data));
+    } on DioException catch (e) {
+      final raw = _store.getSetting(_journalKey(combatId));
+      if (e.response != null || raw == null) rethrow;
+      data = jsonDecode(raw) as List;
+    }
+    return [for (final e in data) JournalEntry.fromJson(e as Map<String, dynamic>)];
   }
 
   // --- Écriture --------------------------------------------------------------
@@ -103,12 +126,101 @@ class CombatRepository {
     return Combat.fromJson(res.data!);
   }
 
+  /// Coche une étape. Sans réseau, elle est enregistrée sur le téléphone (le jour s'affiche
+  /// coché) et envoyée au retour de la connexion, dans l'ordre.
   Future<CombatDay> setStep(int combatId, int day, DayStep step, bool done) async {
+    final local = _applyLocally(combatId, day, step, done);
+    if (local == null) {
+      // Jour jamais ouvert ici : rien à afficher sans le serveur.
+      await flushPendingSteps();
+      return _postStep(combatId, day, step.name, done);
+    }
+    _setPending([
+      ..._pending(),
+      {'combat': combatId, 'day': day, 'step': step.name, 'done': done},
+    ]);
+    try {
+      return (await flushPendingSteps())['$combatId.$day'] ?? local;
+    } on DioException catch (e) {
+      if (e.response == null) return local;
+      rethrow;
+    }
+  }
+
+  bool get hasPendingSteps => _pending().isNotEmpty;
+
+  /// Envoie les étapes cochées sans réseau. Renvoie les jours mis à jour par le serveur
+  /// (clé « combat.jour »). Une étape refusée par le serveur (combat terminé…) est abandonnée ;
+  /// sans réseau, l'envoi s'arrête et reprendra plus tard.
+  Future<Map<String, CombatDay>> flushPendingSteps() {
+    final done = <String, CombatDay>{};
+    final run = _queueLock.then((_) async {
+      while (true) {
+        final queue = _pending();
+        if (queue.isEmpty) break;
+        final item = queue.first;
+        try {
+          final day = await _postStep(
+            item['combat'] as int,
+            item['day'] as int,
+            item['step'] as String,
+            item['done'] as bool,
+          );
+          done['${item['combat']}.${item['day']}'] = day;
+        } on DioException catch (e) {
+          if (e.response == null) rethrow;
+        }
+        _setPending(_pending().skip(1).toList());
+      }
+      return done;
+    });
+    _queueLock = run.then((_) {}, onError: (_) {});
+    return run;
+  }
+
+  Future<CombatDay> _postStep(int combatId, int day, String step, bool done) async {
     final res = await _api.post<Map<String, dynamic>>(
       '/combats/$combatId/days/$day/steps/',
-      data: {'step': step.name, 'done': done},
+      data: {'step': step, 'done': done},
     );
     return _saveDay(combatId, res.data!);
+  }
+
+  List<Map<String, dynamic>> _pending() {
+    final raw = _store.getSetting(_pendingKey);
+    return raw == null ? [] : [for (final e in jsonDecode(raw) as List) (e as Map).cast<String, dynamic>()];
+  }
+
+  void _setPending(List<Map<String, dynamic>> queue) =>
+      _store.setSetting(_pendingKey, queue.isEmpty ? null : jsonEncode(queue));
+
+  /// Coche l'étape dans les copies locales du jour et de la liste ; même règle que le serveur :
+  /// le jour est accompli quand ses 4 étapes le sont.
+  CombatDay? _applyLocally(int combatId, int day, DayStep step, bool done) {
+    final raw = _store.getSetting(_dayKey(combatId, day));
+    if (raw == null) return null;
+    final json = jsonDecode(raw) as Map<String, dynamic>;
+    final steps = {...?(json['steps'] as Map?)?.cast<String, dynamic>(), step.name: done};
+    final completed = DayStep.values.every((s) => steps[s.name] == true);
+    json
+      ..['steps'] = steps
+      ..['completed'] = completed;
+    _store.setSetting(_dayKey(combatId, day), jsonEncode(json));
+
+    final list = _store.getSetting(_listKey);
+    if (list != null) {
+      final combats = jsonDecode(list) as List;
+      for (final c in combats.cast<Map<String, dynamic>>()) {
+        if (c['id'] != combatId) continue;
+        final days = (c['days'] as List? ?? const []).cast<Map<String, dynamic>>();
+        for (final d in days) {
+          if (d['day'] == day) d['completed'] = completed;
+        }
+        c['days_completed'] = days.where((d) => d['completed'] == true).length;
+      }
+      _store.setSetting(_listKey, jsonEncode(combats));
+    }
+    return CombatDay.fromJson(json);
   }
 
   Future<Combat> victory(int combatId, String testimony) async {

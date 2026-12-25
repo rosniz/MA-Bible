@@ -57,8 +57,10 @@ class CombatsController extends AsyncNotifier<List<Combat>> {
     try {
       state = AsyncData(await repo.combats());
       ref.read(combatsOfflineProvider.notifier).set(false);
-    } catch (_) {
-      // On garde la liste affichée ; l'erreur réseau n'efface rien.
+    } catch (e) {
+      // Sans réseau, on montre la copie locale (étapes cochées hors ligne comprises).
+      final cached = repo.cachedCombats();
+      if (cached != null && isNetworkError(e)) state = AsyncData(cached);
     }
   }
 

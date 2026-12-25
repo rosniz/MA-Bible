@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
+
+import '../../../core/storage/user_store.dart';
 
 import '../../combats/data/combat_models.dart';
 
@@ -97,22 +101,45 @@ class MeditationSession {
   final List<MeditationMessage> messages;
 }
 
+/// Méditations du compte. Les dernières réponses sont gardées sur le téléphone :
+/// l'historique et les conversations se relisent sans réseau.
 class MeditationRepository {
-  MeditationRepository(this._api);
+  MeditationRepository(this._api, this._store, this._userId);
 
   final Dio _api;
+  final UserStore _store;
+  final int _userId;
+
+  String get _listKey => 'meditations.$_userId.list';
+  String _sessionKey(int id) => 'meditations.$_userId.session.$id';
+
+  /// Réponse du serveur, ou sa dernière copie locale si le réseau manque.
+  Future<T> _cached<T>(String key, Future<T> Function() fetch) async {
+    try {
+      final data = await fetch();
+      _store.setSetting(key, jsonEncode(data));
+      return data;
+    } on DioException catch (e) {
+      final raw = _store.getSetting(key);
+      if (e.response != null || raw == null) rethrow;
+      return jsonDecode(raw) as T;
+    }
+  }
 
   // L'IA peut prendre quelques secondes à répondre.
   static final _slow = Options(receiveTimeout: const Duration(seconds: 90));
 
   Future<List<MeditationSummary>> list() async {
-    final res = await _api.get<Map<String, dynamic>>('/meditations/');
-    return [for (final s in (res.data!['results'] as List)) MeditationSummary.fromJson(s as Map<String, dynamic>)];
+    final data = await _cached(_listKey, () async => (await _api.get<Map<String, dynamic>>('/meditations/')).data!);
+    return [for (final s in (data['results'] as List)) MeditationSummary.fromJson(s as Map<String, dynamic>)];
   }
 
   Future<MeditationSession> get(int id) async {
-    final res = await _api.get<Map<String, dynamic>>('/meditations/$id/');
-    return MeditationSession.fromJson(res.data!);
+    final data = await _cached(
+      _sessionKey(id),
+      () async => (await _api.get<Map<String, dynamic>>('/meditations/$id/')).data!,
+    );
+    return MeditationSession.fromJson(data);
   }
 
   Future<MeditationSession> start(
@@ -138,6 +165,7 @@ class MeditationRepository {
         'combat': ?from.combatId,
       },
     );
+    _store.setSetting(_sessionKey((res.data!['id'] as num).toInt()), jsonEncode(res.data));
     return MeditationSession.fromJson(res.data!);
   }
 
@@ -148,10 +176,20 @@ class MeditationRepository {
       options: _slow,
       data: {'text': text.trim()},
     );
+    // La copie locale de la conversation suit.
+    final raw = _store.getSetting(_sessionKey(id));
+    if (raw != null) {
+      final session = jsonDecode(raw) as Map<String, dynamic>;
+      session['messages'] = [...?session['messages'] as List?, ...res.data!];
+      _store.setSetting(_sessionKey(id), jsonEncode(session));
+    }
     return [for (final m in res.data!) MeditationMessage.fromJson(m as Map<String, dynamic>)];
   }
 
-  Future<void> delete(int id) => _api.delete<void>('/meditations/$id/');
+  Future<void> delete(int id) async {
+    await _api.delete<void>('/meditations/$id/');
+    _store.setSetting(_sessionKey(id), null);
+  }
 }
 
 /// Les méditations gratuites du jour sont utilisées (sans compte).

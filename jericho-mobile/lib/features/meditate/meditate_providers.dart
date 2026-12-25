@@ -8,8 +8,9 @@ import '../auth/auth_controller.dart';
 import 'data/meditation.dart';
 
 final meditationRepositoryProvider = Provider<MeditationRepository?>((ref) {
-  if (ref.watch(authControllerProvider) == null) return null;
-  return MeditationRepository(ref.watch(apiClientProvider));
+  final user = ref.watch(authControllerProvider);
+  if (user == null) return null;
+  return MeditationRepository(ref.watch(apiClientProvider), ref.watch(userStoreProvider), user.id);
 });
 
 /// Identifiant anonyme du téléphone, créé une fois (compte les méditations gratuites).

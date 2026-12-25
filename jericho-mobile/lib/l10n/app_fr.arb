@@ -678,5 +678,22 @@
   "ambienceBreeze": "Brise",
   "ambienceBreezeBody": "Souffle du vent et carillons lointains",
   "ambiencePlay": "Jouer la musique",
-  "volume": "Volume"
+  "volume": "Volume",
+  "offlineTitle": "Hors ligne",
+  "offlineHint": "Le jour en cours de tes combats est préparé à l'avance : tu peux le lire, prier et cocher tes étapes sans réseau. Elles seront envoyées au retour de la connexion.",
+  "offlineDownloadTitle": "Télécharger la prière lue à l'avance",
+  "offlineWifi": "En Wi-Fi seulement",
+  "offlineAlways": "En Wi-Fi et données mobiles",
+  "offlineNever": "Jamais",
+  "offlineStorage": "Prières enregistrées : {size}",
+  "@offlineStorage": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "offlineClear": "Libérer l'espace",
+  "offlineCleared": "Espace libéré",
+  "stepSavedOffline": "Enregistré sur le téléphone : ce sera envoyé au retour du réseau."
 }

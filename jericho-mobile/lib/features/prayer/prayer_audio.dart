@@ -34,7 +34,7 @@ class PrayerRecording {
 /// Télécharge la prière lue (une seule fois) et la garde sur le téléphone.
 class PrayerAudioRepository {
   PrayerAudioRepository(this._api, this._userId, {Future<Directory> Function()? baseDir})
-      : _baseDir = baseDir ?? getApplicationSupportDirectory;
+    : _baseDir = baseDir ?? getApplicationSupportDirectory;
 
   final Dio _api;
   final int _userId;
@@ -72,14 +72,38 @@ class PrayerAudioRepository {
     return _parse(mp3, meta);
   }
 
+  Future<Directory> _dir() async => Directory(p.join((await _baseDir()).path, 'prayers'));
+
+  /// Place occupée par les prières enregistrées sur le téléphone (tous comptes).
+  Future<int> totalBytes() async {
+    final dir = await _dir();
+    if (!await dir.exists()) return 0;
+    var total = 0;
+    await for (final f in dir.list()) {
+      if (f is File) total += await f.length();
+    }
+    return total;
+  }
+
+  /// Supprime les prières enregistrées, sauf celles des jours [keep] (combat, jour) de ce compte.
+  Future<void> clear({Set<(int, int)> keep = const {}}) async {
+    final dir = await _dir();
+    if (!await dir.exists()) return;
+    final kept = {for (final (c, d) in keep) '${_userId}_${c}_${d}_'};
+    await for (final f in dir.list()) {
+      final name = p.basename(f.path);
+      if (f is File && !kept.any(name.startsWith)) await f.delete();
+    }
+  }
+
   static PrayerRecording _parse(File file, Map<String, dynamic> meta) => PrayerRecording(
-        file: file,
-        parts: [
-          for (final m in (meta['parts'] as List))
-            (part: (m as Map)['part'] as String, start: Duration(milliseconds: m['start_ms'] as int)),
-        ],
-        duration: Duration(milliseconds: meta['duration_ms'] as int),
-      );
+    file: file,
+    parts: [
+      for (final m in (meta['parts'] as List))
+        (part: (m as Map)['part'] as String, start: Duration(milliseconds: m['start_ms'] as int)),
+    ],
+    duration: Duration(milliseconds: meta['duration_ms'] as int),
+  );
 }
 
 final prayerAudioRepositoryProvider = Provider<PrayerAudioRepository?>((ref) {
@@ -95,7 +119,8 @@ class PrayerVoiceController extends Notifier<PrayerVoice> {
   static const _key = 'prayer.voice';
 
   @override
-  PrayerVoice build() => PrayerVoice.values.asNameMap()[ref.read(userStoreProvider).getSetting(_key)] ?? PrayerVoice.female;
+  PrayerVoice build() =>
+      PrayerVoice.values.asNameMap()[ref.read(userStoreProvider).getSetting(_key)] ?? PrayerVoice.female;
 
   void set(PrayerVoice voice) {
     ref.read(userStoreProvider).setSetting(_key, voice.name);

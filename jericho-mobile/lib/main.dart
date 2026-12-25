@@ -13,6 +13,7 @@ import 'core/storage/user_store.dart';
 import 'core/storage/user_store_provider.dart';
 import 'core/theme.dart';
 import 'features/home_widget/home_widget_sync.dart';
+import 'features/offline/offline_sync.dart';
 import 'features/sync/annotation_sync.dart';
 import 'features/reminders/reminders.dart';
 import 'l10n/app_localizations.dart';
@@ -48,6 +49,7 @@ class JerichoApp extends ConsumerWidget {
     ref.watch(reminderSyncProvider); // rappels de prière tenus à jour
     ref.watch(homeWidgetSyncProvider); // widget d'écran d'accueil
     ref.watch(annotationSyncProvider); // surlignages, notes et favoris partagés avec le compte
+    ref.watch(offlineSyncProvider); // étapes cochées hors ligne, jour en cours préparé à l'avance
     return MaterialApp.router(
       onGenerateTitle: (context) => L10n.of(context).appName,
       debugShowCheckedModeBanner: false,

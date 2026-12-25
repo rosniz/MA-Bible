@@ -2679,6 +2679,66 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Volume'**
   String get volume;
+
+  /// No description provided for @offlineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hors ligne'**
+  String get offlineTitle;
+
+  /// No description provided for @offlineHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le jour en cours de tes combats est préparé à l\'avance : tu peux le lire, prier et cocher tes étapes sans réseau. Elles seront envoyées au retour de la connexion.'**
+  String get offlineHint;
+
+  /// No description provided for @offlineDownloadTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger la prière lue à l\'avance'**
+  String get offlineDownloadTitle;
+
+  /// No description provided for @offlineWifi.
+  ///
+  /// In fr, this message translates to:
+  /// **'En Wi-Fi seulement'**
+  String get offlineWifi;
+
+  /// No description provided for @offlineAlways.
+  ///
+  /// In fr, this message translates to:
+  /// **'En Wi-Fi et données mobiles'**
+  String get offlineAlways;
+
+  /// No description provided for @offlineNever.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais'**
+  String get offlineNever;
+
+  /// No description provided for @offlineStorage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prières enregistrées : {size}'**
+  String offlineStorage(String size);
+
+  /// No description provided for @offlineClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libérer l\'espace'**
+  String get offlineClear;
+
+  /// No description provided for @offlineCleared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace libéré'**
+  String get offlineCleared;
+
+  /// No description provided for @stepSavedOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistré sur le téléphone : ce sera envoyé au retour du réseau.'**
+  String get stepSavedOffline;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

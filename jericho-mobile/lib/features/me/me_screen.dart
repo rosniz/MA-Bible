@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/language.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/dawn_scene.dart';
+import '../offline/offline_sync.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../bible/bible_providers.dart';
@@ -244,6 +245,7 @@ class MeScreen extends ConsumerWidget {
                 ),
               ),
               const _VoiceTile(),
+              if (user != null) const _OfflineTile(),
               const _LanguageTile(),
               _SettingTile(
                 icon: Icons.wallpaper_rounded,
@@ -648,6 +650,89 @@ class _SettingTile extends StatelessWidget {
       onTap: onTap,
     ),
   );
+}
+
+/// Hors ligne : quand télécharger la prière du jour, et place occupée.
+class _OfflineTile extends ConsumerWidget {
+  const _OfflineTile();
+
+  static String _size(int bytes) {
+    final mb = bytes / (1024 * 1024);
+    return mb < 0.1 ? '0 Mo' : '${mb.toStringAsFixed(mb < 10 ? 1 : 0)} Mo';
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = L10n.of(context);
+    final mode = ref.watch(offlineDownloadProvider);
+    final bytes = ref.watch(offlineStorageProvider).value ?? 0;
+    String label(OfflineDownload m) => switch (m) {
+      OfflineDownload.wifi => l10n.offlineWifi,
+      OfflineDownload.always => l10n.offlineAlways,
+      OfflineDownload.never => l10n.offlineNever,
+    };
+
+    void open() => showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => Consumer(
+        builder: (ctx, ref, _) {
+          final current = ref.watch(offlineDownloadProvider);
+          final used = ref.watch(offlineStorageProvider).value ?? 0;
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.offlineTitle, style: fraunces(22)),
+                  const SizedBox(height: 6),
+                  Text(l10n.offlineHint, style: inter(13.5, color: JColors.textMuted, height: 1.4)),
+                  const SizedBox(height: 12),
+                  Text(l10n.offlineDownloadTitle, style: inter(14, weight: FontWeight.w600)),
+                  for (final m in OfflineDownload.values)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(label(m), style: inter(15.5, weight: FontWeight.w500)),
+                      trailing: m == current ? const Icon(Icons.check_rounded, color: JColors.amber) : null,
+                      onTap: () => ref.read(offlineDownloadProvider.notifier).set(m),
+                    ),
+                  const Divider(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(l10n.offlineStorage(_size(used)), style: inter(14, color: JColors.textMuted)),
+                      ),
+                      TextButton(
+                        onPressed: used == 0
+                            ? null
+                            : () async {
+                                await ref.read(offlineSyncProvider.notifier).freeSpace();
+                                if (ctx.mounted) {
+                                  ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(content: Text(l10n.offlineCleared)));
+                                }
+                              },
+                        child: Text(l10n.offlineClear),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+
+    return _SettingTile(
+      icon: Icons.download_for_offline_outlined,
+      title: l10n.offlineTitle,
+      subtitle: '${label(mode)} · ${_size(bytes)}',
+      onTap: open,
+    );
+  }
 }
 
 /// Voix de la prière lue (« Prier les yeux fermés »).
