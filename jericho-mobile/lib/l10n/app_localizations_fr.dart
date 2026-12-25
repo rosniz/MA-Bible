@@ -1509,4 +1509,24 @@ class L10nFr extends L10n {
   @override
   String get stepSavedOffline =>
       'Enregistré sur le téléphone : ce sera envoyé au retour du réseau.';
+
+  @override
+  String get continueWithGoogle => 'Continuer avec Google';
+
+  @override
+  String get orWithEmail => 'ou avec ton e-mail';
+
+  @override
+  String get googleUnavailable =>
+      'La connexion Google n\'est pas encore disponible. Utilise ton e-mail pour l\'instant.';
+
+  @override
+  String get choosePassword => 'Choisir un mot de passe';
+
+  @override
+  String get confirmWithEmail => 'Retape ton adresse e-mail';
+
+  @override
+  String get deleteAccountBodyGoogle =>
+      'Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Retape ton adresse e-mail pour confirmer.';
 }

@@ -1496,4 +1496,24 @@ class L10nEn extends L10n {
   @override
   String get stepSavedOffline =>
       'Saved on your phone: it will be sent when you\'re back online.';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get orWithEmail => 'or with your email';
+
+  @override
+  String get googleUnavailable =>
+      'Google sign-in isn\'t available yet. Please use your email for now.';
+
+  @override
+  String get choosePassword => 'Choose a password';
+
+  @override
+  String get confirmWithEmail => 'Type your email address';
+
+  @override
+  String get deleteAccountBodyGoogle =>
+      'Your account, battles, meditations and journal will be permanently erased. Your favorites and notes stay on this phone. Type your email address to confirm.';
 }

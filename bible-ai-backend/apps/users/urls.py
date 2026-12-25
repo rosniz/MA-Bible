@@ -10,12 +10,15 @@ from .views import (
     ChangePasswordView
 )
 from .account import AccountDeleteView, PasswordResetConfirmView, PasswordResetRequestView
+from .google import GoogleLoginView
 
 app_name = 'users'
+
 
 urlpatterns = [
     # Authentication
     path('login/', CustomTokenObtainPairView.as_view(), name='login'),
+    path('google/', GoogleLoginView.as_view(), name='google-login'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token-refresh'),
     
     # User management

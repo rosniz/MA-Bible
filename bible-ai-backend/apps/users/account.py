@@ -59,7 +59,9 @@ class PasswordResetConfirmSerializer(serializers.Serializer):
 
 
 class AccountDeleteSerializer(serializers.Serializer):
-    password = serializers.CharField(write_only=True)
+    password = serializers.CharField(write_only=True, required=False, allow_blank=True)
+    # Compte créé avec Google (sans mot de passe) : on confirme en retapant son e-mail.
+    email = serializers.CharField(write_only=True, required=False, allow_blank=True)
 
 
 class PasswordResetRequestView(APIView):
@@ -135,7 +137,11 @@ class AccountDeleteView(APIView):
     def post(self, request):
         s = AccountDeleteSerializer(data=request.data)
         s.is_valid(raise_exception=True)
-        if not request.user.check_password(s.validated_data['password']):
-            return Response({'password': ['Mot de passe incorrect.']}, status=status.HTTP_400_BAD_REQUEST)
+        user = request.user
+        if user.has_usable_password():
+            if not user.check_password(s.validated_data.get('password', '')):
+                return Response({'password': ['Mot de passe incorrect.']}, status=status.HTTP_400_BAD_REQUEST)
+        elif s.validated_data.get('email', '').strip().lower() != user.email.lower():
+            return Response({'email': ['Adresse e-mail incorrecte.']}, status=status.HTTP_400_BAD_REQUEST)
         request.user.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

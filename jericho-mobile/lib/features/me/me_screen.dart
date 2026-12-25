@@ -315,7 +315,11 @@ class MeScreen extends ConsumerWidget {
               const SizedBox(height: 16),
               for (final (icon, label, dialog) in [
                 (Icons.badge_outlined, l10n.changeFirstName, _FirstNameDialog(initial: user.firstName) as Widget),
-                (Icons.lock_reset_rounded, l10n.changePassword, const _PasswordDialog()),
+                (
+                  Icons.lock_reset_rounded,
+                  user.hasPassword ? l10n.changePassword : l10n.choosePassword,
+                  const _PasswordDialog(),
+                ),
               ])
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -484,18 +488,22 @@ class _PasswordDialogState extends _ActionDialogState<_PasswordDialog> {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final next = _next.text;
-    final valid = _current.text.isNotEmpty && next.length >= 8 && !RegExp(r'^\d+$').hasMatch(next);
+    // Compte créé avec Google : il choisit un premier mot de passe, sans ancien à donner.
+    final hasPassword = ref.watch(authControllerProvider)?.hasPassword ?? true;
+    final valid = (!hasPassword || _current.text.isNotEmpty) && next.length >= 8 && !RegExp(r'^\d+$').hasMatch(next);
     return dialog(
-      title: l10n.changePassword,
+      title: hasPassword ? l10n.changePassword : l10n.choosePassword,
       fields: [
-        TextField(
-          controller: _current,
-          obscureText: _obscure,
-          autofillHints: const [AutofillHints.password],
-          decoration: InputDecoration(labelText: l10n.currentPassword),
-          onChanged: (_) => setState(() {}),
-        ),
-        const SizedBox(height: 12),
+        if (hasPassword) ...[
+          TextField(
+            controller: _current,
+            obscureText: _obscure,
+            autofillHints: const [AutofillHints.password],
+            decoration: InputDecoration(labelText: l10n.currentPassword),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 12),
+        ],
         TextField(
           controller: _next,
           obscureText: _obscure,
@@ -564,6 +572,7 @@ class _DeleteAccountDialogState extends ConsumerState<_DeleteAccountDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
+    final hasPassword = ref.watch(authControllerProvider)?.hasPassword ?? true;
     return AlertDialog(
       scrollable: true,
       title: Text(l10n.deleteAccountTitle, style: fraunces(22)),
@@ -571,13 +580,21 @@ class _DeleteAccountDialogState extends ConsumerState<_DeleteAccountDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.deleteAccountBody, style: inter(14, color: JColors.textMuted, height: 1.45)),
+          Text(
+            hasPassword ? l10n.deleteAccountBody : l10n.deleteAccountBodyGoogle,
+            style: inter(14, color: JColors.textMuted, height: 1.45),
+          ),
           const SizedBox(height: 16),
           TextField(
             controller: _password,
-            obscureText: true,
-            autofillHints: const [AutofillHints.password],
-            decoration: InputDecoration(labelText: l10n.password, errorText: _error, errorMaxLines: 3),
+            obscureText: hasPassword,
+            keyboardType: hasPassword ? null : TextInputType.emailAddress,
+            autofillHints: hasPassword ? const [AutofillHints.password] : null,
+            decoration: InputDecoration(
+              labelText: hasPassword ? l10n.password : l10n.confirmWithEmail,
+              errorText: _error,
+              errorMaxLines: 3,
+            ),
             onChanged: (_) => setState(() {}),
           ),
         ],

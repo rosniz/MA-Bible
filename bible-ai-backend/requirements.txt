@@ -10,6 +10,7 @@ dj-database-url
 
 # Authentication
 djangorestframework-simplejwt
+google-auth  # vérification des jetons « Se connecter avec Google »
 
 # AI Providers
 google-generativeai

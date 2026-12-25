@@ -2739,6 +2739,42 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Enregistré sur le téléphone : ce sera envoyé au retour du réseau.'**
   String get stepSavedOffline;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @orWithEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou avec ton e-mail'**
+  String get orWithEmail;
+
+  /// No description provided for @googleUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion Google n\'est pas encore disponible. Utilise ton e-mail pour l\'instant.'**
+  String get googleUnavailable;
+
+  /// No description provided for @choosePassword.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un mot de passe'**
+  String get choosePassword;
+
+  /// No description provided for @confirmWithEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retape ton adresse e-mail'**
+  String get confirmWithEmail;
+
+  /// No description provided for @deleteAccountBodyGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Retape ton adresse e-mail pour confirmer.'**
+  String get deleteAccountBodyGoogle;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

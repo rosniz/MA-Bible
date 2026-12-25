@@ -2,21 +2,42 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/config.dart';
 import '../../core/storage/user_store_provider.dart';
 
 class AuthUser {
-  const AuthUser({required this.id, required this.email, required this.firstName});
+  const AuthUser({required this.id, required this.email, required this.firstName, this.hasPassword = true});
 
-  factory AuthUser.fromJson(Map<String, dynamic> j) =>
-      AuthUser(id: j['id'] as int, email: j['email'] as String, firstName: (j['first_name'] as String?) ?? '');
+  factory AuthUser.fromJson(Map<String, dynamic> j) => AuthUser(
+    id: j['id'] as int,
+    email: j['email'] as String,
+    firstName: (j['first_name'] as String?) ?? '',
+    hasPassword: j['has_password'] as bool? ?? true,
+  );
 
   final int id;
   final String email;
   final String firstName;
 
-  Map<String, dynamic> toJson() => {'id': id, 'email': email, 'first_name': firstName};
+  /// Faux pour un compte créé avec Google : pas de mot de passe tant qu'il n'en choisit pas.
+  final bool hasPassword;
+
+  AuthUser copyWith({String? firstName, bool? hasPassword}) => AuthUser(
+    id: id,
+    email: email,
+    firstName: firstName ?? this.firstName,
+    hasPassword: hasPassword ?? this.hasPassword,
+  );
+
+  Map<String, dynamic> toJson() => {'id': id, 'email': email, 'first_name': firstName, 'has_password': hasPassword};
+}
+
+/// La connexion Google n'est pas encore configurée dans cette version de l'app.
+class GoogleSignInUnavailable implements Exception {
+  const GoogleSignInUnavailable();
 }
 
 /// Erreur d'authentification avec un message à afficher, ou null si le
@@ -67,6 +88,42 @@ class AuthController extends Notifier<AuthUser?> {
       final data = res.data!;
       await ref.read(tokenStoreProvider).save(access: data['access'] as String, refresh: data['refresh'] as String?);
       _setUser(AuthUser.fromJson(data['user'] as Map<String, dynamic>));
+    } on DioException catch (e) {
+      throw _toAuthException(e);
+    }
+  }
+
+  static bool _googleReady = false;
+
+  /// « Continuer avec Google ». Renvoie faux si la personne a fermé le choix du compte.
+  Future<bool> signInWithGoogle() async {
+    if (googleWebClientId.isEmpty) throw const GoogleSignInUnavailable();
+    final google = GoogleSignIn.instance;
+    String? idToken;
+    try {
+      if (!_googleReady) {
+        await google.initialize(serverClientId: googleWebClientId);
+        _googleReady = true;
+      }
+      final account = await google.authenticate(scopeHint: const ['email']);
+      idToken = account.authentication.idToken;
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled || e.code == GoogleSignInExceptionCode.interrupted) {
+        return false;
+      }
+      throw AuthException(e.description);
+    }
+    if (idToken == null) throw const AuthException(null);
+    try {
+      final res = await _api.post<Map<String, dynamic>>(
+        '/users/google/',
+        data: {'id_token': idToken},
+        options: Options(extra: {'auth': false}),
+      );
+      final data = res.data!;
+      await ref.read(tokenStoreProvider).save(access: data['access'] as String, refresh: data['refresh'] as String?);
+      _setUser(AuthUser.fromJson(data['user'] as Map<String, dynamic>));
+      return true;
     } on DioException catch (e) {
       throw _toAuthException(e);
     }
@@ -130,12 +187,19 @@ class AuthController extends Notifier<AuthUser?> {
     } on DioException catch (e) {
       throw _toAuthException(e);
     }
+    final user = state;
+    if (user != null && !user.hasPassword) _setUser(user.copyWith(hasPassword: true));
   }
 
-  /// Supprime le compte sur le serveur, puis déconnecte le téléphone.
-  Future<void> deleteAccount(String password) async {
+  /// Supprime le compte sur le serveur, puis déconnecte le téléphone. La confirmation est
+  /// le mot de passe, ou l'adresse e-mail retapée pour un compte créé avec Google.
+  Future<void> deleteAccount(String confirmation) async {
+    final withPassword = state?.hasPassword ?? true;
     try {
-      await _api.post<void>('/users/delete-account/', data: {'password': password});
+      await _api.post<void>(
+        '/users/delete-account/',
+        data: withPassword ? {'password': confirmation} : {'email': confirmation},
+      );
     } on DioException catch (e) {
       throw _toAuthException(e);
     }
@@ -144,6 +208,8 @@ class AuthController extends Notifier<AuthUser?> {
 
   Future<void> logout() async {
     await ref.read(tokenStoreProvider).clear();
+    // Au prochain « Continuer avec Google », le choix du compte est proposé à nouveau.
+    if (_googleReady) await GoogleSignIn.instance.signOut().catchError((_) {});
     signedOut();
   }
 

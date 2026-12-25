@@ -134,11 +134,15 @@ REST_FRAMEWORK = {
     # Limites des routes sensibles (mot de passe oublié).
     'DEFAULT_THROTTLE_RATES': {
         'password_reset': '5/hour',
+        'google_login': '30/hour',
         'password_reset_confirm': '20/hour',
     },
 }
 
 # Adresse d'expédition des e-mails (code de mot de passe oublié).
+# Identifiants client OAuth acceptés pour « Se connecter avec Google » (client Web), séparés par des virgules.
+GOOGLE_OAUTH_CLIENT_IDS = env.list('GOOGLE_OAUTH_CLIENT_IDS', default=[])
+
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='Jéricho <contact@visiontechsarl.com>')
 
 # JWT Settings

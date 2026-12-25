@@ -270,6 +270,24 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
     }
   }
 
+  Future<void> _google() async {
+    final l10n = L10n.of(context);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final signedIn = await ref.read(authControllerProvider.notifier).signInWithGoogle();
+      if (signedIn && mounted) _finish();
+    } on GoogleSignInUnavailable {
+      if (mounted) setState(() => _error = l10n.googleUnavailable);
+    } on AuthException catch (e) {
+      if (mounted) setState(() => _error = e.isNetwork ? l10n.networkError : (e.message ?? l10n.errorGeneric));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
@@ -321,6 +339,19 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
         child: AutofillGroup(
           child: Column(
             children: [
+              _GoogleButton(onPressed: _busy ? null : _google),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  const Expanded(child: Divider()),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(l10n.orWithEmail, style: inter(13, color: JColors.textMuted)),
+                  ),
+                  const Expanded(child: Divider()),
+                ],
+              ),
+              const SizedBox(height: 14),
               if (!_login) ...[
                 _Field(
                   controller: _firstName,
@@ -415,6 +446,69 @@ class _AccountStepScreenState extends ConsumerState<AccountStepScreen> {
       ),
     );
   }
+}
+
+/// « Continuer avec Google » : bouton clair et logo G, selon les règles de Google.
+class _GoogleButton extends StatelessWidget {
+  const _GoogleButton({required this.onPressed});
+
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    height: 52,
+    child: OutlinedButton(
+      onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        backgroundColor: Colors.white,
+        foregroundColor: const Color(0xFF1F1F1F),
+        disabledBackgroundColor: Colors.white.withValues(alpha: 0.6),
+        side: const BorderSide(color: Color(0xFF747775)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const CustomPaint(size: Size.square(20), painter: _GoogleLogoPainter()),
+          const SizedBox(width: 12),
+          Text(
+            L10n.of(context).continueWithGoogle,
+            style: inter(15.5, weight: FontWeight.w600, color: const Color(0xFF1F1F1F)),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Le « G » de Google en quatre couleurs.
+class _GoogleLogoPainter extends CustomPainter {
+  const _GoogleLogoPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width;
+    final stroke = s * 0.2;
+    final rect = Rect.fromCircle(center: Offset(s / 2, s / 2), radius: (s - stroke) / 2);
+    Paint arc(Color c) => Paint()
+      ..color = c
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke;
+    const deg = 3.14159265 / 180;
+    canvas
+      ..drawArc(rect, -40 * deg, -100 * deg, false, arc(const Color(0xFFEA4335)))
+      ..drawArc(rect, -140 * deg, -90 * deg, false, arc(const Color(0xFFFBBC05)))
+      ..drawArc(rect, -230 * deg, -95 * deg, false, arc(const Color(0xFF34A853)))
+      ..drawArc(rect, 35 * deg, -35 * deg, false, arc(const Color(0xFF4285F4)))
+      ..drawRect(
+        Rect.fromLTWH(s / 2, s / 2 - stroke / 2, s / 2 - stroke / 4, stroke),
+        Paint()..color = const Color(0xFF4285F4),
+      );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 // ── Mot de passe oublié : un code par e-mail, puis le nouveau mot de passe ──

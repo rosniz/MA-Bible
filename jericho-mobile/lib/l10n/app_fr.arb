@@ -695,5 +695,11 @@
   },
   "offlineClear": "Libérer l'espace",
   "offlineCleared": "Espace libéré",
-  "stepSavedOffline": "Enregistré sur le téléphone : ce sera envoyé au retour du réseau."
+  "stepSavedOffline": "Enregistré sur le téléphone : ce sera envoyé au retour du réseau.",
+  "continueWithGoogle": "Continuer avec Google",
+  "orWithEmail": "ou avec ton e-mail",
+  "googleUnavailable": "La connexion Google n'est pas encore disponible. Utilise ton e-mail pour l'instant.",
+  "choosePassword": "Choisir un mot de passe",
+  "confirmWithEmail": "Retape ton adresse e-mail",
+  "deleteAccountBodyGoogle": "Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Retape ton adresse e-mail pour confirmer."
 }

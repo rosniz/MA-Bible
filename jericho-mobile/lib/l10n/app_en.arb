@@ -440,5 +440,11 @@
   "offlineStorage": "Saved prayers: {size}",
   "offlineClear": "Free up space",
   "offlineCleared": "Space freed",
-  "stepSavedOffline": "Saved on your phone: it will be sent when you're back online."
+  "stepSavedOffline": "Saved on your phone: it will be sent when you're back online.",
+  "continueWithGoogle": "Continue with Google",
+  "orWithEmail": "or with your email",
+  "googleUnavailable": "Google sign-in isn't available yet. Please use your email for now.",
+  "choosePassword": "Choose a password",
+  "confirmWithEmail": "Type your email address",
+  "deleteAccountBodyGoogle": "Your account, battles, meditations and journal will be permanently erased. Your favorites and notes stay on this phone. Type your email address to confirm."
 }
