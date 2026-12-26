@@ -90,6 +90,12 @@ class ReaderTextScale extends Notifier<double> {
     state = steps[(steps.indexOf(state) + 1) % steps.length];
     ref.read(userStoreProvider).setSetting(_key, '$state');
   }
+
+  void set(double scale) {
+    if (!steps.contains(scale)) return;
+    state = scale;
+    ref.read(userStoreProvider).setSetting(_key, '$state');
+  }
 }
 
 enum HighlightColor { gold, blue, rose, green }
@@ -152,4 +158,22 @@ class Favorites extends Notifier<Set<VerseRef>> {
     state = add ? {...state, ...list} : state.difference(list.toSet());
     ref.read(annotationSyncProvider.notifier).schedule();
   }
+}
+
+/// Chapitres lus : marqués en arrivant au bout d'un chapitre, à la fin de la lecture
+/// à voix haute, ou à la main. Partagés avec le compte comme les favoris.
+final readChaptersProvider = NotifierProvider<ReadChapters, Set<ChapterRef>>(ReadChapters.new);
+
+class ReadChapters extends Notifier<Set<ChapterRef>> {
+  @override
+  Set<ChapterRef> build() => ref.read(userStoreProvider).readChapters();
+
+  void set(ChapterRef c, bool read) {
+    if (state.contains(c) == read) return;
+    ref.read(userStoreProvider).setChapterRead(c, read);
+    state = read ? {...state, c} : ({...state}..remove(c));
+    ref.read(annotationSyncProvider.notifier).schedule();
+  }
+
+  void toggle(ChapterRef c) => set(c, !state.contains(c));
 }

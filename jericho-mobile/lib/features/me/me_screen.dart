@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/language.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/dawn_scene.dart';
+import '../bible/presentation/reader_appearance_sheet.dart';
 import '../offline/offline_sync.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
@@ -243,6 +244,12 @@ class MeScreen extends ConsumerWidget {
                   leading: const _IconTile(Icons.notifications_none_rounded),
                   titleStyle: fraunces(16.5),
                 ),
+              ),
+              _SettingTile(
+                icon: Icons.text_fields_rounded,
+                title: l10n.readerAppearance,
+                subtitle: l10n.readerAppearanceBody,
+                onTap: () => showReaderAppearanceSheet(context),
               ),
               const _VoiceTile(),
               if (user != null) const _OfflineTile(),

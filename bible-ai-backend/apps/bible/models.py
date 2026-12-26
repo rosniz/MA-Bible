@@ -88,7 +88,8 @@ class Annotation(models.Model):
     pour que les autres appareils l'apprennent.
     """
 
-    KIND_CHOICES = [('highlight', 'Surlignage'), ('note', 'Note'), ('favorite', 'Favori')]
+    # « read » : chapitre lu (rangé au verset 1, sans valeur).
+    KIND_CHOICES = [('highlight', 'Surlignage'), ('note', 'Note'), ('favorite', 'Favori'), ('read', 'Chapitre lu')]
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='annotations')
     kind = models.CharField(max_length=10, choices=KIND_CHOICES)

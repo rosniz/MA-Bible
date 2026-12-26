@@ -1,6 +1,6 @@
 from django.core.management import call_command
 from django.test import TestCase
-from rest_framework.test import APIClient
+from rest_framework.test import APIClient, APITestCase
 
 from apps.bible.models import Book, Verse
 
@@ -127,3 +127,18 @@ class AnnotationSyncTests(TestCase):
         self.assertEqual(APIClient().post(self.url, {}, format='json').status_code, 401)
         r = self.phone.post(self.url, {'changes': [self._change('bookmark', 1)]}, format='json')
         self.assertEqual(r.status_code, 400)
+
+
+class ReadChapterSyncTests(APITestCase):
+    def test_chapitre_lu_partage_entre_appareils(self):
+        from django.contrib.auth import get_user_model
+        user = get_user_model().objects.create_user(email='lu@example.com', password='Secret-123!', first_name='L')
+        self.client.force_authenticate(user)
+        url = '/api/v1/bible/annotations/sync/'
+        change = {'kind': 'read', 'book_id': 43, 'chapter': 3, 'verse': 1, 'value': 'x', 'changed_at': 10}
+        res = self.client.post(url, {'since': None, 'changes': [change]}, format='json')
+        self.assertEqual(res.status_code, 200)
+        items = res.data['items']
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]['kind'], 'read')
+        self.assertEqual(items[0]['value'], '')

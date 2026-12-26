@@ -57,7 +57,7 @@ def _out(a):
 class AnnotationSyncView(APIView):
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(tags=['Bible'], summary='Synchroniser surlignages, notes et favoris', request=SyncSerializer)
+    @extend_schema(tags=['Bible'], summary='Synchroniser surlignages, notes, favoris et chapitres lus', request=SyncSerializer)
     def post(self, request):
         s = SyncSerializer(data=request.data)
         s.is_valid(raise_exception=True)
@@ -70,7 +70,7 @@ class AnnotationSyncView(APIView):
                 current = Annotation.objects.select_for_update().filter(user=user, **key).first()
                 if current is not None and current.changed_at >= c['changed_at']:
                     continue
-                value = '' if c['deleted'] or c['kind'] == 'favorite' else c['value']
+                value = '' if c['deleted'] or c['kind'] in ('favorite', 'read') else c['value']
                 Annotation.objects.update_or_create(
                     user=user, **key,
                     defaults={'value': value, 'deleted': c['deleted'], 'changed_at': c['changed_at']},

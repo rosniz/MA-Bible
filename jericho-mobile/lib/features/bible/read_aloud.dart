@@ -133,6 +133,8 @@ class ReadAloud extends Notifier<ReadAloudState?> {
         // Fin du chapitre : on passe au suivant, ou on s'arrête à la fin de la Bible.
         final last =
             position.bookId == repo.books.length && position.chapter == repo.book(position.bookId).chapterCount;
+        // Chapitre écouté jusqu'au bout : il est lu.
+        ref.read(readChaptersProvider.notifier).set(position, true);
         if (last) {
           stop();
           return;

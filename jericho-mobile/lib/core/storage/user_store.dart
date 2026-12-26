@@ -63,6 +63,14 @@ class UserStore {
       PRIMARY KEY (kind, book_id, chapter, verse)
     );
     ''',
+    // v3 : chapitres lus.
+    '''
+    CREATE TABLE read_chapters (
+      book_id INTEGER NOT NULL, chapter INTEGER NOT NULL,
+      read_at INTEGER NOT NULL,
+      PRIMARY KEY (book_id, chapter)
+    );
+    ''',
   ];
 
   int get schemaVersion => _db.select('PRAGMA user_version').first.columnAt(0) as int;
@@ -226,6 +234,28 @@ class UserStore {
     }
   }
 
+  // ── Chapitres lus ───────────────────────────────────────────────────────
+  // Pour le compte, un chapitre lu est rangé au verset 1 (kind « read »).
+
+  Set<ChapterRef> readChapters() => {
+    for (final r in _db.select('SELECT book_id, chapter FROM read_chapters'))
+      (bookId: r['book_id'] as int, chapter: r['chapter'] as int),
+  };
+
+  void setChapterRead(ChapterRef c, bool read) {
+    final now = _now();
+    _track('read', (bookId: c.bookId, chapter: c.chapter, verse: 1), read ? '' : null, now);
+    if (read) {
+      _db.execute('INSERT OR IGNORE INTO read_chapters (book_id, chapter, read_at) VALUES (?, ?, ?)', [
+        c.bookId,
+        c.chapter,
+        now,
+      ]);
+    } else {
+      _db.execute('DELETE FROM read_chapters WHERE book_id = ? AND chapter = ?', [c.bookId, c.chapter]);
+    }
+  }
+
   // ── Synchronisation avec le compte ──────────────────────────────────────
 
   void _track(String kind, VerseRef r, String? value, int at) => _db.execute(
@@ -253,6 +283,13 @@ class UserStore {
       _row(r, 'highlight', r['color'] as String, r['updated_at'] as int),
     for (final r in _db.select('SELECT * FROM notes')) _row(r, 'note', r['body'] as String, r['updated_at'] as int),
     for (final r in _db.select('SELECT * FROM favorites')) _row(r, 'favorite', '', r['created_at'] as int),
+    for (final r in _db.select('SELECT book_id, chapter, read_at FROM read_chapters'))
+      (
+        kind: 'read',
+        ref: (bookId: r['book_id'] as int, chapter: r['chapter'] as int, verse: 1),
+        value: '',
+        changedAt: r['read_at'] as int,
+      ),
   ];
 
   /// Oublie les changements envoyés (sauf s'ils ont encore changé depuis).
@@ -281,6 +318,18 @@ class UserStore {
           [c.kind, r.bookId, r.chapter, r.verse],
         );
         if (local.isNotEmpty && (local.first['changed_at'] as int) > c.changedAt) continue;
+        if (c.kind == 'read') {
+          if (c.value == null) {
+            _db.execute('DELETE FROM read_chapters WHERE book_id = ? AND chapter = ?', [r.bookId, r.chapter]);
+          } else {
+            _db.execute('INSERT OR IGNORE INTO read_chapters (book_id, chapter, read_at) VALUES (?, ?, ?)', [
+              r.bookId,
+              r.chapter,
+              c.changedAt,
+            ]);
+          }
+          continue;
+        }
         final table = switch (c.kind) {
           'highlight' => 'highlights',
           'note' => 'notes',

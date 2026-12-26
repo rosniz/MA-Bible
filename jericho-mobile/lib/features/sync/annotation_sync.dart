@@ -72,7 +72,8 @@ class AnnotationSync extends Notifier<bool> {
       ref
         ..invalidate(highlightsProvider)
         ..invalidate(notesProvider)
-        ..invalidate(favoritesProvider);
+        ..invalidate(favoritesProvider)
+        ..invalidate(readChaptersProvider);
     } on DioException {
       // Hors ligne ou serveur indisponible : les changements attendent la prochaine fois.
     } finally {

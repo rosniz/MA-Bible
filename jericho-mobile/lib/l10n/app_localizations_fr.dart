@@ -1529,4 +1529,67 @@ class L10nFr extends L10n {
   @override
   String get deleteAccountBodyGoogle =>
       'Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Retape ton adresse e-mail pour confirmer.';
+
+  @override
+  String get readerAppearance => 'Affichage de la lecture';
+
+  @override
+  String get readerTheme => 'Thème';
+
+  @override
+  String get themeNight => 'Nuit';
+
+  @override
+  String get themeSepia => 'Sépia';
+
+  @override
+  String get themeDay => 'Jour';
+
+  @override
+  String get readerFont => 'Police';
+
+  @override
+  String get fontClassic => 'Classique';
+
+  @override
+  String get fontModern => 'Moderne';
+
+  @override
+  String get lineSpacing => 'Interligne';
+
+  @override
+  String get spacingCompact => 'Serré';
+
+  @override
+  String get spacingNormal => 'Normal';
+
+  @override
+  String get spacingAiry => 'Aéré';
+
+  @override
+  String get previewVerse =>
+      'Au commencement, Dieu créa les cieux et la terre.';
+
+  @override
+  String get readerAppearanceBody =>
+      'Thème, police et taille du texte biblique';
+
+  @override
+  String get chapterRead => 'Lu';
+
+  @override
+  String get markChapterRead => 'Marquer comme lu';
+
+  @override
+  String get bookRead => 'Lu en entier';
+
+  @override
+  String chaptersReadOf(int read, int total) {
+    return '$read chapitres lus sur $total';
+  }
+
+  @override
+  String chapterReadLabel(int chapter) {
+    return 'Chapitre $chapter, lu';
+  }
 }

@@ -10,7 +10,7 @@ void main() {
 
   test('le schéma est créé et versionné', () {
     final store = UserStore.inMemory();
-    expect(store.schemaVersion, 2);
+    expect(store.schemaVersion, 3);
   });
 
   test('les données survivent à un redémarrage de l\'app', () {
@@ -98,5 +98,22 @@ void main() {
     ]);
     expect(store.notes(), {v2: 'écrit sur le téléphone'});
     expect(store.favorites(), isEmpty);
+  });
+
+  test('chapitres lus : gardés, envoyés au compte au verset 1, et reçus d\'un autre appareil', () {
+    final store = UserStore.inMemory();
+    store.setChapterRead((bookId: 43, chapter: 3), true);
+    expect(store.readChapters(), {(bookId: 43, chapter: 3)});
+    final pending = store.pendingChanges().single;
+    expect((pending.kind, pending.ref.verse, pending.value), ('read', 1, ''));
+
+    store.applyRemote([
+      (kind: 'read', ref: (bookId: 1, chapter: 1, verse: 1), value: '', changedAt: 5),
+    ]);
+    expect(store.readChapters(), {(bookId: 43, chapter: 3), (bookId: 1, chapter: 1)});
+    expect(store.allAnnotations().where((c) => c.kind == 'read').length, 2);
+
+    store.setChapterRead((bookId: 43, chapter: 3), false);
+    expect(store.readChapters(), {(bookId: 1, chapter: 1)});
   });
 }

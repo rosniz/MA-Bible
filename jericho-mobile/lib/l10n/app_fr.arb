@@ -701,5 +701,41 @@
   "googleUnavailable": "La connexion Google n'est pas encore disponible. Utilise ton e-mail pour l'instant.",
   "choosePassword": "Choisir un mot de passe",
   "confirmWithEmail": "Retape ton adresse e-mail",
-  "deleteAccountBodyGoogle": "Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Retape ton adresse e-mail pour confirmer."
+  "deleteAccountBodyGoogle": "Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Retape ton adresse e-mail pour confirmer.",
+  "readerAppearance": "Affichage de la lecture",
+  "readerTheme": "Thème",
+  "themeNight": "Nuit",
+  "themeSepia": "Sépia",
+  "themeDay": "Jour",
+  "readerFont": "Police",
+  "fontClassic": "Classique",
+  "fontModern": "Moderne",
+  "lineSpacing": "Interligne",
+  "spacingCompact": "Serré",
+  "spacingNormal": "Normal",
+  "spacingAiry": "Aéré",
+  "previewVerse": "Au commencement, Dieu créa les cieux et la terre.",
+  "readerAppearanceBody": "Thème, police et taille du texte biblique",
+  "chapterRead": "Lu",
+  "markChapterRead": "Marquer comme lu",
+  "bookRead": "Lu en entier",
+  "chaptersReadOf": "{read} chapitres lus sur {total}",
+  "@chaptersReadOf": {
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "chapterReadLabel": "Chapitre {chapter}, lu",
+  "@chapterReadLabel": {
+    "placeholders": {
+      "chapter": {
+        "type": "int"
+      }
+    }
+  }
 }

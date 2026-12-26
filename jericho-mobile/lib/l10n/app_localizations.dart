@@ -2775,6 +2775,120 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Ton compte, tes combats, tes méditations et ton journal seront effacés définitivement. Tes favoris et tes notes restent sur ce téléphone. Retape ton adresse e-mail pour confirmer.'**
   String get deleteAccountBodyGoogle;
+
+  /// No description provided for @readerAppearance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage de la lecture'**
+  String get readerAppearance;
+
+  /// No description provided for @readerTheme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème'**
+  String get readerTheme;
+
+  /// No description provided for @themeNight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nuit'**
+  String get themeNight;
+
+  /// No description provided for @themeSepia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sépia'**
+  String get themeSepia;
+
+  /// No description provided for @themeDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour'**
+  String get themeDay;
+
+  /// No description provided for @readerFont.
+  ///
+  /// In fr, this message translates to:
+  /// **'Police'**
+  String get readerFont;
+
+  /// No description provided for @fontClassic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Classique'**
+  String get fontClassic;
+
+  /// No description provided for @fontModern.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moderne'**
+  String get fontModern;
+
+  /// No description provided for @lineSpacing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Interligne'**
+  String get lineSpacing;
+
+  /// No description provided for @spacingCompact.
+  ///
+  /// In fr, this message translates to:
+  /// **'Serré'**
+  String get spacingCompact;
+
+  /// No description provided for @spacingNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Normal'**
+  String get spacingNormal;
+
+  /// No description provided for @spacingAiry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aéré'**
+  String get spacingAiry;
+
+  /// No description provided for @previewVerse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au commencement, Dieu créa les cieux et la terre.'**
+  String get previewVerse;
+
+  /// No description provided for @readerAppearanceBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Thème, police et taille du texte biblique'**
+  String get readerAppearanceBody;
+
+  /// No description provided for @chapterRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lu'**
+  String get chapterRead;
+
+  /// No description provided for @markChapterRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marquer comme lu'**
+  String get markChapterRead;
+
+  /// No description provided for @bookRead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lu en entier'**
+  String get bookRead;
+
+  /// No description provided for @chaptersReadOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'{read} chapitres lus sur {total}'**
+  String chaptersReadOf(int read, int total);
+
+  /// No description provided for @chapterReadLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chapitre {chapter}, lu'**
+  String chapterReadLabel(int chapter);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

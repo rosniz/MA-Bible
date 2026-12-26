@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +15,8 @@ import '../../share/share_card.dart';
 import '../bible_providers.dart';
 import '../data/bible_models.dart';
 import '../read_aloud.dart';
+import '../reader_appearance.dart';
+import 'reader_appearance_sheet.dart';
 import 'book_picker_sheet.dart';
 import 'note_sheet.dart';
 
@@ -28,6 +32,32 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
   final _scroll = ScrollController();
   final _verseKeys = <int, GlobalKey>{};
 
+  /// Un chapitre est marqué lu quand on arrive à sa fin après y être resté un moment
+  /// (feuilleter ne compte pas).
+  static const _minReading = Duration(seconds: 12);
+  DateTime _openedAt = DateTime.now();
+  Timer? _readCheck;
+
+  @override
+  void initState() {
+    super.initState();
+    _watchReading();
+  }
+
+  void _watchReading() {
+    _openedAt = DateTime.now();
+    _readCheck?.cancel();
+    _readCheck = Timer.periodic(const Duration(seconds: 3), (t) {
+      if (!mounted || !_scroll.hasClients) return;
+      final pos = _scroll.position;
+      final atEnd = pos.pixels >= pos.maxScrollExtent - 80;
+      if (atEnd && DateTime.now().difference(_openedAt) >= _minReading) {
+        t.cancel();
+        ref.read(readChaptersProvider.notifier).set(ref.read(readerPositionProvider), true);
+      }
+    });
+  }
+
   void _goTo(void Function() move) {
     move();
     setState(_selection.clear);
@@ -36,6 +66,7 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
 
   @override
   void dispose() {
+    _readCheck?.cancel();
     _scroll.dispose();
     super.dispose();
   }
@@ -83,6 +114,7 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
     ref.listen(readerPositionProvider, (prev, next) {
       // La lecture à voix haute tourne la page toute seule.
       if (prev == next) return;
+      _watchReading();
       setState(_selection.clear);
       if (_scroll.hasClients) _scroll.jumpTo(0);
     });
@@ -90,78 +122,97 @@ class _BibleScreenState extends ConsumerState<BibleScreen> {
       if (next != null && next.verse != prev?.verse) _follow(next.verse);
     });
 
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: repoAsync.when(
-          loading: () => _Centered(text: l10n.loadingBible),
-          error: (e, _) => _Centered(text: '${l10n.errorGeneric}\n$e'),
-          data: (repo) {
-            final pos = ref.watch(readerPositionProvider);
-            final book = repo.book(pos.bookId);
-            final position = ref.read(readerPositionProvider.notifier);
-            return Column(
-              children: [
-                _ReaderHeader(
-                  title: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
-                  translation: repo.translation == 'LSG1910' ? 'LSG' : repo.translation,
-                  onPickBook: () =>
-                      showBookPicker(context, repo.books, (b, c) => _goTo(() => position.open(b, c)), current: pos),
-                  onSearch: () => context.push('/bible/search'),
-                  reading: reading != null,
-                  onReadAloud: reading == null ? _readAloud : ref.read(readAloudProvider.notifier).stop,
-                ),
-                Expanded(
-                  child: GestureDetector(
-                    onHorizontalDragEnd: (d) {
-                      final v = d.primaryVelocity ?? 0;
-                      if (v < -400) _goTo(() => position.next(repo.books));
-                      if (v > 400) _goTo(() => position.previous(repo.books));
-                    },
-                    child: _ChapterView(
-                      chapterRef: pos,
-                      title: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
-                      chapterCount: book.chapterCount,
-                      controller: _scroll,
-                      verseKeys: _verseKeys,
-                      readingVerse: reading?.verse,
-                      selection: _selection,
-                      onToggle: (r) =>
-                          setState(() => _selection.contains(r) ? _selection.remove(r) : _selection.add(r)),
-                      onPrevious: pos.bookId == 1 && pos.chapter == 1
-                          ? null
-                          : () => _goTo(() => position.previous(repo.books)),
-                      onNext: pos.bookId == repo.books.length && pos.chapter == book.chapterCount
-                          ? null
-                          : () => _goTo(() => position.next(repo.books)),
-                    ),
-                  ),
-                ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  child: reading == null || _selection.isNotEmpty
-                      ? const SizedBox(width: double.infinity)
-                      : _ReadAloudBar(
-                          label: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
-                          state: reading,
+    // Thème de lecture (nuit, sépia, jour) : il ne couvre que cette page.
+    final palette = ReaderPalette.forTheme(ref.watch(readerAppearanceProvider).theme);
+    final theme = Theme.of(context);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: palette.isLight ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+      child: Theme(
+        data: theme.copyWith(extensions: [palette], scaffoldBackgroundColor: palette.background),
+        child: Scaffold(
+          body: IconTheme.merge(
+            data: IconThemeData(color: palette.text),
+            child: DefaultTextStyle.merge(
+              style: TextStyle(color: palette.text),
+              child: SafeArea(
+                bottom: false,
+                child: repoAsync.when(
+                  loading: () => _Centered(text: l10n.loadingBible),
+                  error: (e, _) => _Centered(text: '${l10n.errorGeneric}\n$e'),
+                  data: (repo) {
+                    final pos = ref.watch(readerPositionProvider);
+                    final book = repo.book(pos.bookId);
+                    final position = ref.read(readerPositionProvider.notifier);
+                    return Column(
+                      children: [
+                        _ReaderHeader(
+                          title: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
+                          translation: repo.translation == 'LSG1910' ? 'LSG' : repo.translation,
+                          onPickBook: () => showBookPicker(
+                            context,
+                            repo.books,
+                            (b, c) => _goTo(() => position.open(b, c)),
+                            current: pos,
+                          ),
+                          onSearch: () => context.push('/bible/search'),
+                          reading: reading != null,
+                          onReadAloud: reading == null ? _readAloud : ref.read(readAloudProvider.notifier).stop,
                         ),
-                ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  child: _selection.isEmpty
-                      ? const SizedBox(width: double.infinity)
-                      : _SelectionPanel(
-                          label: _selectionLabel(book.name(Localizations.localeOf(context)), pos.chapter),
-                          current: _currentHighlight(),
-                          selection: _selection.toList(),
-                          onDone: () => setState(_selection.clear),
+                        Expanded(
+                          child: GestureDetector(
+                            onHorizontalDragEnd: (d) {
+                              final v = d.primaryVelocity ?? 0;
+                              if (v < -400) _goTo(() => position.next(repo.books));
+                              if (v > 400) _goTo(() => position.previous(repo.books));
+                            },
+                            child: _ChapterView(
+                              chapterRef: pos,
+                              title: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
+                              chapterCount: book.chapterCount,
+                              controller: _scroll,
+                              verseKeys: _verseKeys,
+                              readingVerse: reading?.verse,
+                              selection: _selection,
+                              onToggle: (r) =>
+                                  setState(() => _selection.contains(r) ? _selection.remove(r) : _selection.add(r)),
+                              onPrevious: pos.bookId == 1 && pos.chapter == 1
+                                  ? null
+                                  : () => _goTo(() => position.previous(repo.books)),
+                              onNext: pos.bookId == repo.books.length && pos.chapter == book.chapterCount
+                                  ? null
+                                  : () => _goTo(() => position.next(repo.books)),
+                            ),
+                          ),
                         ),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 220),
+                          curve: Curves.easeOutCubic,
+                          child: reading == null || _selection.isNotEmpty
+                              ? const SizedBox(width: double.infinity)
+                              : _ReadAloudBar(
+                                  label: '${book.name(Localizations.localeOf(context))} ${pos.chapter}',
+                                  state: reading,
+                                ),
+                        ),
+                        AnimatedSize(
+                          duration: const Duration(milliseconds: 220),
+                          curve: Curves.easeOutCubic,
+                          child: _selection.isEmpty
+                              ? const SizedBox(width: double.infinity)
+                              : _SelectionPanel(
+                                  label: _selectionLabel(book.name(Localizations.localeOf(context)), pos.chapter),
+                                  current: _currentHighlight(),
+                                  selection: _selection.toList(),
+                                  onDone: () => setState(_selection.clear),
+                                ),
+                        ),
+                      ],
+                    );
+                  },
                 ),
-              ],
-            );
-          },
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -205,11 +256,12 @@ class _ReaderHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = ReaderPalette.of(context);
     final l10n = L10n.of(context);
     return Container(
       padding: const EdgeInsets.fromLTRB(4, 10, 12, 12),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: Color(0xFF1D1F30))),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: p.border.withValues(alpha: 0.6))),
       ),
       child: Column(
         children: [
@@ -217,7 +269,7 @@ class _ReaderHeader extends StatelessWidget {
             children: [
               IconButton(
                 tooltip: l10n.bibleBooks,
-                icon: const Icon(Icons.arrow_back_rounded),
+                icon: Icon(Icons.arrow_back_rounded, color: p.text),
                 onPressed: () => context.go('/bible'),
               ),
               const SizedBox(width: 2),
@@ -250,7 +302,7 @@ class _ReaderHeader extends StatelessWidget {
               Consumer(
                 builder: (context, ref, _) => _RoundButton(
                   tooltip: l10n.textSize,
-                  onTap: ref.read(readerTextScaleProvider.notifier).cycle,
+                  onTap: () => showReaderAppearanceSheet(context),
                   child: Text('Aa', style: fraunces(16)),
                 ),
               ),
@@ -310,21 +362,24 @@ class _Pill extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: JColors.surface,
-    shape: const StadiumBorder(side: BorderSide(color: JColors.border)),
-    child: InkWell(
-      customBorder: const StadiumBorder(),
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 42),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Center(widthFactor: 1, child: child),
+  Widget build(BuildContext context) {
+    final p = ReaderPalette.of(context);
+    return Material(
+      color: p.surface,
+      shape: StadiumBorder(side: BorderSide(color: p.border)),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 42),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Center(widthFactor: 1, child: child),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _RoundButton extends StatelessWidget {
@@ -336,21 +391,24 @@ class _RoundButton extends StatelessWidget {
   final bool active;
 
   @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
-    child: Material(
-      color: active ? JColors.amberSurface : JColors.surface,
-      shape: CircleBorder(side: BorderSide(color: active ? JColors.amber : JColors.border)),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onTap,
-        child: IconTheme.merge(
-          data: IconThemeData(color: active ? JColors.amber : null),
-          child: SizedBox.square(dimension: 44, child: Center(child: child)),
+  Widget build(BuildContext context) {
+    final p = ReaderPalette.of(context);
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: active ? p.accentSurface : p.surface,
+        shape: CircleBorder(side: BorderSide(color: active ? p.accent : p.border)),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: IconTheme.merge(
+            data: IconThemeData(color: active ? p.accent : null),
+            child: SizedBox.square(dimension: 44, child: Center(child: child)),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _ChapterView extends ConsumerWidget {
@@ -380,9 +438,12 @@ class _ChapterView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final p = ReaderPalette.of(context);
     final l10n = L10n.of(context);
     final versesAsync = ref.watch(chapterVersesProvider(chapterRef));
     final scale = ref.watch(readerTextScaleProvider);
+    final appearance = ref.watch(readerAppearanceProvider);
+    final isRead = ref.watch(readChaptersProvider).contains(chapterRef);
     final highlights = ref.watch(highlightsProvider);
     final notes = ref.watch(notesProvider);
     final favorites = ref.watch(favoritesProvider);
@@ -401,9 +462,22 @@ class _ChapterView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: fraunces(34, height: 1.1)),
+                  Text(title, style: fraunces(34, height: 1.1, color: p.text)),
                   const SizedBox(height: 4),
-                  Text(l10n.chapterOf(chapterRef.chapter, chapterCount), style: inter(14, color: JColors.textMuted)),
+                  Row(
+                    children: [
+                      Text(l10n.chapterOf(chapterRef.chapter, chapterCount), style: inter(14, color: p.muted)),
+                      if (isRead) ...[
+                        const SizedBox(width: 10),
+                        Icon(Icons.check_circle_rounded, size: 16, color: p.accent),
+                        const SizedBox(width: 4),
+                        Text(
+                          l10n.chapterRead,
+                          style: inter(14, weight: FontWeight.w600, color: p.accent),
+                        ),
+                      ],
+                    ],
+                  ),
                 ],
               ),
             );
@@ -411,15 +485,25 @@ class _ChapterView extends ConsumerWidget {
           if (i == verses.length + 1) {
             return Padding(
               padding: const EdgeInsets.only(top: 24),
-              child: Row(
+              child: Column(
                 children: [
-                  _ChapterNavButton(icon: Icons.chevron_left_rounded, label: l10n.previousChapter, onTap: onPrevious),
-                  const Spacer(),
-                  _ChapterNavButton(
-                    icon: Icons.chevron_right_rounded,
-                    label: l10n.nextChapter,
-                    onTap: onNext,
-                    trailing: true,
+                  _ReadToggle(read: isRead, onTap: () => ref.read(readChaptersProvider.notifier).toggle(chapterRef)),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      _ChapterNavButton(
+                        icon: Icons.chevron_left_rounded,
+                        label: l10n.previousChapter,
+                        onTap: onPrevious,
+                      ),
+                      const Spacer(),
+                      _ChapterNavButton(
+                        icon: Icons.chevron_right_rounded,
+                        label: l10n.nextChapter,
+                        onTap: onNext,
+                        trailing: true,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -430,6 +514,7 @@ class _ChapterView extends ConsumerWidget {
             key: verseKeys.putIfAbsent(v.number, GlobalKey.new),
             verse: v,
             reading: readingVerse == v.number,
+            appearance: appearance,
             scale: scale,
             highlight: highlights[v.ref],
             hasNote: notes.containsKey(v.ref),
@@ -449,6 +534,7 @@ class _VerseTile extends StatelessWidget {
     super.key,
     required this.verse,
     required this.reading,
+    required this.appearance,
     required this.scale,
     required this.highlight,
     required this.hasNote,
@@ -460,6 +546,7 @@ class _VerseTile extends StatelessWidget {
 
   final Verse verse;
   final bool reading;
+  final ReaderAppearanceState appearance;
   final double scale;
   final HighlightColor? highlight;
   final bool hasNote;
@@ -470,6 +557,7 @@ class _VerseTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = ReaderPalette.of(context);
     return Semantics(
       selected: selected,
       button: true,
@@ -481,11 +569,11 @@ class _VerseTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
             color: selected
-                ? JColors.amber.withValues(alpha: 0.28)
-                : (reading ? JColors.amber.withValues(alpha: 0.10) : highlightTint(highlight)),
+                ? p.accent.withValues(alpha: 0.28)
+                : (reading ? p.accent.withValues(alpha: 0.10) : p.highlight(highlight)),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: selected ? JColors.amber : (reading ? JColors.amberBorder : Colors.transparent),
+              color: selected ? p.accent : (reading ? p.accentBorder : Colors.transparent),
               width: 1.5,
             ),
           ),
@@ -498,7 +586,7 @@ class _VerseTile extends StatelessWidget {
                   padding: EdgeInsets.only(top: 6 * scale),
                   child: Text(
                     '${verse.number}',
-                    style: inter(13 * scale, weight: FontWeight.w500, color: JColors.textMuted),
+                    style: inter(13 * scale, weight: FontWeight.w500, color: p.muted),
                   ),
                 ),
               ),
@@ -515,7 +603,7 @@ class _VerseTile extends StatelessWidget {
                             child: Icon(
                               Icons.star_rounded,
                               size: 16 * scale,
-                              color: JColors.amber,
+                              color: p.accent,
                               semanticLabel: L10n.of(context).isFavorite,
                             ),
                           ),
@@ -531,7 +619,7 @@ class _VerseTile extends StatelessWidget {
                               child: Icon(
                                 Icons.sticky_note_2_outlined,
                                 size: 17 * scale,
-                                color: JColors.amber,
+                                color: p.accent,
                                 semanticLabel: L10n.of(context).hasNote,
                               ),
                             ),
@@ -539,7 +627,7 @@ class _VerseTile extends StatelessWidget {
                         ),
                     ],
                   ),
-                  style: fraunces(19 * scale, weight: FontWeight.w400, height: 1.6),
+                  style: verseTextStyle(appearance, scale, p.text),
                 ),
               ),
             ],
@@ -550,14 +638,6 @@ class _VerseTile extends StatelessWidget {
   }
 }
 
-Color highlightTint(HighlightColor? c) => switch (c) {
-  HighlightColor.gold => JColors.highlightGold,
-  HighlightColor.blue => JColors.highlightBlue,
-  HighlightColor.rose => JColors.highlightRose,
-  HighlightColor.green => JColors.highlightGreen,
-  null => Colors.transparent,
-};
-
 /// Barre de lecture à voix haute : verset lu, vitesse, lecture ou pause, ambiance, arrêt.
 class _ReadAloudBar extends ConsumerWidget {
   const _ReadAloudBar({required this.label, required this.state});
@@ -567,21 +647,22 @@ class _ReadAloudBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final p = ReaderPalette.of(context);
     final l10n = L10n.of(context);
     final reader = ref.read(readAloudProvider.notifier);
     final music = ref.watch(ambienceProvider).playing;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
-      decoration: const BoxDecoration(
-        color: JColors.surface,
-        border: Border(top: BorderSide(color: JColors.border)),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border(top: BorderSide(color: p.border)),
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: Row(
         children: [
           Material(
-            color: JColors.amber,
+            color: p.accent,
             shape: const CircleBorder(),
             child: InkWell(
               customBorder: const CircleBorder(),
@@ -590,7 +671,7 @@ class _ReadAloudBar extends ConsumerWidget {
                 dimension: 48,
                 child: Icon(
                   state.playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                  color: JColors.onAmber,
+                  color: p.onAccent,
                   size: 28,
                   semanticLabel: state.playing ? l10n.pause : l10n.play,
                 ),
@@ -609,14 +690,14 @@ class _ReadAloudBar extends ConsumerWidget {
                   style: inter(14, weight: FontWeight.w600),
                 ),
                 const SizedBox(height: 2),
-                Text(l10n.readingVerse(state.verse), style: inter(12.5, color: JColors.textMuted)),
+                Text(l10n.readingVerse(state.verse), style: inter(12.5, color: p.muted)),
               ],
             ),
           ),
           Tooltip(
             message: l10n.playbackSpeed,
             child: TextButton(
-              style: TextButton.styleFrom(foregroundColor: JColors.text, minimumSize: const Size(48, 44)),
+              style: TextButton.styleFrom(foregroundColor: p.text, minimumSize: const Size(48, 44)),
               onPressed: reader.cycleSpeed,
               child: Text('${state.speed.toStringAsFixed(state.speed == 1 ? 1 : 2)}×'),
             ),
@@ -624,10 +705,58 @@ class _ReadAloudBar extends ConsumerWidget {
           IconButton(
             tooltip: l10n.ambience,
             onPressed: () => showAmbienceSheet(context),
-            icon: Icon(Icons.music_note_outlined, color: music ? JColors.amber : JColors.textMuted),
+            icon: Icon(Icons.music_note_outlined, color: music ? p.accent : p.muted),
           ),
-          IconButton(tooltip: l10n.stopReading, onPressed: reader.stop, icon: const Icon(Icons.close_rounded)),
+          IconButton(
+            tooltip: l10n.stopReading,
+            onPressed: reader.stop,
+            icon: Icon(Icons.close_rounded, color: p.text),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+/// « Marquer comme lu » / « Lu » au bas du chapitre.
+class _ReadToggle extends StatelessWidget {
+  const _ReadToggle({required this.read, required this.onTap});
+
+  final bool read;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = ReaderPalette.of(context);
+    final l10n = L10n.of(context);
+    return Semantics(
+      button: true,
+      toggled: read,
+      child: Material(
+        color: read ? p.accentSurface : p.surface,
+        shape: StadiumBorder(side: BorderSide(color: read ? p.accent : p.border)),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  read ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                  size: 20,
+                  color: p.accent,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  read ? l10n.chapterRead : l10n.markChapterRead,
+                  style: inter(14, weight: FontWeight.w600, color: p.text),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -643,6 +772,7 @@ class _ChapterNavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = ReaderPalette.of(context);
     if (onTap == null) return const SizedBox.shrink();
     final children = [
       Icon(icon, size: 20),
@@ -651,7 +781,7 @@ class _ChapterNavButton extends StatelessWidget {
     ];
     return TextButton(
       onPressed: onTap,
-      style: TextButton.styleFrom(foregroundColor: JColors.textMuted, minimumSize: const Size(44, 44)),
+      style: TextButton.styleFrom(foregroundColor: p.muted, minimumSize: const Size(44, 44)),
       child: Row(mainAxisSize: MainAxisSize.min, children: trailing ? children.reversed.toList() : children),
     );
   }
@@ -667,6 +797,7 @@ class _SelectionPanel extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final p = ReaderPalette.of(context);
     final l10n = L10n.of(context);
     final highlights = ref.read(highlightsProvider.notifier);
     final allFavorite = selection.every(ref.watch(favoritesProvider).contains);
@@ -724,9 +855,9 @@ class _SelectionPanel extends ConsumerWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
-      decoration: const BoxDecoration(
-        color: JColors.surface,
-        border: Border(top: BorderSide(color: JColors.border)),
+      decoration: BoxDecoration(
+        color: p.surface,
+        border: Border(top: BorderSide(color: p.border)),
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
@@ -735,7 +866,7 @@ class _SelectionPanel extends ConsumerWidget {
           Container(
             width: 40,
             height: 4,
-            decoration: BoxDecoration(color: JColors.border, borderRadius: BorderRadius.circular(2)),
+            decoration: BoxDecoration(color: p.border, borderRadius: BorderRadius.circular(2)),
           ),
           const SizedBox(height: 8),
           Row(
@@ -759,7 +890,7 @@ class _SelectionPanel extends ConsumerWidget {
               IconButton(
                 tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                 onPressed: onDone,
-                icon: const Icon(Icons.close_rounded),
+                icon: Icon(Icons.close_rounded, color: p.text),
               ),
             ],
           ),
@@ -818,37 +949,40 @@ class _Swatch extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Tooltip(
-    message: tooltip,
-    child: Semantics(
-      button: true,
-      selected: selected,
-      child: InkResponse(
-        radius: 26,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: color,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: selected ? JColors.text : (color == null ? JColors.border : Colors.transparent),
-                width: 2,
+  Widget build(BuildContext context) {
+    final p = ReaderPalette.of(context);
+    return Tooltip(
+      message: tooltip,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: InkResponse(
+          radius: 26,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: color,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: selected ? p.text : (color == null ? p.border : Colors.transparent),
+                  width: 2,
+                ),
               ),
+              child: color == null
+                  ? Icon(Icons.format_color_reset_outlined, size: 18, color: p.muted)
+                  : selected
+                  ? Icon(Icons.check_rounded, size: 22, color: p.onAccent)
+                  : null,
             ),
-            child: color == null
-                ? const Icon(Icons.format_color_reset_outlined, size: 18, color: JColors.textMuted)
-                : selected
-                ? const Icon(Icons.check_rounded, size: 22, color: JColors.onAmber)
-                : null,
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _ActionButton extends StatelessWidget {
@@ -860,32 +994,35 @@ class _ActionButton extends StatelessWidget {
   final bool accent;
 
   @override
-  Widget build(BuildContext context) => Expanded(
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Material(
-        color: JColors.background,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: JColors.border),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Column(
-              children: [
-                Icon(icon, size: 22, color: accent ? JColors.amber : JColors.text),
-                const SizedBox(height: 6),
-                Text(label, style: inter(12)),
-              ],
+  Widget build(BuildContext context) {
+    final p = ReaderPalette.of(context);
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Material(
+          color: p.background,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(color: p.border),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Column(
+                children: [
+                  Icon(icon, size: 22, color: accent ? p.accent : p.text),
+                  const SizedBox(height: 6),
+                  Text(label, style: inter(12)),
+                ],
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _Centered extends StatelessWidget {
@@ -894,14 +1031,17 @@ class _Centered extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(32),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: inter(15, color: JColors.textMuted),
+  Widget build(BuildContext context) {
+    final p = ReaderPalette.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: inter(15, color: p.muted),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

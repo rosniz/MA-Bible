@@ -1516,4 +1516,66 @@ class L10nEn extends L10n {
   @override
   String get deleteAccountBodyGoogle =>
       'Your account, battles, meditations and journal will be permanently erased. Your favorites and notes stay on this phone. Type your email address to confirm.';
+
+  @override
+  String get readerAppearance => 'Reading display';
+
+  @override
+  String get readerTheme => 'Theme';
+
+  @override
+  String get themeNight => 'Night';
+
+  @override
+  String get themeSepia => 'Sepia';
+
+  @override
+  String get themeDay => 'Day';
+
+  @override
+  String get readerFont => 'Font';
+
+  @override
+  String get fontClassic => 'Classic';
+
+  @override
+  String get fontModern => 'Modern';
+
+  @override
+  String get lineSpacing => 'Line spacing';
+
+  @override
+  String get spacingCompact => 'Tight';
+
+  @override
+  String get spacingNormal => 'Normal';
+
+  @override
+  String get spacingAiry => 'Airy';
+
+  @override
+  String get previewVerse =>
+      'In the beginning, God created the heavens and the earth.';
+
+  @override
+  String get readerAppearanceBody => 'Theme, font and size of the Bible text';
+
+  @override
+  String get chapterRead => 'Read';
+
+  @override
+  String get markChapterRead => 'Mark as read';
+
+  @override
+  String get bookRead => 'Fully read';
+
+  @override
+  String chaptersReadOf(int read, int total) {
+    return '$read of $total chapters read';
+  }
+
+  @override
+  String chapterReadLabel(int chapter) {
+    return 'Chapter $chapter, read';
+  }
 }

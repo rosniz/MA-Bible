@@ -1,7 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../bible_providers.dart';
 import '../data/bible_models.dart';
 
 /// Choix du livre puis du chapitre, en plein écran : onglets Ancien / Nouveau
@@ -92,7 +94,7 @@ class _BookPickerState extends State<_BookPicker> {
 }
 
 /// Onglets Ancien / Nouveau Testament et grille des livres.
-class BooksGrid extends StatelessWidget {
+class BooksGrid extends ConsumerWidget {
   const BooksGrid({
     super.key,
     this.header,
@@ -112,9 +114,14 @@ class BooksGrid extends StatelessWidget {
   final ValueChanged<Book> onBook;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = L10n.of(context);
     final locale = Localizations.localeOf(context);
+    // Chapitres lus par livre.
+    final readByBook = <int, int>{};
+    for (final c in ref.watch(readChaptersProvider)) {
+      readByBook[c.bookId] = (readByBook[c.bookId] ?? 0) + 1;
+    }
     return CustomScrollView(
       slivers: [
         if (header != null) SliverToBoxAdapter(child: header),
@@ -158,7 +165,7 @@ class BooksGrid extends StatelessWidget {
                       children: [
                         _BookName(b.name(locale)),
                         const SizedBox(height: 4),
-                        Text(l10n.chaptersCount(b.chapterCount), style: inter(11, color: JColors.textMuted)),
+                        _BookProgress(read: readByBook[b.id] ?? 0, total: b.chapterCount),
                       ],
                     ),
                   ),
@@ -225,7 +232,7 @@ class _TestamentTabs extends StatelessWidget {
 }
 
 /// Grille des chapitres d'un livre.
-class ChaptersGrid extends StatelessWidget {
+class ChaptersGrid extends ConsumerWidget {
   const ChaptersGrid({
     super.key,
     this.header,
@@ -241,15 +248,24 @@ class ChaptersGrid extends StatelessWidget {
   final ValueChanged<int> onChapter;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = L10n.of(context);
+    final read = {
+      for (final c in ref.watch(readChaptersProvider))
+        if (c.bookId == book.id) c.chapter,
+    };
     return CustomScrollView(
       slivers: [
         if (header != null) SliverToBoxAdapter(child: header),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           sliver: SliverToBoxAdapter(
-            child: Text(l10n.chaptersCount(book.chapterCount), style: inter(14, color: JColors.textMuted)),
+            child: Text(
+              read.isEmpty
+                  ? l10n.chaptersCount(book.chapterCount)
+                  : l10n.chaptersReadOf(read.length, book.chapterCount),
+              style: inter(14, color: JColors.textMuted),
+            ),
           ),
         ),
         SliverPadding(
@@ -263,24 +279,84 @@ class ChaptersGrid extends StatelessWidget {
             itemCount: book.chapterCount,
             itemBuilder: (context, i) {
               final current = i + 1 == currentChapter;
-              return Material(
-                color: current ? JColors.amber : JColors.surface,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  side: BorderSide(color: current ? JColors.amber : JColors.border),
-                ),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
-                  onTap: () => onChapter(i + 1),
-                  child: Center(
-                    child: Text(
-                      '${i + 1}',
-                      style: inter(17, weight: FontWeight.w600, color: current ? JColors.onAmber : JColors.text),
+              final done = read.contains(i + 1);
+              return Semantics(
+                label: done ? l10n.chapterReadLabel(i + 1) : null,
+                child: Material(
+                  color: current ? JColors.amber : (done ? JColors.amberSurface : JColors.surface),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    side: BorderSide(color: current || done ? JColors.amber : JColors.border),
+                  ),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => onChapter(i + 1),
+                    child: Stack(
+                      children: [
+                        Center(
+                          child: Text(
+                            '${i + 1}',
+                            style: inter(17, weight: FontWeight.w600, color: current ? JColors.onAmber : JColors.text),
+                          ),
+                        ),
+                        if (done)
+                          Positioned(
+                            top: 5,
+                            right: 5,
+                            child: Icon(
+                              Icons.check_circle_rounded,
+                              size: 13,
+                              color: current ? JColors.onAmber : JColors.amber,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),
               );
             },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Avancée dans un livre : « 12/50 » et une fine barre, ou « Lu » quand tout est lu.
+class _BookProgress extends StatelessWidget {
+  const _BookProgress({required this.read, required this.total});
+
+  final int read;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    if (read == 0) return Text(l10n.chaptersCount(total), style: inter(11, color: JColors.textMuted));
+    if (read >= total) {
+      return Row(
+        children: [
+          const Icon(Icons.check_circle_rounded, size: 13, color: JColors.amber),
+          const SizedBox(width: 4),
+          Text(
+            l10n.bookRead,
+            style: inter(11, weight: FontWeight.w600, color: JColors.amber),
+          ),
+        ],
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('$read/$total', style: inter(11, color: JColors.textMuted)),
+        const SizedBox(height: 4),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(2),
+          child: LinearProgressIndicator(
+            value: read / total,
+            minHeight: 3,
+            color: JColors.amber,
+            backgroundColor: JColors.border,
           ),
         ),
       ],
