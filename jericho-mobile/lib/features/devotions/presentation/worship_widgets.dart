@@ -12,15 +12,28 @@ import '../worship.dart';
 
 const nightSky = Color(0xFF070A1C);
 
+/// Où se place la lune du ciel du soir.
+enum BackdropMoon {
+  /// En haut à droite (carte du rendez-vous).
+  corner,
+
+  /// À droite du nom de l'étape, sous les pastilles : jamais sous le titre.
+  session,
+
+  /// Pas de lune (l'écran en montre déjà une).
+  none,
+}
+
 /// Fond d'un rendez-vous : l'aube au matin, un ciel étoilé le soir.
 class DevotionBackdrop extends StatelessWidget {
-  const DevotionBackdrop({super.key, required this.slot});
+  const DevotionBackdrop({super.key, required this.slot, this.moon = BackdropMoon.corner});
 
   final DevotionSlot slot;
+  final BackdropMoon moon;
 
   @override
   Widget build(BuildContext context) {
-    if (slot == DevotionSlot.evening) return const CustomPaint(painter: _NightSky());
+    if (slot == DevotionSlot.evening) return CustomPaint(painter: _NightSky(moon));
     return Stack(
       children: [
         const Positioned(left: 0, right: 0, top: 0, height: 320, child: DawnIllustration(DawnArt.panorama)),
@@ -42,7 +55,9 @@ class DevotionBackdrop extends StatelessWidget {
 }
 
 class _NightSky extends CustomPainter {
-  const _NightSky();
+  const _NightSky(this.moonAt);
+
+  final BackdropMoon moonAt;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -57,17 +72,12 @@ class _NightSky extends CustomPainter {
           stops: [0, 0.5, 1],
         ).createShader(rect),
     );
-    // Halo de lune en haut à droite.
-    final moon = Offset(size.width * 0.8, size.height * 0.09);
-    canvas.drawCircle(
-      moon,
-      size.width * 0.45,
-      Paint()
-        ..shader = RadialGradient(colors: [const Color(0xFFBFC8FF).withValues(alpha: 0.13), const Color(0x00141A3D)])
-            .createShader(Rect.fromCircle(center: moon, radius: size.width * 0.45)),
-    );
-    canvas.drawCircle(moon, 16, Paint()..color = const Color(0xFFF3EFE6).withValues(alpha: 0.85));
-    canvas.drawCircle(moon.translate(7, -4), 14, Paint()..color = const Color(0xFF141A3D));
+    final moon = switch (moonAt) {
+      BackdropMoon.corner => Offset(size.width * 0.8, size.height * 0.09),
+      BackdropMoon.session => Offset(size.width - 44, 186),
+      BackdropMoon.none => null,
+    };
+    if (moon != null) _paintMoon(canvas, size, moon);
     // Étoiles, toujours aux mêmes places.
     final rnd = Random(4);
     final star = Paint();
@@ -78,8 +88,20 @@ class _NightSky extends CustomPainter {
     }
   }
 
+  void _paintMoon(Canvas canvas, Size size, Offset moon) {
+    canvas.drawCircle(
+      moon,
+      size.width * 0.45,
+      Paint()
+        ..shader = RadialGradient(colors: [const Color(0xFFBFC8FF).withValues(alpha: 0.13), const Color(0x00141A3D)])
+            .createShader(Rect.fromCircle(center: moon, radius: size.width * 0.45)),
+    );
+    canvas.drawCircle(moon, 13, Paint()..color = const Color(0xFFF3EFE6).withValues(alpha: 0.85));
+    canvas.drawCircle(moon.translate(6, -3), 11.5, Paint()..color = const Color(0xFF141A3D));
+  }
+
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _NightSky oldDelegate) => oldDelegate.moonAt != moonAt;
 }
 
 /// Lumière dorée qui respire.

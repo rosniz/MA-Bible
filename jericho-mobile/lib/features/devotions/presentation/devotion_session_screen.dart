@@ -389,7 +389,9 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
       backgroundColor: night ? const Color(0xFF070A1C) : JColors.background,
       body: Stack(
         children: [
-          Positioned.fill(child: DevotionBackdrop(slot: widget.slot)),
+          Positioned.fill(
+            child: DevotionBackdrop(slot: widget.slot, moon: _finished ? BackdropMoon.none : BackdropMoon.session),
+          ),
           SafeArea(
             child: _finished
                 ? _Finished(slot: widget.slot, devotion: _devotion, onClose: () => context.pop())
