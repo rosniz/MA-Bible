@@ -146,6 +146,16 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
   /// Volume baissé pendant que la voix parle.
   bool _ducked = false;
 
+  /// Changement de morceau en cours : le lecteur Android ne supporte pas qu'on
+  /// règle le volume pendant qu'il recharge un fichier (il passe en erreur).
+  bool _loading = false;
+
+  /// Les changements de morceau s'enchaînent un par un.
+  Future<void> _queue = Future.value();
+
+  /// Numéro de la dernière demande : une demande dépassée n'est pas exécutée.
+  int _request = 0;
+
   @override
   WorshipMusicState build() {
     final volume = double.tryParse(ref.read(userStoreProvider).getSetting(_volumeKey) ?? '') ?? 0.6;
@@ -193,30 +203,44 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
   }
 
   /// Joue un instrumental (ne recommence pas s'il joue déjà).
-  Future<void> playTrack(WorshipTrack track) async {
-    if (state.playing && state.track == track) return;
-    final player = await _ensure();
-    await player.setVolume(0);
-    await player.play(AssetSource('audio/${track.file}.mp3'));
-    _set(track: track, playing: true);
-    _fadeTo(_gain);
-  }
+  Future<void> playTrack(WorshipTrack track) => _switch(
+    () => state.playing && state.track == track,
+    AssetSource('audio/${track.file}.mp3'),
+    () => _set(track: track, playing: true),
+  );
 
   /// Joue le chant choisi par la personne (fichier copié dans l'application).
-  Future<void> playFile(String path) async {
-    if (state.playing && state.file == path) return;
-    final player = await _ensure();
-    await player.setVolume(0);
-    await player.play(DeviceFileSource(path));
-    _set(file: path, playing: true);
-    _fadeTo(_gain);
+  Future<void> playFile(String path) =>
+      _switch(() => state.playing && state.file == path, DeviceFileSource(path), () => _set(file: path, playing: true));
+
+  Future<void> _switch(bool Function() already, Source source, void Function() done) {
+    final request = ++_request;
+    return _queue = _queue.then((_) async {
+      if (request != _request || already()) return;
+      final player = await _ensure();
+      _fade?.cancel();
+      _loading = true;
+      try {
+        await player.setVolume(0);
+        await player.play(source);
+      } catch (_) {
+        return;
+      } finally {
+        _loading = false;
+      }
+      done();
+      _fadeTo(_gain);
+    });
   }
 
-  Future<void> stop() async {
+  Future<void> stop() {
     _sleep?.cancel();
     _set(playing: false, clearSleep: true);
-    final player = _player;
-    if (player != null) _fadeTo(0, then: player.stop);
+    final request = ++_request;
+    return _queue = _queue.then((_) {
+      final player = _player;
+      if (player != null && request == _request) _fadeTo(0, then: player.stop);
+    });
   }
 
   /// Écran quitté : la musique se tait, sauf si la minuterie sommeil est réglée.
@@ -225,24 +249,32 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
     if (state.sleepAt == null) stop();
   }
 
-  Future<void> pause() async {
-    _fade?.cancel();
-    await _player?.pause();
+  Future<void> pause() {
     _set(playing: false);
+    final request = ++_request;
+    return _queue = _queue.then((_) async {
+      if (request != _request) return;
+      _fade?.cancel();
+      await _player?.pause();
+    });
   }
 
-  Future<void> resume() async {
-    if (state.track == null && state.file == null) return;
-    await _player?.resume();
+  Future<void> resume() {
+    if (state.track == null && state.file == null) return Future.value();
     _set(playing: true);
-    _fadeTo(_gain);
+    final request = ++_request;
+    return _queue = _queue.then((_) async {
+      if (request != _request) return;
+      await _player?.resume();
+      _fadeTo(_gain);
+    });
   }
 
   void setVolume(double volume) {
     _set(volume: volume);
     ref.read(userStoreProvider).setSetting(_volumeKey, volume.toStringAsFixed(2));
     _fade?.cancel();
-    _player?.setVolume(_gain);
+    if (!_loading) _player?.setVolume(_gain);
   }
 
   /// Baisse la musique pendant que la voix lit, puis la remonte.
@@ -272,7 +304,7 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
   void _fadeTo(double target, {int steps = 15, Future<void> Function()? then}) {
     _fade?.cancel();
     final player = _player;
-    if (player == null) return;
+    if (player == null || _loading) return;
     final from = player.volume;
     var step = 0;
     _fade = Timer.periodic(const Duration(milliseconds: 100), (t) {

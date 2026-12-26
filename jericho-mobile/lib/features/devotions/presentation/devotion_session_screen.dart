@@ -96,6 +96,14 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
   bool _finished = false;
   Timer? _tick;
 
+  /// La voix ne repart qu'une fois la pause précédente faite : sinon le lecteur
+  /// reçoit la pause après la reprise et reste muet.
+  Future<void> _voicePause = Future.value();
+
+  /// Numéro de la lecture en cours ; [_voiceLive] : position fiable (saut terminé).
+  int _voiceRun = 0;
+  bool _voiceLive = false;
+
   StepPlan get _step => _plan[_index];
 
   @override
@@ -105,7 +113,7 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
       ..add(_voice.positionStream.listen(_onPosition))
       ..add(
         _voice.playerStateStream.listen((s) {
-          if (s.processingState == ProcessingState.completed && _phase == _Phase.voice) _voiceEnded();
+          if (s.processingState == ProcessingState.completed && _phase == _Phase.voice && _voiceLive) _voiceEnded();
         }),
       );
     _load();
@@ -169,9 +177,15 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
 
   // ── Déroulé ───────────────────────────────────────────────────────────────
 
+  void _pauseVoice() {
+    _voiceRun++;
+    _voiceLive = false;
+    _voicePause = _voice.pause();
+  }
+
   void _enter(int index) {
     _tick?.cancel();
-    _voice.pause();
+    _pauseVoice();
     setState(() {
       _index = index;
       _paused = false;
@@ -225,8 +239,16 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
     if (i < 0) return _afterVoice();
     setState(() => _phase = _Phase.voice);
     _music.duck(true);
-    _voice.seek(rec.parts[i].start);
-    _voice.play();
+    final run = ++_voiceRun;
+    final start = rec.parts[i].start;
+    bool current() => mounted && run == _voiceRun && _phase == _Phase.voice;
+    _voicePause.then((_) async {
+      if (!current()) return;
+      await _voice.seek(start);
+      if (!current()) return;
+      _voiceLive = true;
+      if (!_paused) _voice.play();
+    });
   }
 
   Duration? _partEnd() {
@@ -238,7 +260,7 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
 
   void _onPosition(Duration p) {
     if (!mounted) return;
-    if (_phase != _Phase.voice) return;
+    if (_phase != _Phase.voice || !_voiceLive) return;
     final end = _partEnd();
     if (end != null && p >= end - const Duration(milliseconds: 150)) {
       _voiceEnded();
@@ -262,7 +284,7 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
   }
 
   void _voiceEnded() {
-    _voice.pause();
+    _pauseVoice();
     _music.duck(false);
     _afterVoice();
   }
@@ -305,17 +327,17 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
   void _togglePause() {
     setState(() => _paused = !_paused);
     if (_paused) {
-      if (_phase == _Phase.voice) _voice.pause();
+      if (_phase == _Phase.voice) _voicePause = _voice.pause();
       _music.pause();
     } else {
-      if (_phase == _Phase.voice) _voice.play();
+      if (_phase == _Phase.voice && _voiceLive) _voicePause.then((_) => _voice.play());
       _music.resume();
     }
   }
 
   void _finish() {
     _tick?.cancel();
-    _voice.pause();
+    _pauseVoice();
     ref.read(devotionHistoryProvider.notifier).markDone(_day, widget.slot);
     HapticFeedback.mediumImpact();
     if (ref.read(worshipMusicProvider).sleepAt == null) _music.stop();
