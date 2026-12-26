@@ -1,13 +1,11 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
 import '../../core/storage/user_store_provider.dart';
 import '../reminders/reminder_plan.dart';
 import 'devotion_models.dart';
+import 'my_songs.dart';
 
 // ── Durée ───────────────────────────────────────────────────────────────────
 
@@ -30,8 +28,10 @@ class DevotionLengthSetting extends Notifier<DevotionLength> {
 
 enum WorshipSourceKind { jericho, file, link }
 
-/// Musique du premier temps du rendez-vous : celle de Jéricho, un fichier du
-/// téléphone (copié dans l'application) ou un lien (YouTube, Spotify…) ouvert à part.
+/// Musique du premier temps du rendez-vous : celle de Jéricho, les chants du
+/// téléphone ([mySongsProvider], un par jour) ou un lien (YouTube, Spotify…) ouvert à part.
+/// [WorshipSourceKind.file] : « Mes chants » ; `file` et `fileName` ne servent plus qu'à
+/// reprendre le chant unique des premières versions.
 typedef WorshipSource = ({WorshipSourceKind kind, String? file, String? fileName, String? link});
 
 final worshipSourceProvider = NotifierProvider<WorshipSourceSetting, WorshipSource>(WorshipSourceSetting.new);
@@ -46,9 +46,7 @@ class WorshipSourceSetting extends Notifier<WorshipSource> {
     try {
       final j = jsonDecode(raw) as Map<String, dynamic>;
       final kind = WorshipSourceKind.values.asNameMap()[j['kind']] ?? WorshipSourceKind.jericho;
-      final file = j['file'] as String?;
-      if (kind == WorshipSourceKind.file && (file == null || !File(file).existsSync())) return _jericho;
-      return (kind: kind, file: file, fileName: j['fileName'] as String?, link: j['link'] as String?);
+      return (kind: kind, file: j['file'] as String?, fileName: j['fileName'] as String?, link: j['link'] as String?);
     } on FormatException {
       return _jericho;
     }
@@ -66,16 +64,9 @@ class WorshipSourceSetting extends Notifier<WorshipSource> {
   void useJericho() =>
       _save((kind: WorshipSourceKind.jericho, file: state.file, fileName: state.fileName, link: state.link));
 
-  /// Copie le fichier choisi dans l'application, pour qu'il reste lisible.
-  Future<void> useFile(String path, String name) async {
-    final dir = Directory(p.join((await getApplicationSupportDirectory()).path, 'worship'));
-    await dir.create(recursive: true);
-    await for (final old in dir.list()) {
-      if (old is File) await old.delete();
-    }
-    final copy = await File(path).copy(p.join(dir.path, 'mon_chant${p.extension(path)}'));
-    _save((kind: WorshipSourceKind.file, file: copy.path, fileName: name, link: state.link));
-  }
+  /// Les chants du téléphone (voir [mySongsProvider]).
+  void useMySongs() =>
+      _save((kind: WorshipSourceKind.file, file: state.file, fileName: state.fileName, link: state.link));
 
   void useLink(String link) =>
       _save((kind: WorshipSourceKind.link, file: state.file, fileName: state.fileName, link: link.trim()));

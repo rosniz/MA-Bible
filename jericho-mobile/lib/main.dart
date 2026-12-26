@@ -7,6 +7,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/audio/audio_cache.dart';
 import 'core/language.dart';
 import 'core/router.dart';
 import 'core/storage/user_store.dart';
@@ -25,21 +26,21 @@ Future<void> main() async {
   // Prière les yeux fermés : lecture en arrière-plan et sur l'écran verrouillé.
   await JustAudioBackground.init(
     androidNotificationChannelId: 'com.visiontech.jericho.prayer',
-    androidNotificationChannelName:
-        PlatformDispatcher.instance.locale.languageCode == 'en' ? 'Prayer' : 'Prière',
+    androidNotificationChannelName: PlatformDispatcher.instance.locale.languageCode == 'en' ? 'Prayer' : 'Prière',
     androidNotificationOngoing: true,
   );
   final store = await UserStore.open();
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.light,
-    systemNavigationBarColor: JColors.navBar,
-    systemNavigationBarIconBrightness: Brightness.light,
-  ));
-  runApp(ProviderScope(
-    overrides: [userStoreProvider.overrideWithValue(store)],
-    child: const JerichoApp(),
-  ));
+  // Sans attendre : le ménage du cache des sons ne retarde pas le démarrage.
+  setUpAudioCache();
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarColor: JColors.navBar,
+      systemNavigationBarIconBrightness: Brightness.light,
+    ),
+  );
+  runApp(ProviderScope(overrides: [userStoreProvider.overrideWithValue(store)], child: const JerichoApp()));
 }
 
 class JerichoApp extends ConsumerWidget {

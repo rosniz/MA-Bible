@@ -1,4 +1,3 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +11,8 @@ import '../../reminders/reminder_plan.dart';
 import '../../reminders/reminders.dart';
 import '../devotion_models.dart';
 import '../devotion_settings.dart';
+import '../my_songs.dart';
+import 'my_songs_screen.dart';
 import 'worship_widgets.dart';
 
 /// « Mes rendez-vous avec Dieu » : le matin, le soir, la louange, le calendrier et les réglages.
@@ -84,7 +85,7 @@ class DevotionsScreen extends ConsumerWidget {
             title: l10n.worshipMusic,
             subtitle: switch (source.kind) {
               WorshipSourceKind.jericho => l10n.worshipMusicJericho,
-              WorshipSourceKind.file => source.fileName ?? l10n.myWorshipFile,
+              WorshipSourceKind.file => '${l10n.mySongs} · ${l10n.mySongsCount(ref.watch(mySongsProvider).length)}',
               WorshipSourceKind.link => source.link ?? l10n.myWorshipLink,
             },
             onTap: () => _pickMusic(context, ref),
@@ -131,8 +132,10 @@ class DevotionsScreen extends ConsumerWidget {
       case WorshipSourceKind.jericho:
         setting.useJericho();
       case WorshipSourceKind.file:
-        final file = await FilePicker.pickFile(type: FileType.audio);
-        if (file?.path != null) await setting.useFile(file!.path!, file.name);
+        setting.useMySongs();
+        // Liste vide : on propose tout de suite de choisir des chants.
+        if (ref.read(mySongsProvider).isEmpty) await pickMySongs(context, ref);
+        if (context.mounted) await context.push('/my-songs');
       case WorshipSourceKind.link:
         final link = await _askLink(context, current.link);
         if (link != null && link.isNotEmpty) setting.useLink(link);

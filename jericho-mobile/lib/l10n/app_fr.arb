@@ -984,7 +984,7 @@
   "worshipMusic": "Musique de louange",
   "worshipMusicBody": "La musique du premier temps du rendez-vous.",
   "worshipMusicJericho": "Les instrumentaux de Jéricho",
-  "worshipMusicFile": "Un chant de mon téléphone",
+  "worshipMusicFile": "Mes chants du téléphone",
   "worshipMusicLink": "Un lien (YouTube, Spotify…)",
   "myWorshipFile": "Mon chant",
   "myWorshipLink": "Mon lien de louange",
@@ -996,5 +996,45 @@
   "devotionReminderMorningBody": "Il est temps de prendre quelques minutes avec Dieu. Viens lui confier ta journée.",
   "devotionReminderEveningBody": "Avant de dormir, dépose ta journée entre ses mains.",
   "devotionLengthHint": "Court : environ 7 minutes. Complet : environ 15 minutes.",
-  "worshipShort": "Louange"
+  "worshipShort": "Louange",
+  "mySongs": "Mes chants",
+  "mySongsIntro": "Les chants de louange de ton téléphone, copiés dans Jéricho : ils se lisent même hors ligne, et le fichier d'origine ne change pas.",
+  "mySongsEmpty": "Aucun chant pour l'instant. Ajoute tes chants de louange préférés depuis ton téléphone.",
+  "mySongsAdd": "Ajouter des chants",
+  "mySongsAdding": "Copie des chants…",
+  "mySongsAdded": "{count, plural, =0{Ces chants sont déjà dans ta liste} =1{1 chant ajouté} other{{count} chants ajoutés}}",
+  "@mySongsAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mySongsCount": "{count, plural, =0{Aucun chant} =1{1 chant} other{{count} chants}}",
+  "@mySongsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mySongsForDevotions": "Pour la louange de mes rendez-vous",
+  "mySongsForDevotionsHint": "Un chant différent chaque jour, le matin et le soir.",
+  "mySongsManage": "Gérer",
+  "mySongsPlayAll": "Tout écouter",
+  "mySongsReorderHint": "Maintiens un chant puis fais-le glisser pour changer l'ordre.",
+  "mySongRename": "Renommer",
+  "mySongRemove": "Retirer de la liste",
+  "mySongRemoveTitle": "Retirer « {title} » ?",
+  "@mySongRemoveTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "mySongRemoveBody": "Le chant est retiré de Jéricho. Le fichier de ton téléphone ne change pas.",
+  "mySongsNoneForDevotion": "Ta liste de chants est vide : la musique de Jéricho t'accompagne.",
+  "otherSong": "Autre chant",
+  "nextSong": "Chant suivant"
 }

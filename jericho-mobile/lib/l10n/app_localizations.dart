@@ -3751,7 +3751,7 @@ abstract class L10n {
   /// No description provided for @worshipMusicFile.
   ///
   /// In fr, this message translates to:
-  /// **'Un chant de mon téléphone'**
+  /// **'Mes chants du téléphone'**
   String get worshipMusicFile;
 
   /// No description provided for @worshipMusicLink.
@@ -3825,6 +3825,120 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Louange'**
   String get worshipShort;
+
+  /// No description provided for @mySongs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes chants'**
+  String get mySongs;
+
+  /// No description provided for @mySongsIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les chants de louange de ton téléphone, copiés dans Jéricho : ils se lisent même hors ligne, et le fichier d\'origine ne change pas.'**
+  String get mySongsIntro;
+
+  /// No description provided for @mySongsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun chant pour l\'instant. Ajoute tes chants de louange préférés depuis ton téléphone.'**
+  String get mySongsEmpty;
+
+  /// No description provided for @mySongsAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter des chants'**
+  String get mySongsAdd;
+
+  /// No description provided for @mySongsAdding.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copie des chants…'**
+  String get mySongsAdding;
+
+  /// No description provided for @mySongsAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Ces chants sont déjà dans ta liste} =1{1 chant ajouté} other{{count} chants ajoutés}}'**
+  String mySongsAdded(int count);
+
+  /// No description provided for @mySongsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun chant} =1{1 chant} other{{count} chants}}'**
+  String mySongsCount(int count);
+
+  /// No description provided for @mySongsForDevotions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour la louange de mes rendez-vous'**
+  String get mySongsForDevotions;
+
+  /// No description provided for @mySongsForDevotionsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un chant différent chaque jour, le matin et le soir.'**
+  String get mySongsForDevotionsHint;
+
+  /// No description provided for @mySongsManage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer'**
+  String get mySongsManage;
+
+  /// No description provided for @mySongsPlayAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout écouter'**
+  String get mySongsPlayAll;
+
+  /// No description provided for @mySongsReorderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maintiens un chant puis fais-le glisser pour changer l\'ordre.'**
+  String get mySongsReorderHint;
+
+  /// No description provided for @mySongRename.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renommer'**
+  String get mySongRename;
+
+  /// No description provided for @mySongRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer de la liste'**
+  String get mySongRemove;
+
+  /// No description provided for @mySongRemoveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer « {title} » ?'**
+  String mySongRemoveTitle(String title);
+
+  /// No description provided for @mySongRemoveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le chant est retiré de Jéricho. Le fichier de ton téléphone ne change pas.'**
+  String get mySongRemoveBody;
+
+  /// No description provided for @mySongsNoneForDevotion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta liste de chants est vide : la musique de Jéricho t\'accompagne.'**
+  String get mySongsNoneForDevotion;
+
+  /// No description provided for @otherSong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre chant'**
+  String get otherSong;
+
+  /// No description provided for @nextSong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chant suivant'**
+  String get nextSong;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

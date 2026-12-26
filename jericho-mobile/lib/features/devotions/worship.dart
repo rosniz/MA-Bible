@@ -156,12 +156,17 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
   /// Numéro de la dernière demande : une demande dépassée n'est pas exécutée.
   int _request = 0;
 
+  /// Chants de la personne joués à la suite (page Louange) ; vide : un morceau en boucle.
+  List<String> _playlist = const [];
+  StreamSubscription<void>? _completed;
+
   @override
   WorshipMusicState build() {
     final volume = double.tryParse(ref.read(userStoreProvider).getSetting(_volumeKey) ?? '') ?? 0.6;
     ref.onDispose(() {
       _fade?.cancel();
       _sleep?.cancel();
+      _completed?.cancel();
       _player?.dispose();
     });
     return (track: null, file: null, playing: false, volume: volume, sleepAt: null);
@@ -182,6 +187,10 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
       ),
     );
     await player.setReleaseMode(ReleaseMode.loop);
+    // Fin d'un chant de la liste : le suivant.
+    _completed = player.onPlayerComplete.listen((_) {
+      if (_playlist.length > 1 && state.playing) next();
+    });
     return _player = player;
   }
 
@@ -204,23 +213,68 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
 
   /// Joue un instrumental (ne recommence pas s'il joue déjà).
   Future<void> playTrack(WorshipTrack track) => _switch(
-    () => state.playing && state.track == track,
+    () => state.playing && state.track == track && _playlist.isEmpty,
     AssetSource('audio/${track.file}.mp3'),
     () => _set(track: track, playing: true),
   );
 
-  /// Joue le chant choisi par la personne (fichier copié dans l'application).
-  Future<void> playFile(String path) =>
-      _switch(() => state.playing && state.file == path, DeviceFileSource(path), () => _set(file: path, playing: true));
+  /// Joue en boucle un chant de la personne (fichier copié dans l'application).
+  Future<void> playFile(String path) => _switch(
+    () => state.playing && state.file == path && _playlist.isEmpty,
+    DeviceFileSource(path),
+    () => _set(file: path, playing: true),
+  );
 
-  Future<void> _switch(bool Function() already, Source source, void Function() done) {
+  /// Joue les chants de la personne à la suite, à partir de [index], puis recommence.
+  Future<void> playList(List<String> paths, int index) {
+    if (paths.isEmpty) return Future.value();
+    final path = paths[index % paths.length];
+    return _switch(
+      () => state.playing && state.file == path && _playlist.isNotEmpty,
+      DeviceFileSource(path),
+      () => _set(file: path, playing: true),
+      playlist: paths,
+    );
+  }
+
+  /// Les chants joués à la suite (vide si un seul morceau tourne en boucle).
+  List<String> get playlist => _playlist;
+
+  /// Chant suivant de la liste.
+  Future<void> next() {
+    final list = _playlist;
+    if (list.isEmpty) return Future.value();
+    return playList(list, list.indexOf(state.file ?? '') + 1);
+  }
+
+  /// Temps restant du morceau en cours (null s'il est inconnu).
+  Future<Duration?> remaining() async {
+    final player = _player;
+    if (player == null) return null;
+    final total = await player.getDuration();
+    final at = await player.getCurrentPosition() ?? Duration.zero;
+    return total == null || total <= Duration.zero ? null : total - at;
+  }
+
+  Future<void> _switch(
+    bool Function() already,
+    Source source,
+    void Function() done, {
+    List<String> playlist = const [],
+  }) {
     final request = ++_request;
     return _queue = _queue.then((_) async {
-      if (request != _request || already()) return;
+      if (request != _request) return;
+      if (already()) {
+        _playlist = playlist;
+        return;
+      }
       final player = await _ensure();
       _fade?.cancel();
       _loading = true;
       try {
+        _playlist = playlist;
+        await player.setReleaseMode(playlist.length < 2 ? ReleaseMode.loop : ReleaseMode.stop);
         await player.setVolume(0);
         await player.play(source);
       } catch (_) {
@@ -236,6 +290,7 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
   Future<void> stop() {
     _sleep?.cancel();
     _set(playing: false, clearSleep: true);
+    _playlist = const [];
     final request = ++_request;
     return _queue = _queue.then((_) {
       final player = _player;

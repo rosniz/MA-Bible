@@ -15,6 +15,7 @@ import '../../prayer/prayer_audio.dart';
 import '../devotion_models.dart';
 import '../devotion_repository.dart';
 import '../devotion_settings.dart';
+import '../my_songs.dart';
 import '../worship.dart';
 import 'worship_widgets.dart';
 
@@ -103,6 +104,9 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
   /// Numéro de la lecture en cours ; [_voiceLive] : position fiable (saut terminé).
   int _voiceRun = 0;
   bool _voiceLive = false;
+
+  /// « Autre chant » : décalage dans la liste des chants de la personne.
+  int _mineShift = 0;
 
   StepPlan get _step => _plan[_index];
 
@@ -205,8 +209,9 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
 
   void _playMusic() {
     final source = ref.read(worshipSourceProvider);
-    if (_step.isSong && source.kind == WorshipSourceKind.file && source.file != null) {
-      _music.playFile(source.file!);
+    final mine = _mySong();
+    if (_step.isSong && source.kind == WorshipSourceKind.file && mine != null) {
+      _music.playFile(mine.path).then((_) => _fitLeadToSong());
     } else if (_step.isSong && source.kind == WorshipSourceKind.link) {
       _music.stop(); // le chant de la personne s'écoute dans son application
     } else if (_step.isSong) {
@@ -215,6 +220,21 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
     } else {
       _music.playTrack(_step.music);
     }
+  }
+
+  MySong? _mySong() => mySongOfTheDay(ref.read(mySongsProvider), widget.slot, _day, shift: _mineShift);
+
+  /// Avec le chant de la personne, le temps de louange dure le chant.
+  Future<void> _fitLeadToSong() async {
+    final index = _index;
+    final left = await _music.remaining();
+    if (!mounted || left == null || _index != index || _phase != _Phase.lead) return;
+    setState(() => _remaining = left.inSeconds.clamp(30, 900));
+  }
+
+  void _otherSong() {
+    setState(() => _mineShift++);
+    _playMusic();
   }
 
   WorshipSong? _song() {
@@ -562,6 +582,8 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
   Widget _songView(L10n l10n, Widget title) {
     final source = ref.watch(worshipSourceProvider);
     final song = ref.watch(worshipSongsProvider).value == null ? null : _song();
+    ref.watch(mySongsProvider);
+    final mine = source.kind == WorshipSourceKind.file ? _mySong() : null;
     final own = _step.isSong && source.kind != WorshipSourceKind.jericho;
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
@@ -584,9 +606,26 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
               label: Text(l10n.openMySong),
             ),
           )
+        else if (own && mine != null)
+          _OwnMusicCard(
+            icon: Icons.library_music_rounded,
+            title: l10n.mySongs,
+            subtitle: mine.title,
+            action: ref.read(mySongsProvider).length > 1 && _phase == _Phase.lead
+                ? OutlinedButton.icon(
+                    onPressed: _otherSong,
+                    icon: const Icon(Icons.shuffle_rounded),
+                    label: Text(l10n.otherSong),
+                  )
+                : null,
+          )
         else if (own && source.kind == WorshipSourceKind.file)
-          _OwnMusicCard(icon: Icons.library_music_rounded, title: l10n.myWorshipFile, subtitle: source.fileName ?? ''),
-        if (song != null) ...[if (own) const SizedBox(height: 16), SongLyrics(song: song)],
+          Text(l10n.mySongsNoneForDevotion, style: inter(13, color: JColors.textMuted)),
+        // Avec son propre chant, on garde seulement le psaume à prier (pas d'autres paroles).
+        if (song != null && (mine == null || song.isPsalm)) ...[
+          if (own) const SizedBox(height: 16),
+          SongLyrics(song: song),
+        ],
         const SizedBox(height: 20),
         if (_phase == _Phase.lead)
           Text(

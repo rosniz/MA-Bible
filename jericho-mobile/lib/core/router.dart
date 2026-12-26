@@ -12,6 +12,7 @@ import '../features/combats/presentation/new_combat_screen.dart';
 import '../features/devotions/devotion_models.dart';
 import '../features/devotions/presentation/devotion_session_screen.dart';
 import '../features/devotions/presentation/devotions_screen.dart';
+import '../features/devotions/presentation/my_songs_screen.dart';
 import '../features/devotions/presentation/worship_screen.dart';
 import '../features/kids/kids_data.dart';
 import '../features/kids/presentation/kids_badges_screen.dart';
@@ -116,6 +117,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(path: '/my-songs', builder: (_, _) => const MySongsScreen()),
       GoRoute(
         path: '/kids/story/:id',
         builder: (_, state) => KidsStoryScreen(storyId: state.pathParameters['id']!),

@@ -2098,7 +2098,7 @@ class L10nFr extends L10n {
   String get worshipMusicJericho => 'Les instrumentaux de Jéricho';
 
   @override
-  String get worshipMusicFile => 'Un chant de mon téléphone';
+  String get worshipMusicFile => 'Mes chants du téléphone';
 
   @override
   String get worshipMusicLink => 'Un lien (YouTube, Spotify…)';
@@ -2139,4 +2139,87 @@ class L10nFr extends L10n {
 
   @override
   String get worshipShort => 'Louange';
+
+  @override
+  String get mySongs => 'Mes chants';
+
+  @override
+  String get mySongsIntro =>
+      'Les chants de louange de ton téléphone, copiés dans Jéricho : ils se lisent même hors ligne, et le fichier d\'origine ne change pas.';
+
+  @override
+  String get mySongsEmpty =>
+      'Aucun chant pour l\'instant. Ajoute tes chants de louange préférés depuis ton téléphone.';
+
+  @override
+  String get mySongsAdd => 'Ajouter des chants';
+
+  @override
+  String get mySongsAdding => 'Copie des chants…';
+
+  @override
+  String mySongsAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chants ajoutés',
+      one: '1 chant ajouté',
+      zero: 'Ces chants sont déjà dans ta liste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mySongsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chants',
+      one: '1 chant',
+      zero: 'Aucun chant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mySongsForDevotions => 'Pour la louange de mes rendez-vous';
+
+  @override
+  String get mySongsForDevotionsHint =>
+      'Un chant différent chaque jour, le matin et le soir.';
+
+  @override
+  String get mySongsManage => 'Gérer';
+
+  @override
+  String get mySongsPlayAll => 'Tout écouter';
+
+  @override
+  String get mySongsReorderHint =>
+      'Maintiens un chant puis fais-le glisser pour changer l\'ordre.';
+
+  @override
+  String get mySongRename => 'Renommer';
+
+  @override
+  String get mySongRemove => 'Retirer de la liste';
+
+  @override
+  String mySongRemoveTitle(String title) {
+    return 'Retirer « $title » ?';
+  }
+
+  @override
+  String get mySongRemoveBody =>
+      'Le chant est retiré de Jéricho. Le fichier de ton téléphone ne change pas.';
+
+  @override
+  String get mySongsNoneForDevotion =>
+      'Ta liste de chants est vide : la musique de Jéricho t\'accompagne.';
+
+  @override
+  String get otherSong => 'Autre chant';
+
+  @override
+  String get nextSong => 'Chant suivant';
 }
