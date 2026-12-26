@@ -119,7 +119,8 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
         _voice.playerStateStream.listen((s) {
           if (s.processingState == ProcessingState.completed && _phase == _Phase.voice && _voiceLive) _voiceEnded();
         }),
-      );
+      )
+      ..add(_music.finished.listen(_onSongFinished));
     _load();
     WidgetsBinding.instance.addPostFrameCallback((_) => _enter(0));
   }
@@ -199,6 +200,10 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
     if (_step.step == DevotionStep.rest) {
       _music.duck(false);
       setState(() => _phase = _Phase.rest);
+    } else if (_ownSong() != null) {
+      // Son propre chant : juste la musique, puis l'étape suivante à la fin du chant.
+      _music.duck(false);
+      _countdown(_Phase.lead, _step.lead, _next);
     } else if (_step.lead > 0) {
       _music.duck(false);
       _countdown(_Phase.lead, _step.lead, _startVoice);
@@ -209,9 +214,9 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
 
   void _playMusic() {
     final source = ref.read(worshipSourceProvider);
-    final mine = _mySong();
-    if (_step.isSong && source.kind == WorshipSourceKind.file && mine != null) {
-      _music.playFile(mine.path).then((_) => _fitLeadToSong());
+    final mine = _ownSong();
+    if (mine != null) {
+      _music.playFile(mine.path, once: true).then((_) => _fitLeadToSong());
     } else if (_step.isSong && source.kind == WorshipSourceKind.link) {
       _music.stop(); // le chant de la personne s'écoute dans son application
     } else if (_step.isSong) {
@@ -224,12 +229,26 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
 
   MySong? _mySong() => mySongOfTheDay(ref.read(mySongsProvider), widget.slot, _day, shift: _mineShift);
 
-  /// Avec le chant de la personne, le temps de louange dure le chant.
+  /// Le chant du téléphone de cette étape (null si l'étape n'en joue pas).
+  MySong? _ownSong() {
+    if (!_step.isSong || ref.read(worshipSourceProvider).kind != WorshipSourceKind.file) return null;
+    return _mySong();
+  }
+
+  /// Avec le chant de la personne, le temps de louange dure le chant ; le compte à
+  /// rebours n'est qu'un filet de sécurité si la fin du chant n'arrive pas.
   Future<void> _fitLeadToSong() async {
     final index = _index;
     final left = await _music.remaining();
     if (!mounted || left == null || _index != index || _phase != _Phase.lead) return;
-    setState(() => _remaining = left.inSeconds.clamp(30, 900));
+    setState(() => _remaining = left.inSeconds.clamp(5, 1800) + 3);
+  }
+
+  /// Fin du chant du téléphone : on passe à l'étape suivante.
+  void _onSongFinished(String path) {
+    if (!mounted || _phase != _Phase.lead || _ownSong()?.path != path) return;
+    _tick?.cancel();
+    _next();
   }
 
   void _otherSong() {
@@ -589,11 +608,14 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
       padding: const EdgeInsets.fromLTRB(24, 12, 24, 32),
       children: [
         title,
-        const SizedBox(height: 6),
-        Text(
-          widget.slot == DevotionSlot.morning ? l10n.praiseIntro : l10n.eveningAdorationIntro,
-          style: inter(14, color: JColors.textMuted, height: 1.45),
-        ),
+        // Avec son propre chant : juste la musique, sans les textes de Jéricho.
+        if (mine == null) ...[
+          const SizedBox(height: 6),
+          Text(
+            widget.slot == DevotionSlot.morning ? l10n.praiseIntro : l10n.eveningAdorationIntro,
+            style: inter(14, color: JColors.textMuted, height: 1.45),
+          ),
+        ],
         const SizedBox(height: 16),
         if (own && source.kind == WorshipSourceKind.link && source.link != null)
           _OwnMusicCard(
@@ -621,11 +643,7 @@ class _DevotionSessionScreenState extends ConsumerState<DevotionSessionScreen> w
           )
         else if (own && source.kind == WorshipSourceKind.file)
           Text(l10n.mySongsNoneForDevotion, style: inter(13, color: JColors.textMuted)),
-        // Avec son propre chant, on garde seulement le psaume à prier (pas d'autres paroles).
-        if (song != null && (mine == null || song.isPsalm)) ...[
-          if (own) const SizedBox(height: 16),
-          SongLyrics(song: song),
-        ],
+        if (song != null && mine == null) ...[if (own) const SizedBox(height: 16), SongLyrics(song: song)],
         const SizedBox(height: 20),
         if (_phase == _Phase.lead)
           Text(

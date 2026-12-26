@@ -160,6 +160,13 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
   List<String> _playlist = const [];
   StreamSubscription<void>? _completed;
 
+  /// Chant joué une seule fois (rendez-vous) : sa fin est annoncée sur [finished].
+  bool _once = false;
+  final _finished = StreamController<String>.broadcast();
+
+  /// Chemin du chant de la personne qui vient de se terminer (lecture unique).
+  Stream<String> get finished => _finished.stream;
+
   @override
   WorshipMusicState build() {
     final volume = double.tryParse(ref.read(userStoreProvider).getSetting(_volumeKey) ?? '') ?? 0.6;
@@ -167,6 +174,7 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
       _fade?.cancel();
       _sleep?.cancel();
       _completed?.cancel();
+      _finished.close();
       _player?.dispose();
     });
     return (track: null, file: null, playing: false, volume: volume, sleepAt: null);
@@ -189,7 +197,13 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
     await player.setReleaseMode(ReleaseMode.loop);
     // Fin d'un chant de la liste : le suivant.
     _completed = player.onPlayerComplete.listen((_) {
-      if (_playlist.length > 1 && state.playing) next();
+      if (_once && state.playing) {
+        final file = state.file;
+        _set(playing: false);
+        if (file != null) _finished.add(file);
+      } else if (_playlist.length > 1 && state.playing) {
+        next();
+      }
     });
     return _player = player;
   }
@@ -218,11 +232,13 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
     () => _set(track: track, playing: true),
   );
 
-  /// Joue en boucle un chant de la personne (fichier copié dans l'application).
-  Future<void> playFile(String path) => _switch(
-    () => state.playing && state.file == path && _playlist.isEmpty,
+  /// Joue un chant de la personne (fichier copié dans l'application) : en boucle,
+  /// ou une seule fois avec [once] (sa fin passe alors par [finished]).
+  Future<void> playFile(String path, {bool once = false}) => _switch(
+    () => state.playing && state.file == path && _playlist.isEmpty && _once == once,
     DeviceFileSource(path),
     () => _set(file: path, playing: true),
+    once: once,
   );
 
   /// Joue les chants de la personne à la suite, à partir de [index], puis recommence.
@@ -261,6 +277,7 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
     Source source,
     void Function() done, {
     List<String> playlist = const [],
+    bool once = false,
   }) {
     final request = ++_request;
     return _queue = _queue.then((_) async {
@@ -274,7 +291,8 @@ class WorshipMusic extends Notifier<WorshipMusicState> {
       _loading = true;
       try {
         _playlist = playlist;
-        await player.setReleaseMode(playlist.length < 2 ? ReleaseMode.loop : ReleaseMode.stop);
+        _once = once;
+        await player.setReleaseMode(playlist.length < 2 && !once ? ReleaseMode.loop : ReleaseMode.stop);
         await player.setVolume(0);
         await player.play(source);
       } catch (_) {
