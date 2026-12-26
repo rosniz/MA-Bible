@@ -105,13 +105,17 @@ def chunks(text: str, max_words: int = CHUNK_WORDS) -> list[str]:
 
 
 def build_audio(day: CombatDay, voice: str) -> tuple[bytes, list[dict], int]:
-    parts = script(day)
+    return render_parts(script(day), voice, f'jour {day.pk}')
+
+
+def render_parts(parts: list[tuple[str, str]], voice: str, label: str = '') -> tuple[bytes, list[dict], int]:
+    """Lit les parties (clé, texte) et les assemble en un MP3, avec le début de chacune."""
     pieces = [(i, piece) for i, (_, text) in enumerate(parts) for piece in chunks(text)]
     try:
         with ThreadPoolExecutor(max_workers=12) as pool:
             pcms = list(pool.map(lambda p: synthesize(p[1], voice), pieces))
     except Exception as exc:
-        logger.warning('Voix du jour %s indisponible : %s', day.pk, exc)
+        logger.warning('Voix indisponible (%s) : %s', label, exc)
         raise VoiceUnavailable from exc
 
     # Les morceaux d'une même partie, recollés avec un court souffle entre eux.

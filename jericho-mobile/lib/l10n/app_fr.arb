@@ -875,5 +875,126 @@
         "type": "int"
       }
     }
-  }
+  },
+  "close": "Fermer",
+  "devotionsTitle": "Mes rendez-vous avec Dieu",
+  "devotionsShort": "Mes rendez-vous",
+  "devotionsSubtitle": "Commence ta journée dans sa présence, et termine-la dans sa paix : louange, Parole et prière, guidées pas à pas.",
+  "devotionMorning": "Mon rendez-vous du matin",
+  "devotionEvening": "Mon rendez-vous du soir",
+  "devotionMorningBody": "Louange, adoration, la Parole et la prière pour confier ta journée à Dieu.",
+  "devotionEveningBody": "Dépose tes fardeaux, remercie Dieu et endors-toi dans sa paix.",
+  "devotionStart": "Commencer",
+  "devotionAgain": "Refaire",
+  "devotionFinish": "Terminer",
+  "devotionLength": "Durée",
+  "devotionShort": "Court",
+  "devotionFull": "Complet",
+  "minutesAbout": "~{n} min",
+  "@minutesAbout": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "minutesShort": "{n} min",
+  "@minutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "devotionLoadError": "Le rendez-vous n'a pas pu être chargé. Vérifie ta connexion : une fois préparé, il marche hors ligne.",
+  "devotionPreparing": "La voix se prépare… La première fois de la journée, cela peut prendre une minute.",
+  "devotionNoVoice": "La voix n'est pas disponible : lis le texte à ton rythme, puis continue.",
+  "devotionCalendarTitle": "Mes rendez-vous",
+  "devotionCalendarCount": "{n} rendez-vous ces {weeks} dernières semaines",
+  "@devotionCalendarCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "morning": "Matin",
+  "evening": "Soir",
+  "morningDoneBody": "Ta journée est confiée à Dieu. Avance dans sa paix.",
+  "eveningDoneBody": "Tout est remis entre ses mains. Repose-toi en paix.",
+  "stepPraise": "Louange",
+  "stepAdoration": "Adoration",
+  "stepGratitude": "Reconnaissance",
+  "stepExamen": "Examen de conscience",
+  "stepWord": "La Parole",
+  "stepMorningPrayer": "Prière du matin",
+  "stepEveningPrayer": "Prière du soir",
+  "stepDeclaration": "Déclaration",
+  "stepBlessing": "Bénédiction",
+  "stepRest": "Silence et repos",
+  "praiseIntro": "Entre dans sa présence par la louange. Chante, lis ou écoute simplement.",
+  "eveningAdorationIntro": "Laisse la journée derrière toi. Adore le Seigneur en silence ou avec ce chant.",
+  "hintAdoration": "Reste dans sa présence. Adore-le avec tes propres mots.",
+  "hintGratitude": "Remercie Dieu pour trois choses de ta journée.",
+  "hintExamen": "Prends le temps de répondre dans ton cœur. Dieu t'écoute avec amour.",
+  "hintSilence": "Un moment de silence avec Dieu.",
+  "restBody": "Laisse la musique t'accompagner. Respire lentement, et repose-toi en Dieu.",
+  "nextStep": "Étape suivante",
+  "previousStep": "Étape précédente",
+  "nextStepIn": "Étape suivante dans {m}:{s}",
+  "@nextStepIn": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      },
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "musicVolume": "Volume de la musique",
+  "sleepTimer": "Minuterie sommeil",
+  "sleepTimerOff": "Désactivée",
+  "sleepTimerAt": "La musique s'arrêtera à {time}",
+  "@sleepTimerAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "singAlong": "Chante avec la musique, ou lis les paroles dans ton cœur.",
+  "readOrPray": "Lis-le à voix haute ou prie-le dans ton cœur.",
+  "refrainLabel": "Refrain",
+  "psalmLabel": "Psaume",
+  "worshipTitle": "Louange & Adoration",
+  "worshipSubtitle": "Instrumentaux, cantiques et psaumes pour adorer Dieu",
+  "worshipIntro": "Des musiques composées pour Jéricho et des chants à chanter ou prier, pour entrer dans la présence de Dieu.",
+  "worshipInstrumentals": "Instrumentaux",
+  "worshipEvening": "Pour le soir",
+  "trackPraise": "Louange",
+  "trackAdoration": "Adoration",
+  "trackThanks": "Reconnaissance",
+  "trackPresence": "Présence de Dieu",
+  "playMusic": "Écouter",
+  "stopMusic": "Arrêter la musique",
+  "worshipMusic": "Musique de louange",
+  "worshipMusicBody": "La musique du premier temps du rendez-vous.",
+  "worshipMusicJericho": "Les instrumentaux de Jéricho",
+  "worshipMusicFile": "Un chant de mon téléphone",
+  "worshipMusicLink": "Un lien (YouTube, Spotify…)",
+  "myWorshipFile": "Mon chant",
+  "myWorshipLink": "Mon lien de louange",
+  "openMySong": "Ouvrir mon chant",
+  "reminderMorning": "Rappel du matin",
+  "reminderEvening": "Rappel du soir",
+  "devotionReminderChannel": "Rendez-vous avec Dieu",
+  "devotionReminderChannelDescription": "Les rappels des rendez-vous du matin et du soir",
+  "devotionReminderMorningBody": "Il est temps de prendre quelques minutes avec Dieu. Viens lui confier ta journée.",
+  "devotionReminderEveningBody": "Avant de dormir, dépose ta journée entre ses mains.",
+  "devotionLengthHint": "Court : environ 7 minutes. Complet : environ 15 minutes.",
+  "worshipShort": "Louange"
 }

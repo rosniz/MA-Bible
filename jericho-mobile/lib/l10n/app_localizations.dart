@@ -3345,6 +3345,486 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Trop d\'essais. Réessaie dans {seconds} s.'**
   String parentPinWait(int seconds);
+
+  /// No description provided for @close.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get close;
+
+  /// No description provided for @devotionsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes rendez-vous avec Dieu'**
+  String get devotionsTitle;
+
+  /// No description provided for @devotionsShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes rendez-vous'**
+  String get devotionsShort;
+
+  /// No description provided for @devotionsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commence ta journée dans sa présence, et termine-la dans sa paix : louange, Parole et prière, guidées pas à pas.'**
+  String get devotionsSubtitle;
+
+  /// No description provided for @devotionMorning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon rendez-vous du matin'**
+  String get devotionMorning;
+
+  /// No description provided for @devotionEvening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon rendez-vous du soir'**
+  String get devotionEvening;
+
+  /// No description provided for @devotionMorningBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Louange, adoration, la Parole et la prière pour confier ta journée à Dieu.'**
+  String get devotionMorningBody;
+
+  /// No description provided for @devotionEveningBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépose tes fardeaux, remercie Dieu et endors-toi dans sa paix.'**
+  String get devotionEveningBody;
+
+  /// No description provided for @devotionStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commencer'**
+  String get devotionStart;
+
+  /// No description provided for @devotionAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refaire'**
+  String get devotionAgain;
+
+  /// No description provided for @devotionFinish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get devotionFinish;
+
+  /// No description provided for @devotionLength.
+  ///
+  /// In fr, this message translates to:
+  /// **'Durée'**
+  String get devotionLength;
+
+  /// No description provided for @devotionShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Court'**
+  String get devotionShort;
+
+  /// No description provided for @devotionFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Complet'**
+  String get devotionFull;
+
+  /// No description provided for @minutesAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'~{n} min'**
+  String minutesAbout(int n);
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} min'**
+  String minutesShort(int n);
+
+  /// No description provided for @devotionLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le rendez-vous n\'a pas pu être chargé. Vérifie ta connexion : une fois préparé, il marche hors ligne.'**
+  String get devotionLoadError;
+
+  /// No description provided for @devotionPreparing.
+  ///
+  /// In fr, this message translates to:
+  /// **'La voix se prépare… La première fois de la journée, cela peut prendre une minute.'**
+  String get devotionPreparing;
+
+  /// No description provided for @devotionNoVoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'La voix n\'est pas disponible : lis le texte à ton rythme, puis continue.'**
+  String get devotionNoVoice;
+
+  /// No description provided for @devotionCalendarTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes rendez-vous'**
+  String get devotionCalendarTitle;
+
+  /// No description provided for @devotionCalendarCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} rendez-vous ces {weeks} dernières semaines'**
+  String devotionCalendarCount(int n, int weeks);
+
+  /// No description provided for @morning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Matin'**
+  String get morning;
+
+  /// No description provided for @evening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soir'**
+  String get evening;
+
+  /// No description provided for @morningDoneBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta journée est confiée à Dieu. Avance dans sa paix.'**
+  String get morningDoneBody;
+
+  /// No description provided for @eveningDoneBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est remis entre ses mains. Repose-toi en paix.'**
+  String get eveningDoneBody;
+
+  /// No description provided for @stepPraise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Louange'**
+  String get stepPraise;
+
+  /// No description provided for @stepAdoration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adoration'**
+  String get stepAdoration;
+
+  /// No description provided for @stepGratitude.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reconnaissance'**
+  String get stepGratitude;
+
+  /// No description provided for @stepExamen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Examen de conscience'**
+  String get stepExamen;
+
+  /// No description provided for @stepWord.
+  ///
+  /// In fr, this message translates to:
+  /// **'La Parole'**
+  String get stepWord;
+
+  /// No description provided for @stepMorningPrayer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prière du matin'**
+  String get stepMorningPrayer;
+
+  /// No description provided for @stepEveningPrayer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prière du soir'**
+  String get stepEveningPrayer;
+
+  /// No description provided for @stepDeclaration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclaration'**
+  String get stepDeclaration;
+
+  /// No description provided for @stepBlessing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bénédiction'**
+  String get stepBlessing;
+
+  /// No description provided for @stepRest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Silence et repos'**
+  String get stepRest;
+
+  /// No description provided for @praiseIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre dans sa présence par la louange. Chante, lis ou écoute simplement.'**
+  String get praiseIntro;
+
+  /// No description provided for @eveningAdorationIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisse la journée derrière toi. Adore le Seigneur en silence ou avec ce chant.'**
+  String get eveningAdorationIntro;
+
+  /// No description provided for @hintAdoration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reste dans sa présence. Adore-le avec tes propres mots.'**
+  String get hintAdoration;
+
+  /// No description provided for @hintGratitude.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remercie Dieu pour trois choses de ta journée.'**
+  String get hintGratitude;
+
+  /// No description provided for @hintExamen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prends le temps de répondre dans ton cœur. Dieu t\'écoute avec amour.'**
+  String get hintExamen;
+
+  /// No description provided for @hintSilence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un moment de silence avec Dieu.'**
+  String get hintSilence;
+
+  /// No description provided for @restBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laisse la musique t\'accompagner. Respire lentement, et repose-toi en Dieu.'**
+  String get restBody;
+
+  /// No description provided for @nextStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape suivante'**
+  String get nextStep;
+
+  /// No description provided for @previousStep.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape précédente'**
+  String get previousStep;
+
+  /// No description provided for @nextStepIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape suivante dans {m}:{s}'**
+  String nextStepIn(int m, String s);
+
+  /// No description provided for @musicVolume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Volume de la musique'**
+  String get musicVolume;
+
+  /// No description provided for @sleepTimer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Minuterie sommeil'**
+  String get sleepTimer;
+
+  /// No description provided for @sleepTimerOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désactivée'**
+  String get sleepTimerOff;
+
+  /// No description provided for @sleepTimerAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'La musique s\'arrêtera à {time}'**
+  String sleepTimerAt(String time);
+
+  /// No description provided for @singAlong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chante avec la musique, ou lis les paroles dans ton cœur.'**
+  String get singAlong;
+
+  /// No description provided for @readOrPray.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lis-le à voix haute ou prie-le dans ton cœur.'**
+  String get readOrPray;
+
+  /// No description provided for @refrainLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refrain'**
+  String get refrainLabel;
+
+  /// No description provided for @psalmLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Psaume'**
+  String get psalmLabel;
+
+  /// No description provided for @worshipTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Louange & Adoration'**
+  String get worshipTitle;
+
+  /// No description provided for @worshipSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Instrumentaux, cantiques et psaumes pour adorer Dieu'**
+  String get worshipSubtitle;
+
+  /// No description provided for @worshipIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des musiques composées pour Jéricho et des chants à chanter ou prier, pour entrer dans la présence de Dieu.'**
+  String get worshipIntro;
+
+  /// No description provided for @worshipInstrumentals.
+  ///
+  /// In fr, this message translates to:
+  /// **'Instrumentaux'**
+  String get worshipInstrumentals;
+
+  /// No description provided for @worshipEvening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour le soir'**
+  String get worshipEvening;
+
+  /// No description provided for @trackPraise.
+  ///
+  /// In fr, this message translates to:
+  /// **'Louange'**
+  String get trackPraise;
+
+  /// No description provided for @trackAdoration.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adoration'**
+  String get trackAdoration;
+
+  /// No description provided for @trackThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reconnaissance'**
+  String get trackThanks;
+
+  /// No description provided for @trackPresence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présence de Dieu'**
+  String get trackPresence;
+
+  /// No description provided for @playMusic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter'**
+  String get playMusic;
+
+  /// No description provided for @stopMusic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter la musique'**
+  String get stopMusic;
+
+  /// No description provided for @worshipMusic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Musique de louange'**
+  String get worshipMusic;
+
+  /// No description provided for @worshipMusicBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La musique du premier temps du rendez-vous.'**
+  String get worshipMusicBody;
+
+  /// No description provided for @worshipMusicJericho.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les instrumentaux de Jéricho'**
+  String get worshipMusicJericho;
+
+  /// No description provided for @worshipMusicFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un chant de mon téléphone'**
+  String get worshipMusicFile;
+
+  /// No description provided for @worshipMusicLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un lien (YouTube, Spotify…)'**
+  String get worshipMusicLink;
+
+  /// No description provided for @myWorshipFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon chant'**
+  String get myWorshipFile;
+
+  /// No description provided for @myWorshipLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon lien de louange'**
+  String get myWorshipLink;
+
+  /// No description provided for @openMySong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir mon chant'**
+  String get openMySong;
+
+  /// No description provided for @reminderMorning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel du matin'**
+  String get reminderMorning;
+
+  /// No description provided for @reminderEvening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel du soir'**
+  String get reminderEvening;
+
+  /// No description provided for @devotionReminderChannel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rendez-vous avec Dieu'**
+  String get devotionReminderChannel;
+
+  /// No description provided for @devotionReminderChannelDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les rappels des rendez-vous du matin et du soir'**
+  String get devotionReminderChannelDescription;
+
+  /// No description provided for @devotionReminderMorningBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il est temps de prendre quelques minutes avec Dieu. Viens lui confier ta journée.'**
+  String get devotionReminderMorningBody;
+
+  /// No description provided for @devotionReminderEveningBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant de dormir, dépose ta journée entre ses mains.'**
+  String get devotionReminderEveningBody;
+
+  /// No description provided for @devotionLengthHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Court : environ 7 minutes. Complet : environ 15 minutes.'**
+  String get devotionLengthHint;
+
+  /// No description provided for @worshipShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Louange'**
+  String get worshipShort;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

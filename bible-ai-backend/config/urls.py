@@ -33,6 +33,7 @@ urlpatterns = [
     path('api/v1/ai/', include('apps.ai_engine.urls')),
     path('api/v1/combats/', include('apps.combats.urls')),
     path('api/v1/meditations/', include('apps.meditation.urls')),
+    path('api/v1/devotions/', include('apps.devotions.urls')),
 ]
 
 # Serve media files in development

@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'apps.ai_engine',
     'apps.combats',
     'apps.meditation',
+    'apps.devotions',
 ]
 
 MIDDLEWARE = [
@@ -135,6 +136,7 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {
         'password_reset': '5/hour',
         'google_login': '30/hour',
+        'devotion': '120/hour',
         'password_reset_confirm': '20/hour',
     },
 }

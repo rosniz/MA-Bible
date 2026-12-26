@@ -1853,4 +1853,273 @@ class L10nEn extends L10n {
   String parentPinWait(int seconds) {
     return 'Too many tries. Try again in $seconds s.';
   }
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get devotionsTitle => 'My time with God';
+
+  @override
+  String get devotionsShort => 'My devotions';
+
+  @override
+  String get devotionsSubtitle =>
+      'Start your day in his presence and end it in his peace: praise, the Word and prayer, guided step by step.';
+
+  @override
+  String get devotionMorning => 'My morning devotion';
+
+  @override
+  String get devotionEvening => 'My evening devotion';
+
+  @override
+  String get devotionMorningBody =>
+      'Praise, worship, the Word and prayer to entrust your day to God.';
+
+  @override
+  String get devotionEveningBody =>
+      'Lay down your burdens, thank God and fall asleep in his peace.';
+
+  @override
+  String get devotionStart => 'Start';
+
+  @override
+  String get devotionAgain => 'Again';
+
+  @override
+  String get devotionFinish => 'Finish';
+
+  @override
+  String get devotionLength => 'Length';
+
+  @override
+  String get devotionShort => 'Short';
+
+  @override
+  String get devotionFull => 'Full';
+
+  @override
+  String minutesAbout(int n) {
+    return '~$n min';
+  }
+
+  @override
+  String minutesShort(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get devotionLoadError =>
+      'The devotion could not be loaded. Check your connection: once prepared, it works offline.';
+
+  @override
+  String get devotionPreparing =>
+      'The voice is being prepared… The first time each day, this can take a minute.';
+
+  @override
+  String get devotionNoVoice =>
+      'The voice is not available: read the text at your own pace, then continue.';
+
+  @override
+  String get devotionCalendarTitle => 'My devotions';
+
+  @override
+  String devotionCalendarCount(int n, int weeks) {
+    return '$n devotions in the last $weeks weeks';
+  }
+
+  @override
+  String get morning => 'Morning';
+
+  @override
+  String get evening => 'Evening';
+
+  @override
+  String get morningDoneBody => 'Your day is in God\'s hands. Go in his peace.';
+
+  @override
+  String get eveningDoneBody => 'Everything is in his hands. Rest in peace.';
+
+  @override
+  String get stepPraise => 'Praise';
+
+  @override
+  String get stepAdoration => 'Worship';
+
+  @override
+  String get stepGratitude => 'Gratitude';
+
+  @override
+  String get stepExamen => 'Looking back';
+
+  @override
+  String get stepWord => 'The Word';
+
+  @override
+  String get stepMorningPrayer => 'Morning prayer';
+
+  @override
+  String get stepEveningPrayer => 'Evening prayer';
+
+  @override
+  String get stepDeclaration => 'Declaration';
+
+  @override
+  String get stepBlessing => 'Blessing';
+
+  @override
+  String get stepRest => 'Silence and rest';
+
+  @override
+  String get praiseIntro =>
+      'Enter his presence with praise. Sing, read or simply listen.';
+
+  @override
+  String get eveningAdorationIntro =>
+      'Leave the day behind. Worship the Lord in silence or with this song.';
+
+  @override
+  String get hintAdoration =>
+      'Stay in his presence. Worship him in your own words.';
+
+  @override
+  String get hintGratitude => 'Thank God for three things from your day.';
+
+  @override
+  String get hintExamen =>
+      'Take time to answer in your heart. God listens with love.';
+
+  @override
+  String get hintSilence => 'A moment of silence with God.';
+
+  @override
+  String get restBody =>
+      'Let the music stay with you. Breathe slowly and rest in God.';
+
+  @override
+  String get nextStep => 'Next step';
+
+  @override
+  String get previousStep => 'Previous step';
+
+  @override
+  String nextStepIn(int m, String s) {
+    return 'Next step in $m:$s';
+  }
+
+  @override
+  String get musicVolume => 'Music volume';
+
+  @override
+  String get sleepTimer => 'Sleep timer';
+
+  @override
+  String get sleepTimerOff => 'Off';
+
+  @override
+  String sleepTimerAt(String time) {
+    return 'The music will stop at $time';
+  }
+
+  @override
+  String get singAlong =>
+      'Sing along with the music, or read the words in your heart.';
+
+  @override
+  String get readOrPray => 'Read it aloud or pray it in your heart.';
+
+  @override
+  String get refrainLabel => 'Chorus';
+
+  @override
+  String get psalmLabel => 'Psalm';
+
+  @override
+  String get worshipTitle => 'Praise & Worship';
+
+  @override
+  String get worshipSubtitle =>
+      'Instrumentals, hymns and psalms to worship God';
+
+  @override
+  String get worshipIntro =>
+      'Music composed for Jéricho and songs to sing or pray, to enter God\'s presence.';
+
+  @override
+  String get worshipInstrumentals => 'Instrumentals';
+
+  @override
+  String get worshipEvening => 'For the evening';
+
+  @override
+  String get trackPraise => 'Praise';
+
+  @override
+  String get trackAdoration => 'Worship';
+
+  @override
+  String get trackThanks => 'Gratitude';
+
+  @override
+  String get trackPresence => 'God\'s presence';
+
+  @override
+  String get playMusic => 'Play';
+
+  @override
+  String get stopMusic => 'Stop the music';
+
+  @override
+  String get worshipMusic => 'Praise music';
+
+  @override
+  String get worshipMusicBody =>
+      'The music for the first part of the devotion.';
+
+  @override
+  String get worshipMusicJericho => 'Jéricho\'s instrumentals';
+
+  @override
+  String get worshipMusicFile => 'A song from my phone';
+
+  @override
+  String get worshipMusicLink => 'A link (YouTube, Spotify…)';
+
+  @override
+  String get myWorshipFile => 'My song';
+
+  @override
+  String get myWorshipLink => 'My worship link';
+
+  @override
+  String get openMySong => 'Open my song';
+
+  @override
+  String get reminderMorning => 'Morning reminder';
+
+  @override
+  String get reminderEvening => 'Evening reminder';
+
+  @override
+  String get devotionReminderChannel => 'Time with God';
+
+  @override
+  String get devotionReminderChannelDescription =>
+      'Reminders for the morning and evening devotions';
+
+  @override
+  String get devotionReminderMorningBody =>
+      'It\'s time to spend a few minutes with God. Come and entrust your day to him.';
+
+  @override
+  String get devotionReminderEveningBody =>
+      'Before you sleep, place your day in his hands.';
+
+  @override
+  String get devotionLengthHint =>
+      'Short: about 7 minutes. Full: about 15 minutes.';
+
+  @override
+  String get worshipShort => 'Worship';
 }

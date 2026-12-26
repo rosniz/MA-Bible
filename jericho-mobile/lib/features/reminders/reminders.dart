@@ -5,7 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/data/latest.dart' as tzdata;
+// latest_all : contient aussi les alias (Africa/Douala, Europe/Brussels…), absents de latest.
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/language.dart';
@@ -13,6 +14,7 @@ import '../../core/router.dart';
 import '../../core/storage/user_store_provider.dart';
 import '../../l10n/app_localizations.dart';
 import '../combats/combat_providers.dart';
+import '../devotions/devotion_settings.dart';
 import 'reminder_plan.dart';
 
 /// Heure du rappel choisie par la personne (null = pas de rappel).
@@ -52,17 +54,21 @@ final reminderSyncProvider = Provider<void>((ref) {
   void sync() {
     final combats = ref.read(combatsProvider).value;
     if (combats == null) return; // pas encore chargés : on ne touche à rien
-    unawaited(service.apply(planReminders(
-      now: DateTime.now(),
-      time: ref.read(reminderTimeProvider),
-      combats: combats,
-    )));
+    unawaited(
+      service.apply(planReminders(now: DateTime.now(), time: ref.read(reminderTimeProvider), combats: combats)),
+    );
   }
 
   ref.listen(combatsProvider, (_, _) => sync());
   ref.listen(reminderTimeProvider, (_, _) => sync());
   ref.listen(appLocaleProvider, (_, _) => sync());
   unawaited(service.init().then((_) => sync()));
+
+  // Rendez-vous du matin et du soir : un rappel chaque jour à l'heure choisie.
+  void syncDevotions() => unawaited(service.applyDevotions(ref.read(devotionRemindersProvider)));
+  ref.listen(devotionRemindersProvider, (_, _) => syncDevotions());
+  ref.listen(appLocaleProvider, (_, _) => syncDevotions());
+  unawaited(service.init().then((_) => syncDevotions()));
 });
 
 class ReminderService {
@@ -138,6 +144,51 @@ class ReminderService {
       }
     } catch (e) {
       debugPrint('Rappels non programmés : $e');
+    }
+  }
+
+  static const _devotionChannelId = 'devotions';
+  static const _morningId = 3000;
+  static const _eveningId = 3001;
+
+  /// Rappels quotidiens des rendez-vous du matin et du soir (répétés chaque jour).
+  Future<void> applyDevotions(DevotionReminders reminders) async {
+    try {
+      await init();
+      await _plugin.cancel(id: _morningId);
+      await _plugin.cancel(id: _eveningId);
+      final l10n = strings();
+      final details = NotificationDetails(
+        android: AndroidNotificationDetails(
+          _devotionChannelId,
+          l10n.devotionReminderChannel,
+          channelDescription: l10n.devotionReminderChannelDescription,
+          importance: Importance.high,
+          priority: Priority.high,
+          category: AndroidNotificationCategory.reminder,
+        ),
+      );
+      for (final (id, time, title, body, route) in [
+        (_morningId, reminders.morning, l10n.devotionMorning, l10n.devotionReminderMorningBody, '/devotion/morning'),
+        (_eveningId, reminders.evening, l10n.devotionEvening, l10n.devotionReminderEveningBody, '/devotion/evening'),
+      ]) {
+        if (time == null) continue;
+        final now = tz.TZDateTime.now(tz.local);
+        var at = tz.TZDateTime(tz.local, now.year, now.month, now.day, time.hour, time.minute);
+        if (!at.isAfter(now)) at = at.add(const Duration(days: 1));
+        await _plugin.zonedSchedule(
+          id: id,
+          scheduledDate: at,
+          notificationDetails: details,
+          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          matchDateTimeComponents: DateTimeComponents.time,
+          title: title,
+          body: body,
+          payload: route,
+        );
+      }
+    } catch (e) {
+      debugPrint('Rappels des rendez-vous non programmés : $e');
     }
   }
 

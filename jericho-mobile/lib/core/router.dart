@@ -9,6 +9,10 @@ import '../features/combats/presentation/combat_screen.dart';
 import '../features/combats/presentation/combats_screen.dart';
 import '../features/combats/data/combat_models.dart';
 import '../features/combats/presentation/new_combat_screen.dart';
+import '../features/devotions/devotion_models.dart';
+import '../features/devotions/presentation/devotion_session_screen.dart';
+import '../features/devotions/presentation/devotions_screen.dart';
+import '../features/devotions/presentation/worship_screen.dart';
 import '../features/kids/kids_data.dart';
 import '../features/kids/presentation/kids_badges_screen.dart';
 import '../features/kids/presentation/kids_story_screen.dart';
@@ -95,6 +99,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: '/plans', builder: (_, _) => const PlansScreen()),
+      GoRoute(path: '/devotions', builder: (_, _) => const DevotionsScreen()),
+      GoRoute(
+        path: '/devotion/:slot',
+        builder: (_, state) => DevotionSessionScreen(
+          slot: DevotionSlot.values.asNameMap()[state.pathParameters['slot']] ?? DevotionSlot.morning,
+        ),
+      ),
+      GoRoute(
+        path: '/worship',
+        builder: (_, _) => const WorshipScreen(),
+        routes: [
+          GoRoute(
+            path: 'song/:id',
+            builder: (_, state) => WorshipSongScreen(songId: state.pathParameters['id']!),
+          ),
+        ],
+      ),
       GoRoute(
         path: '/kids/story/:id',
         builder: (_, state) => KidsStoryScreen(storyId: state.pathParameters['id']!),

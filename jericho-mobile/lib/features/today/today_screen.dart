@@ -13,6 +13,8 @@ import '../bible/data/bible_repository.dart';
 import 'daily_verse.dart';
 import 'daily_verses.dart';
 import '../combats/combat_providers.dart';
+import '../devotions/devotion_settings.dart';
+import '../devotions/presentation/devotions_screen.dart';
 import '../kids/kids_data.dart';
 import '../kids/presentation/kids_home_screen.dart';
 import '../combats/data/combat_models.dart';
@@ -98,6 +100,28 @@ class TodayScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 4),
+                  DevotionCard(slot: slotFor(now)),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _ShortcutChip(
+                          icon: Icons.event_available_rounded,
+                          label: l10n.devotionsShort,
+                          onTap: () => context.push('/devotions'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: _ShortcutChip(
+                          icon: Icons.queue_music_rounded,
+                          label: l10n.worshipShort,
+                          onTap: () => context.push('/worship'),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
                   if (combat != null) ...[_TodayCombatCard(combat: combat), const SizedBox(height: 12)],
                   const _VerseOfTheDayCard(),
                   const SizedBox(height: 12),
@@ -121,6 +145,44 @@ class TodayScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+class _ShortcutChip extends StatelessWidget {
+  const _ShortcutChip({required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: JColors.surface,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+      side: const BorderSide(color: JColors.border),
+    ),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+        child: Row(
+          children: [
+            Icon(icon, color: JColors.amber, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: inter(13.5, weight: FontWeight.w600),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 /// « Mon combat en cours », version courte : titre, jour, mini-muraille et Prier.
