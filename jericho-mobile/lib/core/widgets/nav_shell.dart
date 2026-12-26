@@ -4,10 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../features/bible/read_aloud.dart';
+import '../../features/kids/kids_data.dart';
 import '../audio/ambience.dart';
 import '../theme.dart';
 
 /// Coquille des 5 onglets. Le bouton « Méditer » est mis en avant au centre.
+/// En mode enfant, seuls Aujourd'hui, Bible et Moi restent.
 class NavShell extends ConsumerWidget {
   const NavShell({super.key, required this.shell});
 
@@ -33,6 +35,38 @@ class NavShell extends ConsumerWidget {
       (Icons.fort_rounded, l10n.navCombats),
       (Icons.person_outline_rounded, l10n.navMe),
     ];
+
+    if (ref.watch(kidsModeProvider)) {
+      const kidsTabs = [0, 1, 4];
+      return Scaffold(
+        body: shell,
+        bottomNavigationBar: DecoratedBox(
+          decoration: const BoxDecoration(
+            color: JColors.navBar,
+            border: Border(top: BorderSide(color: Color(0xFF23253A))),
+          ),
+          child: SafeArea(
+            top: false,
+            child: SizedBox(
+              height: 68,
+              child: Row(
+                children: [
+                  for (final i in kidsTabs)
+                    Expanded(
+                      child: _NavItem(
+                        icon: items[i].$1,
+                        label: items[i].$2,
+                        selected: shell.currentIndex == i,
+                        onTap: () => _go(ref, i),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
 
     return Scaffold(
       body: shell,

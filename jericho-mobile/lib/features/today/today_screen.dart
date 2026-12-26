@@ -13,6 +13,8 @@ import '../bible/data/bible_repository.dart';
 import 'daily_verse.dart';
 import 'daily_verses.dart';
 import '../combats/combat_providers.dart';
+import '../kids/kids_data.dart';
+import '../kids/presentation/kids_home_screen.dart';
 import '../combats/data/combat_models.dart';
 import '../combats/presentation/combats_screen.dart';
 import '../plans/data/reading_plans.dart';
@@ -54,6 +56,7 @@ class TodayScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(kidsModeProvider)) return const KidsHomeScreen();
     final l10n = L10n.of(context);
     final locale = Localizations.localeOf(context);
     final now = DateTime.now();

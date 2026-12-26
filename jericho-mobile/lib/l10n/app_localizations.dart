@@ -2889,6 +2889,462 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Chapitre {chapter}, lu'**
   String chapterReadLabel(int chapter);
+
+  /// No description provided for @validate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get validate;
+
+  /// No description provided for @parentPinWrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce n\'est pas le bon code.'**
+  String get parentPinWrong;
+
+  /// No description provided for @parentPinMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux codes ne sont pas pareils. Recommence.'**
+  String get parentPinMismatch;
+
+  /// No description provided for @kidsModeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode enfant'**
+  String get kidsModeTitle;
+
+  /// No description provided for @kidsModeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Histoires, jeu du verset et étoiles, avec un code parent'**
+  String get kidsModeBody;
+
+  /// No description provided for @kidsModeLeave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quitter le mode enfant'**
+  String get kidsModeLeave;
+
+  /// No description provided for @kidsModeLeaveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code parent est demandé'**
+  String get kidsModeLeaveBody;
+
+  /// No description provided for @kidsModeOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le mode enfant est désactivé.'**
+  String get kidsModeOff;
+
+  /// No description provided for @parentPinTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code parent'**
+  String get parentPinTitle;
+
+  /// No description provided for @parentPinBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre le code parent à 4 chiffres pour continuer.'**
+  String get parentPinBody;
+
+  /// No description provided for @kidsModeIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'onglet Aujourd\'hui devient l\'espace des enfants : des histoires de la Bible lues à voix haute, un jeu pour apprendre les versets et des étoiles à gagner. Le compte est protégé par un code parent.\n\nChoisis un code à 4 chiffres.'**
+  String get kidsModeIntro;
+
+  /// No description provided for @parentPinConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre le même code encore une fois.'**
+  String get parentPinConfirm;
+
+  /// No description provided for @parentPinNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau code'**
+  String get parentPinNew;
+
+  /// No description provided for @parentPinLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code'**
+  String get parentPinLabel;
+
+  /// No description provided for @parentPinForgot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code oublié ? Dans les réglages Android, Applications › Jéricho › Stockage, « Vider les données » remet l\'application à zéro. Ce qui est sur ton compte revient quand tu te reconnectes.'**
+  String get parentPinForgot;
+
+  /// No description provided for @kidsHello.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour !'**
+  String get kidsHello;
+
+  /// No description provided for @kidsHelloName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour {name} !'**
+  String kidsHelloName(String name);
+
+  /// No description provided for @kidsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Viens découvrir une histoire de la Bible'**
+  String get kidsSubtitle;
+
+  /// No description provided for @kidsAllStories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les histoires'**
+  String get kidsAllStories;
+
+  /// No description provided for @kidsStoriesHeard.
+  ///
+  /// In fr, this message translates to:
+  /// **'{heard} sur {total} écoutées'**
+  String kidsStoriesHeard(int heard, int total);
+
+  /// No description provided for @kidsStarsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =0{Aucune étoile} =1{1 étoile} other{{n} étoiles}}'**
+  String kidsStarsCount(int n);
+
+  /// No description provided for @kidsStarsWon.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =1{Tu gagnes 1 étoile !} other{Tu gagnes {n} étoiles !}}'**
+  String kidsStarsWon(int n);
+
+  /// No description provided for @kidsStoryOfTheDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'histoire du jour'**
+  String get kidsStoryOfTheDay;
+
+  /// No description provided for @kidsListenStory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter l\'histoire'**
+  String get kidsListenStory;
+
+  /// No description provided for @kidsStop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter'**
+  String get kidsStop;
+
+  /// No description provided for @kidsVerseGame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le jeu du verset'**
+  String get kidsVerseGame;
+
+  /// No description provided for @kidsStreak.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =1{1 jour avec Dieu} other{{n} jours d\'affilée avec Dieu}}'**
+  String kidsStreak(int n);
+
+  /// No description provided for @kidsStreakStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commence ta série aujourd\'hui'**
+  String get kidsStreakStart;
+
+  /// No description provided for @kidsSeeBadges.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes étoiles et mes badges'**
+  String get kidsSeeBadges;
+
+  /// No description provided for @kidsThink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réfléchis'**
+  String get kidsThink;
+
+  /// No description provided for @kidsLetsPray.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prions ensemble'**
+  String get kidsLetsPray;
+
+  /// No description provided for @kidsIPrayed.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai prié'**
+  String get kidsIPrayed;
+
+  /// No description provided for @kidsVerseToRemember.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le verset à retenir'**
+  String get kidsVerseToRemember;
+
+  /// No description provided for @kidsPlayWithVerse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jouer avec ce verset'**
+  String get kidsPlayWithVerse;
+
+  /// No description provided for @kidsReadInBible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lire dans la Bible'**
+  String get kidsReadInBible;
+
+  /// No description provided for @kidsIReadIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai fini !'**
+  String get kidsIReadIt;
+
+  /// No description provided for @kidsStoryDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Histoire finie'**
+  String get kidsStoryDone;
+
+  /// No description provided for @kidsOrderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remets les mots dans l\'ordre'**
+  String get kidsOrderTitle;
+
+  /// No description provided for @kidsOrderHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche les mots dans l\'ordre du verset.'**
+  String get kidsOrderHint;
+
+  /// No description provided for @kidsMissingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel mot manque ?'**
+  String get kidsMissingTitle;
+
+  /// No description provided for @kidsTryAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essaie encore !'**
+  String get kidsTryAgain;
+
+  /// No description provided for @kidsBravo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bravo !'**
+  String get kidsBravo;
+
+  /// No description provided for @kidsAlreadyToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu as déjà gagné tes étoiles pour ce verset aujourd\'hui.'**
+  String get kidsAlreadyToday;
+
+  /// No description provided for @kidsFinish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminer'**
+  String get kidsFinish;
+
+  /// No description provided for @kidsPlayAgain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejouer'**
+  String get kidsPlayAgain;
+
+  /// No description provided for @kidsBadgesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes étoiles'**
+  String get kidsBadgesTitle;
+
+  /// No description provided for @kidsStarsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'étoiles'**
+  String get kidsStarsLabel;
+
+  /// No description provided for @kidsDaysInARow.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n, plural, =1{jour d\'affilée} other{jours d\'affilée}}'**
+  String kidsDaysInARow(int n);
+
+  /// No description provided for @kidsStoriesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'histoires'**
+  String get kidsStoriesLabel;
+
+  /// No description provided for @kidsVersesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'versets appris'**
+  String get kidsVersesLabel;
+
+  /// No description provided for @kidsBadgesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Badges : {earned} sur {total}'**
+  String kidsBadgesCount(int earned, int total);
+
+  /// No description provided for @kidsBadgeEarned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gagné'**
+  String get kidsBadgeEarned;
+
+  /// No description provided for @kidsBadgeLocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore gagné'**
+  String get kidsBadgeLocked;
+
+  /// No description provided for @kidsHowToEarn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter une histoire : 3 étoiles. Prier : 2 étoiles. Apprendre un nouveau verset : 5 étoiles, puis 1 étoile quand tu rejoues. Chaque action rapporte une fois par jour.'**
+  String get kidsHowToEarn;
+
+  /// No description provided for @badgeFirstStory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Petit lecteur'**
+  String get badgeFirstStory;
+
+  /// No description provided for @badgeFirstStoryBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter une première histoire'**
+  String get badgeFirstStoryBody;
+
+  /// No description provided for @badgeFiveStories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grand lecteur'**
+  String get badgeFiveStories;
+
+  /// No description provided for @badgeFiveStoriesBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter 5 histoires différentes'**
+  String get badgeFiveStoriesBody;
+
+  /// No description provided for @badgeAllStories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ami de la Bible'**
+  String get badgeAllStories;
+
+  /// No description provided for @badgeAllStoriesBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter toutes les histoires'**
+  String get badgeAllStoriesBody;
+
+  /// No description provided for @badgeFirstVerse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mémoire d\'or'**
+  String get badgeFirstVerse;
+
+  /// No description provided for @badgeFirstVerseBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apprendre un premier verset'**
+  String get badgeFirstVerseBody;
+
+  /// No description provided for @badgeFiveVerses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trésor caché'**
+  String get badgeFiveVerses;
+
+  /// No description provided for @badgeFiveVersesBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apprendre 5 versets'**
+  String get badgeFiveVersesBody;
+
+  /// No description provided for @badgeStars50.
+  ///
+  /// In fr, this message translates to:
+  /// **'50 étoiles'**
+  String get badgeStars50;
+
+  /// No description provided for @badgeStars50Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gagner 50 étoiles'**
+  String get badgeStars50Body;
+
+  /// No description provided for @badgeStars100.
+  ///
+  /// In fr, this message translates to:
+  /// **'100 étoiles'**
+  String get badgeStars100;
+
+  /// No description provided for @badgeStars100Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gagner 100 étoiles'**
+  String get badgeStars100Body;
+
+  /// No description provided for @badgeStreak3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fidèle'**
+  String get badgeStreak3;
+
+  /// No description provided for @badgeStreak3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 jours d\'affilée'**
+  String get badgeStreak3Body;
+
+  /// No description provided for @badgeStreak7.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toute une semaine'**
+  String get badgeStreak7;
+
+  /// No description provided for @badgeStreak7Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 jours d\'affilée'**
+  String get badgeStreak7Body;
+
+  /// No description provided for @badgePrayer7.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cœur qui prie'**
+  String get badgePrayer7;
+
+  /// No description provided for @badgePrayer7Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prier 7 jours'**
+  String get badgePrayer7Body;
+
+  /// No description provided for @kidsNotThisOne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas celui-là ! Cherche le mot qui vient ensuite.'**
+  String get kidsNotThisOne;
+
+  /// No description provided for @parentPinWait.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop d\'essais. Réessaie dans {seconds} s.'**
+  String parentPinWait(int seconds);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

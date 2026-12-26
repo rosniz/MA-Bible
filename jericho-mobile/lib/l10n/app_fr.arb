@@ -737,5 +737,143 @@
         "type": "int"
       }
     }
+  },
+  "validate": "Valider",
+  "parentPinWrong": "Ce n'est pas le bon code.",
+  "parentPinMismatch": "Les deux codes ne sont pas pareils. Recommence.",
+  "kidsModeTitle": "Mode enfant",
+  "kidsModeBody": "Histoires, jeu du verset et étoiles, avec un code parent",
+  "kidsModeLeave": "Quitter le mode enfant",
+  "kidsModeLeaveBody": "Le code parent est demandé",
+  "kidsModeOff": "Le mode enfant est désactivé.",
+  "parentPinTitle": "Code parent",
+  "parentPinBody": "Entre le code parent à 4 chiffres pour continuer.",
+  "kidsModeIntro": "L'onglet Aujourd'hui devient l'espace des enfants : des histoires de la Bible lues à voix haute, un jeu pour apprendre les versets et des étoiles à gagner. Le compte est protégé par un code parent.\n\nChoisis un code à 4 chiffres.",
+  "parentPinConfirm": "Entre le même code encore une fois.",
+  "parentPinNew": "Nouveau code",
+  "parentPinLabel": "Code",
+  "parentPinForgot": "Code oublié ? Dans les réglages Android, Applications › Jéricho › Stockage, « Vider les données » remet l'application à zéro. Ce qui est sur ton compte revient quand tu te reconnectes.",
+  "kidsHello": "Bonjour !",
+  "kidsHelloName": "Bonjour {name} !",
+  "@kidsHelloName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsSubtitle": "Viens découvrir une histoire de la Bible",
+  "kidsAllStories": "Toutes les histoires",
+  "kidsStoriesHeard": "{heard} sur {total} écoutées",
+  "@kidsStoriesHeard": {
+    "placeholders": {
+      "heard": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsStarsCount": "{n, plural, =0{Aucune étoile} =1{1 étoile} other{{n} étoiles}}",
+  "@kidsStarsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsStarsWon": "{n, plural, =1{Tu gagnes 1 étoile !} other{Tu gagnes {n} étoiles !}}",
+  "@kidsStarsWon": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsStoryOfTheDay": "L'histoire du jour",
+  "kidsListenStory": "Écouter l'histoire",
+  "kidsStop": "Arrêter",
+  "kidsVerseGame": "Le jeu du verset",
+  "kidsStreak": "{n, plural, =1{1 jour avec Dieu} other{{n} jours d'affilée avec Dieu}}",
+  "@kidsStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsStreakStart": "Commence ta série aujourd'hui",
+  "kidsSeeBadges": "Voir mes étoiles et mes badges",
+  "kidsThink": "Réfléchis",
+  "kidsLetsPray": "Prions ensemble",
+  "kidsIPrayed": "J'ai prié",
+  "kidsVerseToRemember": "Le verset à retenir",
+  "kidsPlayWithVerse": "Jouer avec ce verset",
+  "kidsReadInBible": "Lire dans la Bible",
+  "kidsIReadIt": "J'ai fini !",
+  "kidsStoryDone": "Histoire finie",
+  "kidsOrderTitle": "Remets les mots dans l'ordre",
+  "kidsOrderHint": "Touche les mots dans l'ordre du verset.",
+  "kidsMissingTitle": "Quel mot manque ?",
+  "kidsTryAgain": "Essaie encore !",
+  "kidsBravo": "Bravo !",
+  "kidsAlreadyToday": "Tu as déjà gagné tes étoiles pour ce verset aujourd'hui.",
+  "kidsFinish": "Terminer",
+  "kidsPlayAgain": "Rejouer",
+  "kidsBadgesTitle": "Mes étoiles",
+  "kidsStarsLabel": "étoiles",
+  "kidsDaysInARow": "{n, plural, =1{jour d'affilée} other{jours d'affilée}}",
+  "kidsStoriesLabel": "histoires",
+  "kidsVersesLabel": "versets appris",
+  "kidsBadgesCount": "Badges : {earned} sur {total}",
+  "@kidsBadgesCount": {
+    "placeholders": {
+      "earned": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsBadgeEarned": "Gagné",
+  "kidsBadgeLocked": "Pas encore gagné",
+  "kidsHowToEarn": "Écouter une histoire : 3 étoiles. Prier : 2 étoiles. Apprendre un nouveau verset : 5 étoiles, puis 1 étoile quand tu rejoues. Chaque action rapporte une fois par jour.",
+  "badgeFirstStory": "Petit lecteur",
+  "badgeFirstStoryBody": "Écouter une première histoire",
+  "badgeFiveStories": "Grand lecteur",
+  "badgeFiveStoriesBody": "Écouter 5 histoires différentes",
+  "badgeAllStories": "Ami de la Bible",
+  "badgeAllStoriesBody": "Écouter toutes les histoires",
+  "badgeFirstVerse": "Mémoire d'or",
+  "badgeFirstVerseBody": "Apprendre un premier verset",
+  "badgeFiveVerses": "Trésor caché",
+  "badgeFiveVersesBody": "Apprendre 5 versets",
+  "badgeStars50": "50 étoiles",
+  "badgeStars50Body": "Gagner 50 étoiles",
+  "badgeStars100": "100 étoiles",
+  "badgeStars100Body": "Gagner 100 étoiles",
+  "badgeStreak3": "Fidèle",
+  "badgeStreak3Body": "3 jours d'affilée",
+  "badgeStreak7": "Toute une semaine",
+  "badgeStreak7Body": "7 jours d'affilée",
+  "badgePrayer7": "Cœur qui prie",
+  "badgePrayer7Body": "Prier 7 jours",
+  "kidsNotThisOne": "Pas celui-là ! Cherche le mot qui vient ensuite.",
+  "@kidsDaysInARow": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "parentPinWait": "Trop d'essais. Réessaie dans {seconds} s.",
+  "@parentPinWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
   }
 }

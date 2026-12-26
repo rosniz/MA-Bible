@@ -9,6 +9,10 @@ import '../features/combats/presentation/combat_screen.dart';
 import '../features/combats/presentation/combats_screen.dart';
 import '../features/combats/data/combat_models.dart';
 import '../features/combats/presentation/new_combat_screen.dart';
+import '../features/kids/kids_data.dart';
+import '../features/kids/presentation/kids_badges_screen.dart';
+import '../features/kids/presentation/kids_story_screen.dart';
+import '../features/kids/presentation/kids_verse_game_screen.dart';
 import '../features/me/me_screen.dart';
 import '../features/meditate/data/meditation.dart';
 import '../features/meditate/presentation/meditate_screen.dart';
@@ -32,6 +36,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       final done = ref.read(onboardingDoneProvider);
       final inWelcome = state.matchedLocation.startsWith('/welcome');
       if (!done && !inWelcome) return '/welcome';
+      // Mode enfant : pas de méditation ni de combats.
+      final loc = state.matchedLocation;
+      if (ref.read(kidsModeProvider) && (loc.startsWith('/meditat') || loc.startsWith('/combat'))) {
+        return '/today';
+      }
       return null;
     },
     routes: [
@@ -86,6 +95,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: '/plans', builder: (_, _) => const PlansScreen()),
+      GoRoute(
+        path: '/kids/story/:id',
+        builder: (_, state) => KidsStoryScreen(storyId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/kids/verse/:id',
+        builder: (_, state) => KidsVerseGameScreen(storyId: state.pathParameters['id']!),
+      ),
+      GoRoute(path: '/kids/badges', builder: (_, _) => const KidsBadgesScreen()),
       GoRoute(path: '/my-verses', builder: (_, _) => const MyVersesScreen()),
       GoRoute(
         path: '/plan/:id',

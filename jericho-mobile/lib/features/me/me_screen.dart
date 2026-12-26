@@ -13,6 +13,8 @@ import '../bible/bible_providers.dart';
 import '../combats/combat_providers.dart';
 import '../combats/data/combat_models.dart';
 import '../home_widget/home_widget_sync.dart';
+import '../kids/kids_data.dart';
+import '../kids/presentation/parent_lock.dart';
 import '../onboarding/onboarding_screens.dart';
 import '../onboarding/onboarding_state.dart';
 import '../prayer/prayer_audio.dart';
@@ -31,6 +33,7 @@ class MeScreen extends ConsumerWidget {
     final profile = ref.watch(userProfileProvider);
     final favorites = ref.watch(favoritesProvider).length;
     final notes = ref.watch(notesProvider).length;
+    final kids = ref.watch(kidsModeProvider);
     final combats = user == null ? const <Combat>[] : (ref.watch(combatsProvider).value ?? const <Combat>[]);
 
     final profileLabel = switch (profile) {
@@ -42,7 +45,7 @@ class MeScreen extends ConsumerWidget {
       null => '—',
     };
 
-    final stats = user == null
+    final stats = user == null || kids
         ? [
             (Icons.star_outline_rounded, '$favorites', l10n.statFavorites),
             (Icons.sticky_note_2_outlined, '$notes', l10n.statNotes),
@@ -178,7 +181,7 @@ class MeScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              if (user != null) ...[
+              if (user != null && !kids) ...[
                 const SizedBox(height: 14),
                 DawnCard(
                   padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
@@ -202,7 +205,7 @@ class MeScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-              ] else ...[
+              ] else if (user == null) ...[
                 const SizedBox(height: 14),
                 Container(
                   padding: const EdgeInsets.all(18),
@@ -236,7 +239,9 @@ class MeScreen extends ConsumerWidget {
                   icon: Icons.person_outline_rounded,
                   title: l10n.myAccount,
                   subtitle: user.email,
-                  onTap: () => _accountSheet(context, ref, user),
+                  onTap: () async {
+                    if (await askParentPin(context, ref) && context.mounted) _accountSheet(context, ref, user);
+                  },
                 ),
               _SettingCard(
                 child: ReminderTile(
@@ -271,6 +276,7 @@ class MeScreen extends ConsumerWidget {
                 subtitle: '${l10n.favoritesCount(favorites)} · ${l10n.notesCount(notes)}',
                 onTap: () => context.push('/my-verses'),
               ),
+              const _KidsModeTile(),
               _SettingTile(
                 icon: Icons.info_outline_rounded,
                 title: l10n.aboutJericho,
@@ -677,6 +683,34 @@ class _SettingTile extends StatelessWidget {
 }
 
 /// Hors ligne : quand télécharger la prière du jour, et place occupée.
+/// Mode enfant : l'activer (avec un code parent) ou le quitter (code demandé).
+class _KidsModeTile extends ConsumerWidget {
+  const _KidsModeTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = L10n.of(context);
+    final on = ref.watch(kidsModeProvider);
+    return _SettingTile(
+      icon: on ? Icons.lock_open_rounded : Icons.child_care_rounded,
+      title: on ? l10n.kidsModeLeave : l10n.kidsModeTitle,
+      subtitle: on ? l10n.kidsModeLeaveBody : l10n.kidsModeBody,
+      onTap: () async {
+        if (on) {
+          if (await askParentPin(context, ref)) {
+            ref.read(kidsModeProvider.notifier).disable();
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.kidsModeOff)));
+            }
+          }
+        } else if (await enableKidsMode(context, ref) && context.mounted) {
+          context.go('/today');
+        }
+      },
+    );
+  }
+}
+
 class _OfflineTile extends ConsumerWidget {
   const _OfflineTile();
 

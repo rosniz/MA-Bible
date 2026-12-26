@@ -1,0 +1,382 @@
+[
+  {
+    "id": "creation", "icon": "creation", "colors": ["#2E5AAC", "#F2B544"],
+    "passage": {"book": 1, "chapter": 1, "from": 1, "to": 31},
+    "memory": {"book": 1, "chapter": 1, "verse": 1,
+      "fr": "Au commencement, Dieu créa les cieux et la terre.",
+      "en": "In the beginning, God created the heavens and the earth."},
+    "fr": {
+      "title": "Dieu crée le monde",
+      "text": "Au tout début, il n'y avait rien. Pas de ciel, pas de mer, pas d'arbres. Seulement Dieu.\n\nAlors Dieu parla : « Que la lumière soit ! » Et la lumière brilla. Jour après jour, Dieu fit le ciel bleu, la mer et la terre, les fleurs et les arbres, le soleil, la lune et les étoiles.\n\nPuis Dieu fit les poissons qui nagent, les oiseaux qui chantent, et tous les animaux : les lions, les éléphants, les petits lapins.\n\nEnfin, Dieu fit l'homme et la femme. Il les aima beaucoup. Dieu regarda tout ce qu'il avait fait, et il dit : « C'est très bien ! » Toi aussi, Dieu t'a fait avec amour.",
+      "question": "Qu'est-ce que tu préfères dans tout ce que Dieu a créé ?",
+      "prayer": "Merci Seigneur pour le soleil, les fleurs, les animaux et pour ma famille. Merci de m'avoir fait avec amour. Amen."
+    },
+    "en": {
+      "title": "God makes the world",
+      "text": "At the very beginning, there was nothing. No sky, no sea, no trees. Only God.\n\nThen God spoke: \"Let there be light!\" And the light shone. Day after day, God made the blue sky, the sea and the land, the flowers and the trees, the sun, the moon and the stars.\n\nThen God made the fish that swim, the birds that sing, and all the animals: lions, elephants, little rabbits.\n\nLast of all, God made the man and the woman. He loved them very much. God looked at everything he had made and said: \"It is very good!\" God made you with love too.",
+      "question": "What do you like best of everything God made?",
+      "prayer": "Thank you Lord for the sun, the flowers, the animals and my family. Thank you for making me with love. Amen."
+    }
+  },
+  {
+    "id": "noah", "icon": "noah", "colors": ["#1F6F8B", "#7CC6A0"],
+    "passage": {"book": 1, "chapter": 6, "from": 9, "to": 22},
+    "memory": {"book": 1, "chapter": 9, "verse": 13,
+      "fr": "j’ai placé mon arc dans la nue",
+      "en": "I set my rainbow in the cloud"},
+    "fr": {
+      "title": "Noé et la grande arche",
+      "text": "Noé aimait Dieu et l'écoutait toujours. Un jour, Dieu lui dit : « Construis un très grand bateau, une arche. Une grosse pluie va venir. »\n\nNoé obéit. Il travailla longtemps, même quand les gens se moquaient de lui. Puis il fit entrer dans l'arche sa famille et des animaux deux par deux : des girafes, des zèbres, des oiseaux, des tortues.\n\nIl plut pendant quarante jours et quarante nuits. Mais dans l'arche, tout le monde était à l'abri, car Dieu les gardait.\n\nQuand l'eau partit, Noé remercia Dieu. Et dans le ciel, Dieu fit briller un bel arc-en-ciel. C'était sa promesse : « Je prendrai toujours soin de vous. »",
+      "question": "Quand tu vois un arc-en-ciel, à quelle promesse de Dieu peux-tu penser ?",
+      "prayer": "Seigneur, merci de prendre soin de moi comme tu as pris soin de Noé. Aide-moi à t'écouter comme lui. Amen."
+    },
+    "en": {
+      "title": "Noah and the big ark",
+      "text": "Noah loved God and always listened to him. One day, God said to him: \"Build a very big boat, an ark. A great rain is coming.\"\n\nNoah obeyed. He worked for a long time, even when people laughed at him. Then he brought his family into the ark, and animals two by two: giraffes, zebras, birds, turtles.\n\nIt rained for forty days and forty nights. But inside the ark everyone was safe, because God was keeping them.\n\nWhen the water went away, Noah thanked God. And in the sky, God made a beautiful rainbow shine. It was his promise: \"I will always take care of you.\"",
+      "question": "When you see a rainbow, which promise of God can you remember?",
+      "prayer": "Lord, thank you for taking care of me like you took care of Noah. Help me listen to you like he did. Amen."
+    }
+  },
+  {
+    "id": "abraham", "icon": "stars", "colors": ["#1B1D3A", "#7FA8F5"],
+    "passage": {"book": 1, "chapter": 15, "from": 1, "to": 6},
+    "memory": {"book": 1, "chapter": 15, "verse": 5,
+      "fr": "Regarde vers le ciel, et compte les étoiles, si tu peux les compter.",
+      "en": "Look now toward the sky, and count the stars, if you are able to count them."},
+    "fr": {
+      "title": "Abraham compte les étoiles",
+      "text": "Abraham et sa femme Sara étaient déjà vieux, et ils n'avaient pas d'enfant. Ils étaient un peu tristes.\n\nUne nuit, Dieu dit à Abraham : « Sors dehors et regarde le ciel. Compte les étoiles, si tu peux ! » Abraham leva les yeux. Il y en avait tellement ! Impossible de toutes les compter.\n\nDieu lui dit : « Ta famille sera aussi nombreuse que ces étoiles. » Abraham crut Dieu, même si cela semblait impossible.\n\nEt Dieu tint sa promesse : Sara eut un petit garçon, Isaac. Ils rirent de joie ! Dieu fait toujours ce qu'il promet.",
+      "question": "Est-ce que tu crois que Dieu tient ses promesses, même quand c'est difficile ?",
+      "prayer": "Seigneur, merci parce que tu tiens toujours tes promesses. Aide-moi à te faire confiance comme Abraham. Amen."
+    },
+    "en": {
+      "title": "Abraham counts the stars",
+      "text": "Abraham and his wife Sarah were already old, and they had no children. They were a little sad.\n\nOne night, God said to Abraham: \"Go outside and look at the sky. Count the stars, if you can!\" Abraham looked up. There were so many! It was impossible to count them all.\n\nGod said to him: \"Your family will be as many as these stars.\" Abraham believed God, even though it seemed impossible.\n\nAnd God kept his promise: Sarah had a baby boy, Isaac. They laughed with joy! God always does what he promises.",
+      "question": "Do you believe God keeps his promises, even when things are hard?",
+      "prayer": "Lord, thank you because you always keep your promises. Help me trust you like Abraham. Amen."
+    }
+  },
+  {
+    "id": "joseph", "icon": "joseph", "colors": ["#8A3B6B", "#F2B544"],
+    "passage": {"book": 1, "chapter": 37, "from": 1, "to": 28},
+    "memory": {"book": 1, "chapter": 50, "verse": 20,
+      "fr": "Vous aviez médité de me faire du mal: Dieu l’a changé en bien",
+      "en": "you meant evil against me, but God meant it for good"},
+    "fr": {
+      "title": "Joseph pardonne à ses frères",
+      "text": "Joseph avait onze frères. Son papa lui avait offert un beau manteau de toutes les couleurs. Ses frères étaient jaloux, et ils le vendirent à des marchands qui partaient très loin, en Égypte.\n\nC'était très dur pour Joseph. Mais Dieu était avec lui. Joseph resta honnête et gentil, et Dieu l'aida. Avec le temps, il devint un grand chef en Égypte.\n\nUn jour, il n'y eut plus rien à manger dans le pays de ses frères. Ils vinrent en Égypte chercher de la nourriture, sans savoir que le chef, c'était Joseph !\n\nJoseph aurait pu se venger. Mais il leur dit : « C'est moi, Joseph ! Je vous pardonne. Dieu a changé le mal en bien. » Et ils s'embrassèrent en pleurant de joie.",
+      "question": "Est-ce difficile de pardonner ? Y a-t-il quelqu'un à qui tu peux pardonner ?",
+      "prayer": "Seigneur, quand quelqu'un me fait de la peine, aide-moi à pardonner comme Joseph. Amen."
+    },
+    "en": {
+      "title": "Joseph forgives his brothers",
+      "text": "Joseph had eleven brothers. His father gave him a beautiful coat of many colors. His brothers were jealous, and they sold him to traders who were going far away, to Egypt.\n\nIt was very hard for Joseph. But God was with him. Joseph stayed honest and kind, and God helped him. In time, he became a great leader in Egypt.\n\nOne day, there was no more food in his brothers' land. They came to Egypt to buy food, without knowing that the leader was Joseph!\n\nJoseph could have taken revenge. But he said: \"It's me, Joseph! I forgive you. God turned the bad into good.\" And they hugged, crying with joy.",
+      "question": "Is it hard to forgive? Is there someone you can forgive?",
+      "prayer": "Lord, when someone hurts me, help me forgive like Joseph. Amen."
+    }
+  },
+  {
+    "id": "baby_moses", "icon": "basket", "colors": ["#3A7D44", "#E5C07B"],
+    "passage": {"book": 2, "chapter": 2, "from": 1, "to": 10},
+    "memory": {"book": 19, "chapter": 121, "verse": 7,
+      "fr": "L’Éternel te gardera de tout mal",
+      "en": "The LORD will keep you from all evil."},
+    "fr": {
+      "title": "Bébé Moïse sur le fleuve",
+      "text": "En Égypte, le roi, qu'on appelait Pharaon, était méchant avec le peuple de Dieu. Une maman voulait protéger son petit bébé. Elle fabriqua un panier bien solide et y coucha son enfant.\n\nElle posa doucement le panier parmi les grandes herbes, au bord du fleuve. La grande sœur du bébé, Myriam, restait cachée pour le surveiller.\n\nLa fille de Pharaon vint se baigner. Elle vit le panier et entendit le bébé pleurer. « Oh, qu'il est mignon ! » dit-elle. Elle décida de le garder et l'appela Moïse.\n\nMyriam courut proposer : « Je connais une dame qui peut le nourrir ! » Et c'était sa propre maman ! Dieu avait protégé le petit Moïse.",
+      "question": "Qui Dieu a-t-il utilisé pour protéger bébé Moïse ?",
+      "prayer": "Seigneur, merci de me garder chaque jour et chaque nuit. Protège aussi ma famille. Amen."
+    },
+    "en": {
+      "title": "Baby Moses on the river",
+      "text": "In Egypt, the king, called Pharaoh, was cruel to God's people. A mother wanted to protect her little baby. She made a strong basket and laid her child in it.\n\nShe gently placed the basket among the tall reeds by the river. The baby's big sister, Miriam, hid nearby to watch over him.\n\nPharaoh's daughter came to bathe. She saw the basket and heard the baby crying. \"Oh, how sweet he is!\" she said. She decided to keep him and named him Moses.\n\nMiriam ran up and said: \"I know a lady who can feed him!\" And it was his very own mother! God had protected little Moses.",
+      "question": "Whom did God use to protect baby Moses?",
+      "prayer": "Lord, thank you for keeping me every day and every night. Protect my family too. Amen."
+    }
+  },
+  {
+    "id": "red_sea", "icon": "waves", "colors": ["#1F4E8C", "#5BC0BE"],
+    "passage": {"book": 2, "chapter": 14, "from": 10, "to": 31},
+    "memory": {"book": 2, "chapter": 14, "verse": 14,
+      "fr": "L’Éternel combattra pour vous; et vous, gardez le silence.",
+      "en": "The LORD will fight for you, and you shall be still."},
+    "fr": {
+      "title": "Le passage de la mer Rouge",
+      "text": "Moïse avait grandi. Dieu lui demanda de faire sortir son peuple d'Égypte, où ils étaient malheureux. Ils partirent tous ensemble, les familles, les enfants et les troupeaux.\n\nMais devant eux, il y avait une immense mer. Et derrière eux, l'armée de Pharaon arrivait ! Le peuple avait très peur.\n\nMoïse dit : « N'ayez pas peur ! Dieu va combattre pour vous. » Il leva son bâton au-dessus de la mer. Alors Dieu fit souffler un grand vent, et l'eau s'ouvrit en deux, comme deux murs !\n\nLe peuple traversa à pied sec, au milieu de la mer. Arrivés de l'autre côté, ils chantèrent et dansèrent pour remercier Dieu.",
+      "question": "Quand tu as peur, que peux-tu te rappeler ?",
+      "prayer": "Seigneur, quand j'ai peur, rappelle-moi que tu es avec moi et que tu combats pour moi. Amen."
+    },
+    "en": {
+      "title": "Crossing the Red Sea",
+      "text": "Moses had grown up. God asked him to lead his people out of Egypt, where they were unhappy. They all left together: families, children and flocks.\n\nBut in front of them there was a huge sea. And behind them, Pharaoh's army was coming! The people were very afraid.\n\nMoses said: \"Don't be afraid! God will fight for you.\" He lifted his staff over the sea. Then God sent a strong wind, and the water split in two, like two walls!\n\nThe people walked across on dry ground, right through the sea. On the other side, they sang and danced to thank God.",
+      "question": "When you are afraid, what can you remember?",
+      "prayer": "Lord, when I am afraid, remind me that you are with me and that you fight for me. Amen."
+    }
+  },
+  {
+    "id": "jericho", "icon": "walls", "colors": ["#7A4E2D", "#F2B544"],
+    "passage": {"book": 6, "chapter": 6, "from": 1, "to": 20},
+    "memory": {"book": 58, "chapter": 11, "verse": 30,
+      "fr": "C’est par la foi que les murailles de Jéricho tombèrent",
+      "en": "By faith the walls of Jericho fell down"},
+    "fr": {
+      "title": "Les murailles de Jéricho",
+      "text": "Josué était le chef du peuple de Dieu. Devant eux se dressait la ville de Jéricho, entourée de murs immenses. Comment entrer ?\n\nDieu donna à Josué un plan étonnant : « Faites le tour de la ville une fois par jour, pendant six jours, en silence. Le septième jour, faites-en sept fois le tour, puis soufflez dans les trompettes et criez ! »\n\nLe peuple obéit, même si cela paraissait bizarre. Un jour, deux jours… six jours. Le septième jour, ils marchèrent sept fois autour de la ville.\n\nPuis les trompettes sonnèrent, et tout le monde cria de toutes ses forces. Et boum ! Les grandes murailles tombèrent ! Dieu avait donné la victoire, parce qu'ils avaient eu confiance en lui.",
+      "question": "Pourquoi les murailles sont-elles tombées ?",
+      "prayer": "Seigneur, même quand je ne comprends pas tout, aide-moi à t'obéir et à te faire confiance. Amen."
+    },
+    "en": {
+      "title": "The walls of Jericho",
+      "text": "Joshua was the leader of God's people. In front of them stood the city of Jericho, surrounded by huge walls. How could they get in?\n\nGod gave Joshua a surprising plan: \"March around the city once a day, for six days, in silence. On the seventh day, march around it seven times, then blow the trumpets and shout!\"\n\nThe people obeyed, even though it seemed strange. One day, two days… six days. On the seventh day, they marched around the city seven times.\n\nThen the trumpets sounded, and everyone shouted as loud as they could. And boom! The great walls fell down! God gave the victory, because they trusted him.",
+      "question": "Why did the walls fall down?",
+      "prayer": "Lord, even when I don't understand everything, help me obey you and trust you. Amen."
+    }
+  },
+  {
+    "id": "samuel", "icon": "ear", "colors": ["#2D2A55", "#E58FA8"],
+    "passage": {"book": 9, "chapter": 3, "from": 1, "to": 10},
+    "memory": {"book": 9, "chapter": 3, "verse": 10,
+      "fr": "Parle, car ton serviteur écoute.",
+      "en": "Speak; for your servant hears."},
+    "fr": {
+      "title": "Samuel entend Dieu l'appeler",
+      "text": "Le petit Samuel vivait dans la maison de Dieu avec Éli, un vieux prêtre. Une nuit, alors qu'il dormait, il entendit une voix : « Samuel ! »\n\nIl courut vers Éli : « Me voici, tu m'as appelé ! » Mais Éli répondit : « Non, je ne t'ai pas appelé. Retourne te coucher. »\n\nCela arriva trois fois. Alors Éli comprit : c'était Dieu qui appelait Samuel ! Il lui dit : « Si on t'appelle encore, réponds : Parle, Seigneur, ton serviteur écoute. »\n\nLa voix appela de nouveau : « Samuel, Samuel ! » Et Samuel répondit : « Parle, car ton serviteur écoute. » Dieu parla à Samuel, et Samuel grandit en écoutant toujours Dieu.",
+      "question": "Comment peux-tu écouter Dieu aujourd'hui ?",
+      "prayer": "Seigneur, je veux t'écouter comme Samuel. Parle à mon cœur, je t'écoute. Amen."
+    },
+    "en": {
+      "title": "Samuel hears God calling",
+      "text": "Little Samuel lived in God's house with Eli, an old priest. One night, while he was sleeping, he heard a voice: \"Samuel!\"\n\nHe ran to Eli: \"Here I am, you called me!\" But Eli answered: \"No, I didn't call you. Go back to bed.\"\n\nThis happened three times. Then Eli understood: it was God calling Samuel! He told him: \"If you are called again, answer: Speak, Lord, your servant is listening.\"\n\nThe voice called again: \"Samuel, Samuel!\" And Samuel answered: \"Speak, for your servant is listening.\" God spoke to Samuel, and Samuel grew up always listening to God.",
+      "question": "How can you listen to God today?",
+      "prayer": "Lord, I want to listen to you like Samuel. Speak to my heart, I am listening. Amen."
+    }
+  },
+  {
+    "id": "david", "icon": "sling", "colors": ["#5A6B2E", "#F2B544"],
+    "passage": {"book": 9, "chapter": 17, "from": 32, "to": 50},
+    "memory": {"book": 9, "chapter": 17, "verse": 47,
+      "fr": "Car la victoire appartient à l’Éternel.",
+      "en": "for the battle is the LORD’s"},
+    "fr": {
+      "title": "David et le géant Goliath",
+      "text": "David était un jeune berger. Il gardait les moutons de son papa et il aimait chanter pour Dieu.\n\nUn jour, un géant nommé Goliath se moquait du peuple de Dieu. Il était énorme, avec une armure brillante et une grande épée. Tous les soldats avaient peur de lui.\n\nDavid dit : « Je n'ai pas peur, car Dieu est avec moi ! » Il ne prit pas d'armure. Il choisit cinq pierres bien lisses dans la rivière et prit sa fronde.\n\nGoliath rit en le voyant si petit. Mais David fit tourner sa fronde, et la pierre toucha le géant au front. Goliath tomba par terre ! Tout le monde comprit que la victoire vient de Dieu.",
+      "question": "Quel est le « géant » qui te fait peur ? Que ferait David ?",
+      "prayer": "Seigneur, quand quelque chose me semble trop grand, donne-moi le courage de David. Tu es plus fort que tout. Amen."
+    },
+    "en": {
+      "title": "David and the giant Goliath",
+      "text": "David was a young shepherd. He looked after his father's sheep and he loved singing to God.\n\nOne day, a giant named Goliath was mocking God's people. He was enormous, with shiny armor and a big sword. All the soldiers were afraid of him.\n\nDavid said: \"I'm not afraid, because God is with me!\" He didn't take any armor. He picked five smooth stones from the stream and took his sling.\n\nGoliath laughed when he saw how small he was. But David swung his sling, and the stone hit the giant on the forehead. Goliath fell to the ground! Everyone understood that the victory comes from God.",
+      "question": "What \"giant\" makes you afraid? What would David do?",
+      "prayer": "Lord, when something seems too big, give me David's courage. You are stronger than everything. Amen."
+    }
+  },
+  {
+    "id": "daniel", "icon": "lion", "colors": ["#8C5A1F", "#E5C07B"],
+    "passage": {"book": 27, "chapter": 6, "from": 10, "to": 23},
+    "memory": {"book": 19, "chapter": 56, "verse": 4,
+      "fr": "Quand je suis dans la crainte, En toi je me confie.",
+      "en": "When I am afraid, I will put my trust in you."},
+    "fr": {
+      "title": "Daniel et les lions",
+      "text": "Daniel aimait Dieu de tout son cœur. Trois fois par jour, il se mettait à genoux près de sa fenêtre pour prier.\n\nDes hommes jaloux firent une loi : « Personne n'a le droit de prier Dieu. Sinon, on le jettera dans la fosse aux lions ! » Mais Daniel continua de prier, sans avoir honte.\n\nAlors on le mit dans la fosse avec les lions. Le roi, qui aimait bien Daniel, ne put pas dormir de la nuit.\n\nLe matin, le roi courut à la fosse : « Daniel, ton Dieu t'a-t-il sauvé ? » Et Daniel répondit : « Oui ! Dieu a envoyé son ange, qui a fermé la gueule des lions. » Daniel n'avait aucune blessure, car il avait eu confiance en Dieu.",
+      "question": "Est-ce que tu peux prier même quand c'est difficile ?",
+      "prayer": "Seigneur, aide-moi à prier chaque jour comme Daniel, et à ne pas avoir peur, car tu es avec moi. Amen."
+    },
+    "en": {
+      "title": "Daniel and the lions",
+      "text": "Daniel loved God with all his heart. Three times a day, he knelt by his window to pray.\n\nSome jealous men made a law: \"No one is allowed to pray to God. Anyone who does will be thrown into the lions' den!\" But Daniel kept on praying, without being ashamed.\n\nSo they put him in the den with the lions. The king, who liked Daniel, could not sleep all night.\n\nIn the morning, the king ran to the den: \"Daniel, did your God save you?\" And Daniel answered: \"Yes! God sent his angel, who shut the lions' mouths.\" Daniel was not hurt at all, because he had trusted God.",
+      "question": "Can you pray even when it is hard?",
+      "prayer": "Lord, help me pray every day like Daniel, and not be afraid, because you are with me. Amen."
+    }
+  },
+  {
+    "id": "jonah", "icon": "fish", "colors": ["#14507A", "#5BC0BE"],
+    "passage": {"book": 32, "chapter": 1, "from": 1, "to": 17},
+    "memory": {"book": 32, "chapter": 2, "verse": 10,
+      "fr": "Le salut vient de l’Éternel.",
+      "en": "Salvation belongs to the LORD."},
+    "fr": {
+      "title": "Jonas et le grand poisson",
+      "text": "Dieu demanda à Jonas d'aller dans la ville de Ninive pour dire aux habitants de changer leur cœur. Mais Jonas ne voulait pas y aller ! Il monta sur un bateau qui partait dans l'autre direction.\n\nEn pleine mer, une grosse tempête se leva. Jonas comprit que c'était parce qu'il avait désobéi. Il tomba dans la mer… et un énorme poisson l'avala !\n\nPendant trois jours, dans le ventre du poisson, Jonas pria : « Pardon, Seigneur ! Tu es celui qui sauve. » Dieu l'entendit, et le poisson ramena Jonas sur la plage.\n\nCette fois, Jonas obéit. Il alla à Ninive, et les habitants demandèrent pardon à Dieu. Dieu est patient et il nous donne une deuxième chance.",
+      "question": "Que fait Dieu quand on lui demande pardon ?",
+      "prayer": "Seigneur, pardon pour les fois où je n'ai pas obéi. Merci de m'aimer et de me donner une nouvelle chance. Amen."
+    },
+    "en": {
+      "title": "Jonah and the big fish",
+      "text": "God asked Jonah to go to the city of Nineveh and tell the people to change their hearts. But Jonah didn't want to go! He got on a boat sailing the other way.\n\nOut at sea, a big storm began. Jonah understood it was because he had disobeyed. He fell into the sea… and an enormous fish swallowed him!\n\nFor three days, inside the fish, Jonah prayed: \"I'm sorry, Lord! You are the one who saves.\" God heard him, and the fish brought Jonah back to the beach.\n\nThis time, Jonah obeyed. He went to Nineveh, and the people asked God for forgiveness. God is patient and gives us a second chance.",
+      "question": "What does God do when we say sorry?",
+      "prayer": "Lord, I'm sorry for the times I didn't obey. Thank you for loving me and giving me a new chance. Amen."
+    }
+  },
+  {
+    "id": "nativity", "icon": "star", "colors": ["#1B1D3A", "#F2B544"],
+    "passage": {"book": 42, "chapter": 2, "from": 1, "to": 20},
+    "memory": {"book": 42, "chapter": 2, "verse": 11,
+      "fr": "aujourd’hui, dans la ville de David, il vous est né un Sauveur",
+      "en": "there is born to you today, in David’s city, a Savior"},
+    "fr": {
+      "title": "La naissance de Jésus",
+      "text": "Marie et Joseph firent un long voyage jusqu'à la petite ville de Bethléem. Marie attendait un bébé. Mais il n'y avait plus de place pour eux nulle part.\n\nIls s'installèrent dans une étable, avec les animaux. Et cette nuit-là, le bébé naquit : c'était Jésus, le Fils de Dieu ! Marie l'enveloppa et le coucha dans une mangeoire, sur la paille.\n\nDans les champs, des bergers gardaient leurs moutons. Soudain, un ange apparut dans une grande lumière : « N'ayez pas peur ! Je vous annonce une grande joie : aujourd'hui est né un Sauveur ! »\n\nLes bergers coururent à Bethléem et trouvèrent le bébé, comme l'ange l'avait dit. Ils repartirent en chantant les louanges de Dieu.",
+      "question": "Pourquoi la naissance de Jésus est-elle une si bonne nouvelle ?",
+      "prayer": "Merci Seigneur de nous avoir donné Jésus. Je veux t'aimer et chanter ta joie comme les bergers. Amen."
+    },
+    "en": {
+      "title": "The birth of Jesus",
+      "text": "Mary and Joseph made a long journey to the little town of Bethlehem. Mary was expecting a baby. But there was no room for them anywhere.\n\nThey stayed in a stable, with the animals. And that night, the baby was born: it was Jesus, the Son of God! Mary wrapped him up and laid him in a manger, on the straw.\n\nIn the fields, shepherds were watching their sheep. Suddenly, an angel appeared in a bright light: \"Don't be afraid! I bring you great joy: today a Savior is born!\"\n\nThe shepherds ran to Bethlehem and found the baby, just as the angel had said. They went back singing praises to God.",
+      "question": "Why is the birth of Jesus such good news?",
+      "prayer": "Thank you Lord for giving us Jesus. I want to love you and sing for joy like the shepherds. Amen."
+    }
+  },
+  {
+    "id": "boy_jesus", "icon": "temple", "colors": ["#6B4E8A", "#E5C07B"],
+    "passage": {"book": 42, "chapter": 2, "from": 41, "to": 52},
+    "memory": {"book": 42, "chapter": 2, "verse": 52,
+      "fr": "Et Jésus croissait en sagesse, en stature, et en grâce, devant Dieu et devant les hommes.",
+      "en": "And Jesus increased in wisdom and stature, and in favor with God and men."},
+    "fr": {
+      "title": "Jésus enfant au temple",
+      "text": "Quand Jésus avait douze ans, il partit avec Marie, Joseph et beaucoup d'amis pour une grande fête à Jérusalem.\n\nSur le chemin du retour, Marie et Joseph pensaient que Jésus marchait avec les autres enfants. Mais le soir, impossible de le trouver ! Ils retournèrent à Jérusalem, très inquiets.\n\nAprès trois jours, ils le trouvèrent enfin dans le temple, la maison de Dieu. Il était assis avec les maîtres, il les écoutait et leur posait des questions. Tout le monde était étonné de sa sagesse.\n\nJésus dit : « Ne saviez-vous pas que je dois être dans la maison de mon Père ? » Puis il rentra avec ses parents et leur obéit. Il grandissait, et Dieu l'aimait.",
+      "question": "Qu'aimes-tu apprendre sur Dieu ?",
+      "prayer": "Seigneur Jésus, aide-moi à grandir en sagesse comme toi, et à bien écouter mes parents. Amen."
+    },
+    "en": {
+      "title": "The boy Jesus in the temple",
+      "text": "When Jesus was twelve, he went with Mary, Joseph and many friends to a great feast in Jerusalem.\n\nOn the way home, Mary and Joseph thought Jesus was walking with the other children. But in the evening, they couldn't find him! They went back to Jerusalem, very worried.\n\nAfter three days, they finally found him in the temple, God's house. He was sitting with the teachers, listening to them and asking questions. Everyone was amazed at his wisdom.\n\nJesus said: \"Didn't you know I must be in my Father's house?\" Then he went home with his parents and obeyed them. He grew up, and God loved him.",
+      "question": "What do you like to learn about God?",
+      "prayer": "Lord Jesus, help me grow in wisdom like you, and listen well to my parents. Amen."
+    }
+  },
+  {
+    "id": "samaritan", "icon": "heart", "colors": ["#A23B3B", "#F2B544"],
+    "passage": {"book": 42, "chapter": 10, "from": 30, "to": 37},
+    "memory": {"book": 42, "chapter": 10, "verse": 37,
+      "fr": "Va, et toi, fais de même.",
+      "en": "Go and do likewise."},
+    "fr": {
+      "title": "Le bon Samaritain",
+      "text": "Jésus raconta une histoire. Un homme marchait sur une route quand des voleurs l'attaquèrent. Ils lui prirent tout et le laissèrent par terre, blessé.\n\nUn prêtre passa par là. Il vit l'homme… et changea de côté de la route. Puis un autre homme passa, regarda, et continua son chemin lui aussi.\n\nEnfin arriva un Samaritain, un étranger que les gens n'aimaient pas beaucoup. Quand il vit le blessé, son cœur fut touché. Il soigna ses blessures, l'installa sur son âne et l'emmena dans une auberge pour qu'on prenne soin de lui.\n\nJésus demanda : « Lequel a été un vrai ami pour le blessé ? » « Celui qui l'a aidé ! » Jésus dit : « Va, et toi, fais de même. »",
+      "question": "Qui peux-tu aider cette semaine ?",
+      "prayer": "Seigneur Jésus, ouvre mes yeux pour voir ceux qui ont besoin d'aide, et donne-moi un cœur gentil. Amen."
+    },
+    "en": {
+      "title": "The good Samaritan",
+      "text": "Jesus told a story. A man was walking along a road when robbers attacked him. They took everything and left him lying on the ground, hurt.\n\nA priest came by. He saw the man… and crossed to the other side of the road. Then another man passed, looked, and kept walking too.\n\nAt last a Samaritan came, a stranger people didn't like very much. When he saw the hurt man, his heart was moved. He cared for his wounds, put him on his donkey and took him to an inn where he would be looked after.\n\nJesus asked: \"Which one was a true friend to the hurt man?\" \"The one who helped him!\" Jesus said: \"Go and do the same.\"",
+      "question": "Whom can you help this week?",
+      "prayer": "Lord Jesus, open my eyes to see those who need help, and give me a kind heart. Amen."
+    }
+  },
+  {
+    "id": "storm", "icon": "storm", "colors": ["#2E3A59", "#7FA8F5"],
+    "passage": {"book": 41, "chapter": 4, "from": 35, "to": 41},
+    "memory": {"book": 41, "chapter": 4, "verse": 40,
+      "fr": "Pourquoi avez-vous ainsi peur?",
+      "en": "Why are you so afraid?"},
+    "fr": {
+      "title": "Jésus calme la tempête",
+      "text": "Un soir, Jésus et ses amis montèrent dans un bateau pour traverser le lac. Jésus était fatigué, et il s'endormit à l'arrière du bateau, la tête sur un coussin.\n\nTout à coup, un grand vent se leva. Les vagues devenaient énormes et l'eau entrait dans le bateau ! Les disciples avaient très peur.\n\nIls réveillèrent Jésus : « Maître, nous allons couler ! » Jésus se leva et dit au vent et aux vagues : « Silence ! Calme-toi ! » Aussitôt, le vent s'arrêta, et tout devint calme.\n\nJésus dit à ses amis : « Pourquoi avez-vous peur ? Ayez confiance ! » Ils étaient émerveillés : même le vent et la mer obéissent à Jésus !",
+      "question": "Qu'est-ce qui peut t'aider à être calme quand tu as peur ?",
+      "prayer": "Seigneur Jésus, quand il y a des tempêtes dans mon cœur, viens me calmer. J'ai confiance en toi. Amen."
+    },
+    "en": {
+      "title": "Jesus calms the storm",
+      "text": "One evening, Jesus and his friends got into a boat to cross the lake. Jesus was tired, and he fell asleep at the back of the boat, his head on a cushion.\n\nSuddenly a strong wind began to blow. The waves grew huge and water was coming into the boat! The disciples were very afraid.\n\nThey woke Jesus: \"Teacher, we're going to sink!\" Jesus got up and said to the wind and the waves: \"Quiet! Be still!\" At once the wind stopped, and everything was calm.\n\nJesus said to his friends: \"Why are you afraid? Trust me!\" They were amazed: even the wind and the sea obey Jesus!",
+      "question": "What can help you be calm when you are afraid?",
+      "prayer": "Lord Jesus, when there are storms in my heart, come and calm me. I trust you. Amen."
+    }
+  },
+  {
+    "id": "loaves", "icon": "bread", "colors": ["#8A6A2E", "#F2D58A"],
+    "passage": {"book": 43, "chapter": 6, "from": 1, "to": 14},
+    "memory": {"book": 43, "chapter": 6, "verse": 35,
+      "fr": "Je suis le pain de vie.",
+      "en": "I am the bread of life."},
+    "fr": {
+      "title": "Les cinq pains et les deux poissons",
+      "text": "Une très grande foule était venue écouter Jésus sur une colline. Il y avait des milliers de personnes ! Le soir arrivait, et tout le monde avait faim.\n\nLes disciples dirent : « Nous n'avons pas assez d'argent pour acheter à manger à tout ce monde. » Mais un petit garçon s'approcha avec son repas : cinq petits pains et deux poissons.\n\nIl les donna à Jésus. Jésus prit les pains, remercia Dieu et les fit distribuer. Et le miracle arriva : il y en eut pour tout le monde ! Chacun mangea autant qu'il voulait.\n\nÀ la fin, on ramassa encore douze paniers pleins de restes. Le petit garçon avait donné le peu qu'il avait, et Jésus en avait fait beaucoup.",
+      "question": "Qu'est-ce que tu pourrais partager avec quelqu'un ?",
+      "prayer": "Seigneur Jésus, je te donne le peu que j'ai. Merci de prendre soin de moi chaque jour. Amen."
+    },
+    "en": {
+      "title": "Five loaves and two fish",
+      "text": "A very large crowd had come to listen to Jesus on a hillside. There were thousands of people! Evening was coming, and everyone was hungry.\n\nThe disciples said: \"We don't have enough money to buy food for all these people.\" But a little boy came up with his lunch: five small loaves of bread and two fish.\n\nHe gave them to Jesus. Jesus took the bread, thanked God and had it handed out. And the miracle happened: there was enough for everyone! Each person ate as much as they wanted.\n\nAt the end, they gathered twelve baskets full of leftovers. The little boy had given the little he had, and Jesus made it into a lot.",
+      "question": "What could you share with someone?",
+      "prayer": "Lord Jesus, I give you the little I have. Thank you for taking care of me every day. Amen."
+    }
+  },
+  {
+    "id": "zacchaeus", "icon": "tree", "colors": ["#3A7D44", "#A7D676"],
+    "passage": {"book": 42, "chapter": 19, "from": 1, "to": 10},
+    "memory": {"book": 42, "chapter": 19, "verse": 10,
+      "fr": "Car le Fils de l’homme est venu chercher et sauver ce qui était perdu.",
+      "en": "For the Son of Man came to seek and to save that which was lost."},
+    "fr": {
+      "title": "Zachée dans l'arbre",
+      "text": "Zachée était un homme riche, mais il n'était pas honnête. Il prenait trop d'argent aux gens, alors personne ne l'aimait.\n\nUn jour, Jésus passa dans sa ville. Zachée voulait le voir, mais il était tout petit, et la foule était trop grande ! Alors il courut devant et grimpa dans un arbre.\n\nQuand Jésus arriva sous l'arbre, il leva les yeux et dit : « Zachée, descends vite ! Aujourd'hui, je viens chez toi. » Zachée descendit, tout joyeux. Les gens râlaient : « Jésus va chez un homme malhonnête ! »\n\nMais chez Zachée, son cœur changea. Il dit : « Je vais donner la moitié de mes biens aux pauvres, et rendre ce que j'ai pris ! » Jésus était venu le chercher, et Zachée avait trouvé un ami.",
+      "question": "Comment l'amour de Jésus a-t-il changé Zachée ?",
+      "prayer": "Seigneur Jésus, merci de m'aimer tel que je suis. Change mon cœur pour que je sois honnête et généreux. Amen."
+    },
+    "en": {
+      "title": "Zacchaeus in the tree",
+      "text": "Zacchaeus was a rich man, but he wasn't honest. He took too much money from people, so nobody liked him.\n\nOne day, Jesus came through his town. Zacchaeus wanted to see him, but he was very short, and the crowd was too big! So he ran ahead and climbed a tree.\n\nWhen Jesus came under the tree, he looked up and said: \"Zacchaeus, come down quickly! Today I'm coming to your house.\" Zacchaeus came down, full of joy. People grumbled: \"Jesus is going to a dishonest man's house!\"\n\nBut at home, Zacchaeus's heart changed. He said: \"I will give half of what I own to the poor, and pay back what I took!\" Jesus had come looking for him, and Zacchaeus had found a friend.",
+      "question": "How did Jesus' love change Zacchaeus?",
+      "prayer": "Lord Jesus, thank you for loving me as I am. Change my heart so I can be honest and generous. Amen."
+    }
+  },
+  {
+    "id": "lost_sheep", "icon": "sheep", "colors": ["#4E7A3A", "#E5E0C8"],
+    "passage": {"book": 42, "chapter": 15, "from": 1, "to": 7},
+    "memory": {"book": 19, "chapter": 23, "verse": 1,
+      "fr": "L’Éternel est mon berger: je ne manquerai de rien.",
+      "en": "The LORD is my shepherd; I shall lack nothing."},
+    "fr": {
+      "title": "La brebis perdue",
+      "text": "Jésus raconta une histoire. Un berger avait cent moutons. Il les connaissait tous, et il les aimait.\n\nUn soir, en les comptant, il s'aperçut qu'il en manquait un. « Quatre-vingt-dix-sept, quatre-vingt-dix-huit, quatre-vingt-dix-neuf… Il en manque un ! »\n\nLe berger laissa les autres en sécurité et partit chercher le petit mouton perdu. Il chercha partout, dans les rochers et les buissons, jusqu'à ce qu'il le trouve.\n\nTout heureux, il le mit sur ses épaules et rentra à la maison. Il appela ses amis : « Faites la fête avec moi, j'ai retrouvé mon mouton ! » Jésus dit : Dieu est comme ce berger. Il ne veut perdre aucun de ses enfants, et il t'aime, toi.",
+      "question": "Comment te sens-tu en sachant que Dieu te cherche et t'aime ?",
+      "prayer": "Seigneur, merci d'être mon bon berger. Merci de me chercher quand je suis perdu et de me porter. Amen."
+    },
+    "en": {
+      "title": "The lost sheep",
+      "text": "Jesus told a story. A shepherd had a hundred sheep. He knew every one of them, and he loved them.\n\nOne evening, as he counted them, he noticed one was missing. \"Ninety-seven, ninety-eight, ninety-nine… One is missing!\"\n\nThe shepherd left the others safe and went to look for the little lost sheep. He searched everywhere, among the rocks and bushes, until he found it.\n\nFull of joy, he put it on his shoulders and went home. He called his friends: \"Celebrate with me, I found my sheep!\" Jesus said: God is like this shepherd. He doesn't want to lose any of his children, and he loves you.",
+      "question": "How do you feel knowing that God looks for you and loves you?",
+      "prayer": "Lord, thank you for being my good shepherd. Thank you for looking for me when I'm lost and carrying me. Amen."
+    }
+  },
+  {
+    "id": "children", "icon": "children", "colors": ["#C2577A", "#F2B544"],
+    "passage": {"book": 41, "chapter": 10, "from": 13, "to": 16},
+    "memory": {"book": 41, "chapter": 10, "verse": 14,
+      "fr": "Laissez venir à moi les petits enfants",
+      "en": "Allow the little children to come to me!"},
+    "fr": {
+      "title": "Jésus aime les enfants",
+      "text": "Des parents amenaient leurs enfants à Jésus pour qu'il les bénisse. Les enfants étaient tout contents de rencontrer Jésus !\n\nMais les disciples les arrêtèrent : « Ne dérangez pas le Maître, il est trop occupé ! » Les enfants étaient tristes.\n\nQuand Jésus vit cela, il ne fut pas content du tout. Il dit à ses disciples : « Laissez venir à moi les petits enfants, ne les en empêchez pas ! Le royaume de Dieu est pour ceux qui leur ressemblent. »\n\nPuis Jésus prit les enfants dans ses bras, posa les mains sur eux et les bénit. Jésus a toujours du temps pour les enfants. Il a du temps pour toi aussi !",
+      "question": "Que voudrais-tu dire à Jésus aujourd'hui ?",
+      "prayer": "Jésus, merci parce que tu as toujours du temps pour moi. Je t'aime ! Amen."
+    },
+    "en": {
+      "title": "Jesus loves children",
+      "text": "Parents were bringing their children to Jesus so he would bless them. The children were so happy to meet Jesus!\n\nBut the disciples stopped them: \"Don't bother the Teacher, he's too busy!\" The children were sad.\n\nWhen Jesus saw this, he was not pleased at all. He said to his disciples: \"Let the little children come to me, don't stop them! God's Kingdom belongs to those who are like them.\"\n\nThen Jesus took the children in his arms, put his hands on them and blessed them. Jesus always has time for children. He has time for you too!",
+      "question": "What would you like to tell Jesus today?",
+      "prayer": "Jesus, thank you because you always have time for me. I love you! Amen."
+    }
+  },
+  {
+    "id": "easter", "icon": "sunrise", "colors": ["#B5651D", "#F2B544"],
+    "passage": {"book": 40, "chapter": 28, "from": 1, "to": 10},
+    "memory": {"book": 40, "chapter": 28, "verse": 6,
+      "fr": "Il n’est point ici; il est ressuscité, comme il l’avait dit.",
+      "en": "He is not here, for he has risen, just like he said."},
+    "fr": {
+      "title": "Pâques : Jésus est vivant !",
+      "text": "Jésus avait donné sa vie sur la croix parce qu'il nous aime. Ses amis l'avaient mis dans un tombeau, et une grosse pierre fermait l'entrée. Ils étaient très tristes.\n\nLe dimanche matin, très tôt, des femmes vinrent au tombeau. Soudain, la terre trembla ! Un ange descendit du ciel, roula la pierre et s'assit dessus. Ses habits étaient blancs comme la neige.\n\nL'ange dit aux femmes : « N'ayez pas peur ! Jésus n'est pas ici : il est vivant, comme il l'avait dit ! Venez voir ! » Le tombeau était vide !\n\nLes femmes coururent annoncer la bonne nouvelle. Et sur le chemin, Jésus lui-même vint à leur rencontre : « Bonjour ! » Jésus est vivant pour toujours !",
+      "question": "Pourquoi Pâques est-elle la plus grande fête de joie ?",
+      "prayer": "Merci Jésus d'avoir donné ta vie pour moi. Tu es vivant pour toujours, et tu es avec moi chaque jour. Amen."
+    },
+    "en": {
+      "title": "Easter: Jesus is alive!",
+      "text": "Jesus had given his life on the cross because he loves us. His friends had laid him in a tomb, and a big stone closed the entrance. They were very sad.\n\nOn Sunday morning, very early, some women came to the tomb. Suddenly the ground shook! An angel came down from heaven, rolled the stone away and sat on it. His clothes were white as snow.\n\nThe angel said to the women: \"Don't be afraid! Jesus is not here: he is alive, just as he said! Come and see!\" The tomb was empty!\n\nThe women ran to share the good news. And on the way, Jesus himself came to meet them: \"Hello!\" Jesus is alive forever!",
+      "question": "Why is Easter the greatest celebration of joy?",
+      "prayer": "Thank you Jesus for giving your life for me. You are alive forever, and you are with me every day. Amen."
+    }
+  }
+]

@@ -1578,4 +1578,279 @@ class L10nEn extends L10n {
   String chapterReadLabel(int chapter) {
     return 'Chapter $chapter, read';
   }
+
+  @override
+  String get validate => 'Confirm';
+
+  @override
+  String get parentPinWrong => 'That\'s not the right code.';
+
+  @override
+  String get parentPinMismatch => 'The two codes don\'t match. Try again.';
+
+  @override
+  String get kidsModeTitle => 'Kids mode';
+
+  @override
+  String get kidsModeBody =>
+      'Stories, verse game and stars, with a parent code';
+
+  @override
+  String get kidsModeLeave => 'Leave kids mode';
+
+  @override
+  String get kidsModeLeaveBody => 'The parent code is required';
+
+  @override
+  String get kidsModeOff => 'Kids mode is off.';
+
+  @override
+  String get parentPinTitle => 'Parent code';
+
+  @override
+  String get parentPinBody => 'Enter the 4-digit parent code to continue.';
+
+  @override
+  String get kidsModeIntro =>
+      'The Today tab becomes a space for children: Bible stories read aloud, a game to learn verses and stars to earn. The account is protected by a parent code.\n\nChoose a 4-digit code.';
+
+  @override
+  String get parentPinConfirm => 'Enter the same code once more.';
+
+  @override
+  String get parentPinNew => 'New code';
+
+  @override
+  String get parentPinLabel => 'Code';
+
+  @override
+  String get parentPinForgot =>
+      'Forgot the code? In Android settings, Apps › Jéricho › Storage, “Clear data” resets the app. What is on your account comes back when you sign in again.';
+
+  @override
+  String get kidsHello => 'Hello!';
+
+  @override
+  String kidsHelloName(String name) {
+    return 'Hello $name!';
+  }
+
+  @override
+  String get kidsSubtitle => 'Come and discover a Bible story';
+
+  @override
+  String get kidsAllStories => 'All the stories';
+
+  @override
+  String kidsStoriesHeard(int heard, int total) {
+    return '$heard of $total heard';
+  }
+
+  @override
+  String kidsStarsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stars',
+      one: '1 star',
+      zero: 'No stars',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kidsStarsWon(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'You earn $n stars!',
+      one: 'You earn 1 star!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kidsStoryOfTheDay => 'Today\'s story';
+
+  @override
+  String get kidsListenStory => 'Listen to the story';
+
+  @override
+  String get kidsStop => 'Stop';
+
+  @override
+  String get kidsVerseGame => 'The verse game';
+
+  @override
+  String kidsStreak(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n days in a row with God',
+      one: '1 day with God',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kidsStreakStart => 'Start your streak today';
+
+  @override
+  String get kidsSeeBadges => 'See my stars and badges';
+
+  @override
+  String get kidsThink => 'Think about it';
+
+  @override
+  String get kidsLetsPray => 'Let\'s pray';
+
+  @override
+  String get kidsIPrayed => 'I prayed';
+
+  @override
+  String get kidsVerseToRemember => 'Verse to remember';
+
+  @override
+  String get kidsPlayWithVerse => 'Play with this verse';
+
+  @override
+  String get kidsReadInBible => 'Read it in the Bible';
+
+  @override
+  String get kidsIReadIt => 'I\'m done!';
+
+  @override
+  String get kidsStoryDone => 'Story finished';
+
+  @override
+  String get kidsOrderTitle => 'Put the words in order';
+
+  @override
+  String get kidsOrderHint => 'Tap the words in the order of the verse.';
+
+  @override
+  String get kidsMissingTitle => 'Which word is missing?';
+
+  @override
+  String get kidsTryAgain => 'Try again!';
+
+  @override
+  String get kidsBravo => 'Well done!';
+
+  @override
+  String get kidsAlreadyToday =>
+      'You already earned your stars for this verse today.';
+
+  @override
+  String get kidsFinish => 'Finish';
+
+  @override
+  String get kidsPlayAgain => 'Play again';
+
+  @override
+  String get kidsBadgesTitle => 'My stars';
+
+  @override
+  String get kidsStarsLabel => 'stars';
+
+  @override
+  String kidsDaysInARow(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'days in a row',
+      one: 'day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kidsStoriesLabel => 'stories';
+
+  @override
+  String get kidsVersesLabel => 'verses learned';
+
+  @override
+  String kidsBadgesCount(int earned, int total) {
+    return 'Badges: $earned of $total';
+  }
+
+  @override
+  String get kidsBadgeEarned => 'Earned';
+
+  @override
+  String get kidsBadgeLocked => 'Not earned yet';
+
+  @override
+  String get kidsHowToEarn =>
+      'Listening to a story: 3 stars. Praying: 2 stars. Learning a new verse: 5 stars, then 1 star when you play again. Each action counts once a day.';
+
+  @override
+  String get badgeFirstStory => 'Little reader';
+
+  @override
+  String get badgeFirstStoryBody => 'Listen to a first story';
+
+  @override
+  String get badgeFiveStories => 'Great reader';
+
+  @override
+  String get badgeFiveStoriesBody => 'Listen to 5 different stories';
+
+  @override
+  String get badgeAllStories => 'Bible friend';
+
+  @override
+  String get badgeAllStoriesBody => 'Listen to every story';
+
+  @override
+  String get badgeFirstVerse => 'Golden memory';
+
+  @override
+  String get badgeFirstVerseBody => 'Learn a first verse';
+
+  @override
+  String get badgeFiveVerses => 'Hidden treasure';
+
+  @override
+  String get badgeFiveVersesBody => 'Learn 5 verses';
+
+  @override
+  String get badgeStars50 => '50 stars';
+
+  @override
+  String get badgeStars50Body => 'Earn 50 stars';
+
+  @override
+  String get badgeStars100 => '100 stars';
+
+  @override
+  String get badgeStars100Body => 'Earn 100 stars';
+
+  @override
+  String get badgeStreak3 => 'Faithful';
+
+  @override
+  String get badgeStreak3Body => '3 days in a row';
+
+  @override
+  String get badgeStreak7 => 'A whole week';
+
+  @override
+  String get badgeStreak7Body => '7 days in a row';
+
+  @override
+  String get badgePrayer7 => 'Praying heart';
+
+  @override
+  String get badgePrayer7Body => 'Pray on 7 days';
+
+  @override
+  String get kidsNotThisOne =>
+      'Not that one! Look for the word that comes next.';
+
+  @override
+  String parentPinWait(int seconds) {
+    return 'Too many tries. Try again in $seconds s.';
+  }
 }

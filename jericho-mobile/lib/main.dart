@@ -12,6 +12,7 @@ import 'core/router.dart';
 import 'core/storage/user_store.dart';
 import 'core/storage/user_store_provider.dart';
 import 'core/theme.dart';
+import 'core/widgets/launch_intro.dart';
 import 'features/home_widget/home_widget_sync.dart';
 import 'features/offline/offline_sync.dart';
 import 'features/sync/annotation_sync.dart';
@@ -56,6 +57,7 @@ class JerichoApp extends ConsumerWidget {
       theme: buildJerichoTheme(),
       themeMode: ThemeMode.dark,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => LaunchIntro(child: child ?? const SizedBox.shrink()),
       supportedLocales: L10n.supportedLocales,
       localizationsDelegates: const [
         L10n.delegate,
