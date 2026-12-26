@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../../features/bible/read_aloud.dart';
 import '../../features/kids/kids_data.dart';
 import '../audio/ambience.dart';
+import '../audio/speak.dart';
 import '../theme.dart';
 
 /// Coquille des 5 onglets. Le bouton « Méditer » est mis en avant au centre.
@@ -18,6 +19,8 @@ class NavShell extends ConsumerWidget {
   static const _bibleTab = 1;
 
   void _go(WidgetRef ref, int index) {
+    // Une méditation lue à voix haute s'arrête en changeant d'onglet.
+    if (index != shell.currentIndex) ref.read(speakProvider.notifier).stop();
     // En quittant la Bible, la musique d'ambiance se tait, sauf si le téléphone lit à voix haute.
     if (shell.currentIndex == _bibleTab && index != _bibleTab && ref.read(readAloudProvider) == null) {
       ref.read(ambienceProvider.notifier).stop();

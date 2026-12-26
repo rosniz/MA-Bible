@@ -35,6 +35,9 @@ class Ambience extends Notifier<AmbienceState> {
   int _holds = 0;
   bool _suspended = false;
 
+  /// Musique lancée toute seule par une lecture : elle s'arrête avec elle.
+  bool _auto = false;
+
   @override
   AmbienceState build() {
     final store = ref.read(userStoreProvider);
@@ -70,6 +73,7 @@ class Ambience extends Notifier<AmbienceState> {
   }
 
   Future<void> play([AmbienceTrack? track]) async {
+    if (track != null) _auto = false; // choisie à la main : elle reste
     if (track != null && track != state.track) {
       ref.read(userStoreProvider).setSetting(_trackKey, track.name);
       state = (track: track, volume: state.volume, playing: state.playing);
@@ -88,7 +92,24 @@ class Ambience extends Notifier<AmbienceState> {
     _fadeTo(0, then: player.stop);
   }
 
-  Future<void> toggle() => state.playing ? stop() : play();
+  Future<void> toggle() {
+    _auto = false;
+    return state.playing ? stop() : play();
+  }
+
+  /// Une lecture à voix haute commence : la musique de fond démarre, si elle ne joue pas déjà.
+  Future<void> autoStart() async {
+    if (state.playing) return;
+    _auto = true;
+    await play();
+  }
+
+  /// La lecture est finie : la musique s'arrête, si c'est la lecture qui l'avait lancée.
+  void autoStop() {
+    if (!_auto) return;
+    _auto = false;
+    stop();
+  }
 
   void setVolume(double volume) {
     state = (track: state.track, volume: volume, playing: state.playing);

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme.dart';
+import '../../../core/widgets/speak_button.dart';
 import '../../../core/widgets/dawn_scene.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../bible/bible_providers.dart';
@@ -36,90 +37,92 @@ class CombatDayScreen extends ConsumerWidget {
         combat != null && d >= 1 && d <= combat.durationDays && combat.days.any((x) => x.day == d && x.available);
     void goTo(int d) => context.pushReplacement('/combat/$combatId/day/$d');
 
-    return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        toolbarHeight: 72,
-        title: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              combat?.title ?? l10n.dayN(day),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: fraunces(18, weight: FontWeight.w600),
-            ),
-            if (combat != null)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _DayArrow(
-                    icon: Icons.chevron_left_rounded,
-                    tooltip: l10n.previousDay,
-                    onTap: canOpen(day - 1) ? () => goTo(day - 1) : null,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Text(l10n.dayOf(day, combat.durationDays), style: inter(14, weight: FontWeight.w600)),
-                  ),
-                  _DayArrow(
-                    icon: Icons.chevron_right_rounded,
-                    tooltip: l10n.nextDay,
-                    onTap: canOpen(day + 1) ? () => goTo(day + 1) : null,
-                  ),
-                ],
+    return SpeakScope(
+      child: Scaffold(
+        appBar: AppBar(
+          centerTitle: true,
+          toolbarHeight: 72,
+          title: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                combat?.title ?? l10n.dayN(day),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: fraunces(18, weight: FontWeight.w600),
               ),
-          ],
-        ),
-        bottom: combat == null
-            ? null
-            : PreferredSize(
-                preferredSize: const Size.fromHeight(30),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: MiniWall(stones: combat.durationDays, fallen: combat.daysCompleted, height: 16),
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        l10n.daysProgress(combat.daysCompleted, combat.durationDays),
-                        style: inter(12, color: JColors.textMuted),
-                      ),
-                    ],
+              if (combat != null)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _DayArrow(
+                      icon: Icons.chevron_left_rounded,
+                      tooltip: l10n.previousDay,
+                      onTap: canOpen(day - 1) ? () => goTo(day - 1) : null,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Text(l10n.dayOf(day, combat.durationDays), style: inter(14, weight: FontWeight.w600)),
+                    ),
+                    _DayArrow(
+                      icon: Icons.chevron_right_rounded,
+                      tooltip: l10n.nextDay,
+                      onTap: canOpen(day + 1) ? () => goTo(day + 1) : null,
+                    ),
+                  ],
+                ),
+            ],
+          ),
+          bottom: combat == null
+              ? null
+              : PreferredSize(
+                  preferredSize: const Size.fromHeight(30),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: MiniWall(stones: combat.durationDays, fallen: combat.daysCompleted, height: 16),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          l10n.daysProgress(combat.daysCompleted, combat.durationDays),
+                          style: inter(12, color: JColors.textMuted),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-      ),
-      bottomNavigationBar: value == null || !editable
-          ? null
-          : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: value.completed
-                    ? OutlinedButton.icon(
-                        onPressed: null,
-                        icon: const Icon(Icons.check_circle_rounded, color: JColors.offlineGreen),
-                        label: Text(l10n.dayCompleted),
-                      )
-                    : FilledButton.icon(
-                        onPressed: () => _completeAll(context, ref, combatId, value),
-                        icon: const Icon(Icons.check_rounded),
-                        label: Text(l10n.markCompleted),
-                      ),
-              ),
-            ),
-      body: switch (async) {
-        AsyncData(:final value) => _DayContent(combatId: combatId, day: value, editable: editable),
-        AsyncError() => _Message(
-          icon: Icons.cloud_off_rounded,
-          text: l10n.loadError,
-          action: l10n.retry,
-          onTap: () => ref.invalidate(combatDayProvider(key)),
         ),
-        _ => _Message(icon: Icons.local_fire_department_rounded, text: l10n.preparingPrayer, loading: true),
-      },
+        bottomNavigationBar: value == null || !editable
+            ? null
+            : SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  child: value.completed
+                      ? OutlinedButton.icon(
+                          onPressed: null,
+                          icon: const Icon(Icons.check_circle_rounded, color: JColors.offlineGreen),
+                          label: Text(l10n.dayCompleted),
+                        )
+                      : FilledButton.icon(
+                          onPressed: () => _completeAll(context, ref, combatId, value),
+                          icon: const Icon(Icons.check_rounded),
+                          label: Text(l10n.markCompleted),
+                        ),
+                ),
+              ),
+        body: switch (async) {
+          AsyncData(:final value) => _DayContent(combatId: combatId, day: value, editable: editable),
+          AsyncError() => _Message(
+            icon: Icons.cloud_off_rounded,
+            text: l10n.loadError,
+            action: l10n.retry,
+            onTap: () => ref.invalidate(combatDayProvider(key)),
+          ),
+          _ => _Message(icon: Icons.local_fire_department_rounded, text: l10n.preparingPrayer, loading: true),
+        },
+      ),
     );
   }
 }
@@ -299,6 +302,9 @@ class _DayContent extends ConsumerWidget {
           label: l10n.meditation,
           done: done(DayStep.meditation),
           onCheck: toggle(DayStep.meditation),
+          action: day.meditation.trim().isEmpty
+              ? null
+              : SpeakButton(id: 'combat:$combatId:${day.day}:meditation', text: day.meditation),
           child: Text(day.meditation, style: inter(15, height: 1.6)),
         ),
 
@@ -570,6 +576,7 @@ class _Section extends StatelessWidget {
     required this.done,
     required this.onCheck,
     required this.child,
+    this.action,
   });
 
   final IconData icon;
@@ -577,6 +584,9 @@ class _Section extends StatelessWidget {
   final bool done;
   final VoidCallback? onCheck;
   final Widget child;
+
+  /// Bouton à côté du titre (« Écouter »).
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -597,6 +607,7 @@ class _Section extends StatelessWidget {
             Expanded(
               child: Text(label, style: fraunces(19, color: JColors.amber)),
             ),
+            ?action,
             _StepCheck(done: done, onTap: onCheck),
           ],
         ),

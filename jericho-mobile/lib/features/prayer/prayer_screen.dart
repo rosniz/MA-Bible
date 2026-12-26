@@ -101,6 +101,7 @@ class _PrayerScreenState extends ConsumerState<PrayerScreen> with SingleTickerPr
         _phase = _Phase.ready;
       });
       _player.play();
+      _ambience.autoStart(); // la musique de fond démarre avec la voix
     } catch (_) {
       if (mounted) setState(() => _phase = _Phase.error);
     }

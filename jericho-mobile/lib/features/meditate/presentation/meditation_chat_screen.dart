@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/api/api_client.dart';
 import '../../../core/theme.dart';
 import '../../../core/widgets/dawn_scene.dart';
+import '../../../core/widgets/speak_button.dart';
 import '../../onboarding/onboarding_screens.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../bible/bible_providers.dart';
@@ -205,91 +206,93 @@ class _MeditationChatScreenState extends ConsumerState<MeditationChatScreen> {
               ? _starters(l10n)
               : (_messages.last.fromGuide ? _messages.last.suggestions : const <String>[]));
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _title.isEmpty ? l10n.newMeditation : _title,
-          overflow: TextOverflow.ellipsis,
-          style: inter(16, weight: FontWeight.w600),
-        ),
-        actions: [
-          if (_id != null)
-            PopupMenuButton<String>(
-              onSelected: (_) => _delete(),
-              itemBuilder: (_) => [PopupMenuItem(value: 'delete', child: Text(l10n.deleteMeditation))],
-            ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: _loading
-                ? const Center(child: CircularProgressIndicator())
-                : ListView(
-                    controller: _scroll,
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-                    children: [
-                      _ContextCard(start: widget.start, passage: _passage),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4, bottom: 16),
-                        child: Text(l10n.aiDisclaimer, style: inter(12, color: JColors.textMuted)),
-                      ),
-                      if (_guest && !_limitReached)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: Row(
-                            children: [
-                              const Icon(Icons.person_outline_rounded, size: 16, color: JColors.amber),
-                              const SizedBox(width: 6),
-                              Expanded(
-                                child: Text(
-                                  _remaining == null ? l10n.guestBannerStart : l10n.guestBanner(_remaining!),
-                                  style: inter(12, color: JColors.amber),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      if (_messages.isEmpty && _pending == null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: Text(l10n.meditateHeroTitle, style: fraunces(24, height: 1.25)),
-                        ),
-                      for (final m in _messages) m.fromGuide ? _GuideMessage(message: m) : _UserMessage(text: m.text),
-                      if (_pending != null) ...[_UserMessage(text: _pending!), const _Thinking()],
-                      if (_limitReached) const _GuestLimitCard(),
-                      if (_error != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8),
-                          child: Row(
-                            children: [
-                              Icon(Icons.error_outline_rounded, size: 18, color: Theme.of(context).colorScheme.error),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Text(_error!, style: inter(14, color: Theme.of(context).colorScheme.error)),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
+    return SpeakScope(
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            _title.isEmpty ? l10n.newMeditation : _title,
+            overflow: TextOverflow.ellipsis,
+            style: inter(16, weight: FontWeight.w600),
           ),
-          if (suggestions.isNotEmpty && !_limitReached)
-            SizedBox(
-              height: 44,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                itemCount: suggestions.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 8),
-                itemBuilder: (_, i) => ActionChip(
-                  label: Text(suggestions[i], style: inter(13)),
-                  onPressed: () => _send(suggestions[i]),
+          actions: [
+            if (_id != null)
+              PopupMenuButton<String>(
+                onSelected: (_) => _delete(),
+                itemBuilder: (_) => [PopupMenuItem(value: 'delete', child: Text(l10n.deleteMeditation))],
+              ),
+          ],
+        ),
+        body: Column(
+          children: [
+            Expanded(
+              child: _loading
+                  ? const Center(child: CircularProgressIndicator())
+                  : ListView(
+                      controller: _scroll,
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                      children: [
+                        _ContextCard(start: widget.start, passage: _passage),
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4, bottom: 16),
+                          child: Text(l10n.aiDisclaimer, style: inter(12, color: JColors.textMuted)),
+                        ),
+                        if (_guest && !_limitReached)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.person_outline_rounded, size: 16, color: JColors.amber),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Text(
+                                    _remaining == null ? l10n.guestBannerStart : l10n.guestBanner(_remaining!),
+                                    style: inter(12, color: JColors.amber),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        if (_messages.isEmpty && _pending == null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: Text(l10n.meditateHeroTitle, style: fraunces(24, height: 1.25)),
+                          ),
+                        for (final m in _messages) m.fromGuide ? _GuideMessage(message: m) : _UserMessage(text: m.text),
+                        if (_pending != null) ...[_UserMessage(text: _pending!), const _Thinking()],
+                        if (_limitReached) const _GuestLimitCard(),
+                        if (_error != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Row(
+                              children: [
+                                Icon(Icons.error_outline_rounded, size: 18, color: Theme.of(context).colorScheme.error),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(_error!, style: inter(14, color: Theme.of(context).colorScheme.error)),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+            ),
+            if (suggestions.isNotEmpty && !_limitReached)
+              SizedBox(
+                height: 44,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  itemCount: suggestions.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 8),
+                  itemBuilder: (_, i) => ActionChip(
+                    label: Text(suggestions[i], style: inter(13)),
+                    onPressed: () => _send(suggestions[i]),
+                  ),
                 ),
               ),
-            ),
-          if (!_limitReached) _InputBar(controller: _input, busy: _pending != null, onSend: _send),
-        ],
+            if (!_limitReached) _InputBar(controller: _input, busy: _pending != null, onSend: _send),
+          ],
+        ),
       ),
     );
   }
@@ -393,6 +396,16 @@ class _GuideMessage extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SelectableText(message.text, style: inter(15, height: 1.55)),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: SpeakButton(
+                        id: 'guide:${identityHashCode(message)}',
+                        text: [message.text, for (final v in message.verses) v.text].join('\n'),
+                      ),
+                    ),
+                  ),
                   for (final v in message.verses)
                     Padding(
                       padding: const EdgeInsets.only(top: 12),

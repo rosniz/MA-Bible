@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../../core/audio/ambience.dart';
+import '../../core/audio/speak.dart';
 import '../../core/language.dart';
 import 'bible_providers.dart';
 
@@ -55,7 +56,12 @@ class ReadAloud extends Notifier<ReadAloudState?> {
 
   Future<ReadAloudStart> start({int fromVerse = 1}) async {
     if (!await _configure()) return ReadAloudStart.noVoice;
-    if (state == null) ref.read(ambienceProvider.notifier).hold();
+    ref.read(speakProvider.notifier).stop(); // une seule voix à la fois
+    if (state == null) {
+      ref.read(ambienceProvider.notifier)
+        ..hold()
+        ..autoStart();
+    }
     _announce = fromVerse == 1;
     state = (verse: fromVerse, playing: true, speed: state?.speed ?? 1.0);
     _loop(++_run);
@@ -82,7 +88,9 @@ class ReadAloud extends Notifier<ReadAloudState?> {
     _run++;
     _tts.stop();
     state = null;
-    ref.read(ambienceProvider.notifier).release();
+    ref.read(ambienceProvider.notifier)
+      ..autoStop()
+      ..release();
   }
 
   void cycleSpeed() {

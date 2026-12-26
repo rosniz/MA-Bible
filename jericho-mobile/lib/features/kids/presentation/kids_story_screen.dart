@@ -82,6 +82,7 @@ class _KidsStoryScreenState extends ConsumerState<KidsStoryScreen> {
     if (_playing) {
       _run++;
       await _tts.stop();
+      _ambience.autoStop();
       setState(() {
         _playing = false;
         _reading = -1;
@@ -96,6 +97,7 @@ class _KidsStoryScreenState extends ConsumerState<KidsStoryScreen> {
     }
     final run = ++_run;
     setState(() => _playing = true);
+    _ambience.autoStart(); // la musique de fond démarre avec l'histoire
     final parts = [story.title, ...story.paragraphs];
     for (var i = 0; i < parts.length; i++) {
       if (run != _run || !mounted) return;
@@ -104,6 +106,7 @@ class _KidsStoryScreenState extends ConsumerState<KidsStoryScreen> {
       await _tts.speak(parts[i]);
     }
     if (run != _run || !mounted) return;
+    _ambience.autoStop();
     setState(() {
       _playing = false;
       _reading = -1;
