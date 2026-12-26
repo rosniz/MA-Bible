@@ -640,5 +640,14 @@
   "mySongRemoveBody": "The song is removed from Jéricho. The file on your phone stays unchanged.",
   "mySongsNoneForDevotion": "Your song list is empty: Jéricho's music will accompany you.",
   "otherSong": "Another song",
-  "nextSong": "Next song"
+  "nextSong": "Next song",
+  "supportTitle": "Support Jéricho",
+  "supportSubtitle": "Free for everyone, carried by your gifts",
+  "supportTileBody": "Jéricho is free: a gift helps us keep going",
+  "supportBody": "Jéricho is and will stay free, with no ads and no subscription. Servers, the voice and the guide cost money every month: if the app does you good, you can help keep it open to everyone with a gift of any amount.",
+  "supportCopy": "Copy number",
+  "supportNumberCopied": "Number copied",
+  "supportOpenMenu": "Open {code}",
+  "supportHowTo": "Open your operator's menu, choose \"Money transfer\", paste the number and enter the amount. Check the recipient's name before confirming.",
+  "supportThanks": "Thank you for your support. May the Lord bless you!"
 }

@@ -3939,6 +3939,60 @@ abstract class L10n {
   /// In fr, this message translates to:
   /// **'Chant suivant'**
   String get nextSong;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soutenir Jéricho'**
+  String get supportTitle;
+
+  /// No description provided for @supportSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuite pour tous, portée par vos dons'**
+  String get supportSubtitle;
+
+  /// No description provided for @supportTileBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jéricho est gratuite : un don nous aide à continuer'**
+  String get supportTileBody;
+
+  /// No description provided for @supportBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jéricho est et restera gratuite, sans publicité ni abonnement. Les serveurs, la voix et le guide coûtent chaque mois : si l\'application te fait du bien, tu peux nous aider à la garder ouverte à tous par un don, du montant que tu veux.'**
+  String get supportBody;
+
+  /// No description provided for @supportCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier le numéro'**
+  String get supportCopy;
+
+  /// No description provided for @supportNumberCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro copié'**
+  String get supportNumberCopied;
+
+  /// No description provided for @supportOpenMenu.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir {code}'**
+  String supportOpenMenu(String code);
+
+  /// No description provided for @supportHowTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre le menu de ton opérateur, choisis « Transfert d\'argent », colle le numéro et entre le montant. Vérifie le nom du bénéficiaire avant de valider.'**
+  String get supportHowTo;
+
+  /// No description provided for @supportThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci pour ton soutien. Que le Seigneur te bénisse !'**
+  String get supportThanks;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

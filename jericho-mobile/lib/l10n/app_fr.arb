@@ -1036,5 +1036,21 @@
   "mySongRemoveBody": "Le chant est retiré de Jéricho. Le fichier de ton téléphone ne change pas.",
   "mySongsNoneForDevotion": "Ta liste de chants est vide : la musique de Jéricho t'accompagne.",
   "otherSong": "Autre chant",
-  "nextSong": "Chant suivant"
+  "nextSong": "Chant suivant",
+  "supportTitle": "Soutenir Jéricho",
+  "supportSubtitle": "Gratuite pour tous, portée par vos dons",
+  "supportTileBody": "Jéricho est gratuite : un don nous aide à continuer",
+  "supportBody": "Jéricho est et restera gratuite, sans publicité ni abonnement. Les serveurs, la voix et le guide coûtent chaque mois : si l'application te fait du bien, tu peux nous aider à la garder ouverte à tous par un don, du montant que tu veux.",
+  "supportCopy": "Copier le numéro",
+  "supportNumberCopied": "Numéro copié",
+  "supportOpenMenu": "Ouvrir {code}",
+  "@supportOpenMenu": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "supportHowTo": "Ouvre le menu de ton opérateur, choisis « Transfert d'argent », colle le numéro et entre le montant. Vérifie le nom du bénéficiaire avant de valider.",
+  "supportThanks": "Merci pour ton soutien. Que le Seigneur te bénisse !"
 }

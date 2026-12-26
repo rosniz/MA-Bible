@@ -2222,4 +2222,37 @@ class L10nFr extends L10n {
 
   @override
   String get nextSong => 'Chant suivant';
+
+  @override
+  String get supportTitle => 'Soutenir Jéricho';
+
+  @override
+  String get supportSubtitle => 'Gratuite pour tous, portée par vos dons';
+
+  @override
+  String get supportTileBody =>
+      'Jéricho est gratuite : un don nous aide à continuer';
+
+  @override
+  String get supportBody =>
+      'Jéricho est et restera gratuite, sans publicité ni abonnement. Les serveurs, la voix et le guide coûtent chaque mois : si l\'application te fait du bien, tu peux nous aider à la garder ouverte à tous par un don, du montant que tu veux.';
+
+  @override
+  String get supportCopy => 'Copier le numéro';
+
+  @override
+  String get supportNumberCopied => 'Numéro copié';
+
+  @override
+  String supportOpenMenu(String code) {
+    return 'Ouvrir $code';
+  }
+
+  @override
+  String get supportHowTo =>
+      'Ouvre le menu de ton opérateur, choisis « Transfert d\'argent », colle le numéro et entre le montant. Vérifie le nom du bénéficiaire avant de valider.';
+
+  @override
+  String get supportThanks =>
+      'Merci pour ton soutien. Que le Seigneur te bénisse !';
 }

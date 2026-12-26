@@ -2205,4 +2205,36 @@ class L10nEn extends L10n {
 
   @override
   String get nextSong => 'Next song';
+
+  @override
+  String get supportTitle => 'Support Jéricho';
+
+  @override
+  String get supportSubtitle => 'Free for everyone, carried by your gifts';
+
+  @override
+  String get supportTileBody => 'Jéricho is free: a gift helps us keep going';
+
+  @override
+  String get supportBody =>
+      'Jéricho is and will stay free, with no ads and no subscription. Servers, the voice and the guide cost money every month: if the app does you good, you can help keep it open to everyone with a gift of any amount.';
+
+  @override
+  String get supportCopy => 'Copy number';
+
+  @override
+  String get supportNumberCopied => 'Number copied';
+
+  @override
+  String supportOpenMenu(String code) {
+    return 'Open $code';
+  }
+
+  @override
+  String get supportHowTo =>
+      'Open your operator\'s menu, choose \"Money transfer\", paste the number and enter the amount. Check the recipient\'s name before confirming.';
+
+  @override
+  String get supportThanks =>
+      'Thank you for your support. May the Lord bless you!';
 }

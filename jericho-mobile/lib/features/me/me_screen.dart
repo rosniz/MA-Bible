@@ -277,6 +277,13 @@ class MeScreen extends ConsumerWidget {
                 onTap: () => context.push('/my-verses'),
               ),
               const _KidsModeTile(),
+              if (!kids)
+                _SettingTile(
+                  icon: Icons.volunteer_activism_outlined,
+                  title: l10n.supportTitle,
+                  subtitle: l10n.supportTileBody,
+                  onTap: () => context.push('/support'),
+                ),
               _SettingTile(
                 icon: Icons.info_outline_rounded,
                 title: l10n.aboutJericho,
