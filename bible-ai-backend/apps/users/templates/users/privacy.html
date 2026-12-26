@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité – Jéricho</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0E0F1A; color: #F3EFE6;
+         font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 32px 16px; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 0 0 6px; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 21px; color: #F2B544; margin: 32px 0 8px; }
+  p, li { color: #D9D5E6; }
+  .muted { color: #A9A6B8; font-size: 14px; }
+  a { color: #F2B544; }
+  .brand { color: #F2B544; font-weight: 600; letter-spacing: .12em; font-size: 12px; margin-bottom: 18px; }
+  hr { border: 0; border-top: 1px solid #2C2F4A; margin: 48px 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">JÉRICHO</div>
+  <h1>Politique de confidentialité</h1>
+  <p class="muted">Dernière mise à jour : 26 décembre 2026 · <a href="#en">English version below</a></p>
+
+  <p>Jéricho est une application chrétienne gratuite de lecture de la Bible, de méditation et de prière,
+     éditée par VisionTech. Elle n'affiche aucune publicité, ne vend aucune donnée et n'utilise aucun outil
+     de pistage ou de statistiques publicitaires. Cette page explique quelles données sont utilisées, pourquoi,
+     et comment les effacer.</p>
+
+  <h2>1. Ce qui reste sur ton téléphone</h2>
+  <ul>
+    <li>Tes réglages (langue, apparence de la lecture, rappels, voix, musique), le mode enfant et son code parent.</li>
+    <li>Les chants que tu ajoutes depuis ton téléphone : ils sont copiés dans l'application et ne sont jamais envoyés.</li>
+    <li>Les contenus préparés pour le mode hors ligne et les prières audio déjà téléchargées.</li>
+    <li>La lecture à voix haute utilise la synthèse vocale de ton téléphone. La dictée vocale (micro) utilise
+        la reconnaissance vocale d'Android : le micro n'est activé que lorsque tu appuies sur le bouton.</li>
+  </ul>
+
+  <h2>2. Ce qui est envoyé à notre serveur, si tu crées un compte</h2>
+  <ul>
+    <li><strong>Compte</strong> : adresse e-mail, prénom, profil choisi (jeune, adulte, famille…), langue, et un
+        mot de passe chiffré, ou ton identifiant Google si tu utilises « Continuer avec Google ».</li>
+    <li><strong>Combats spirituels</strong> : le titre et la description que tu écris, ta progression, les étapes
+        cochées et tes notes.</li>
+    <li><strong>Méditations</strong> : les messages échangés avec le guide.</li>
+    <li><strong>Versets</strong> : tes surlignages, notes et favoris, pour les retrouver sur un autre téléphone.</li>
+  </ul>
+  <p>Sans compte, la méditation reste possible quelques fois par jour : un identifiant aléatoire de l'appareil et
+     une empreinte non réversible de l'adresse IP servent seulement à compter ces messages ; ils sont effacés
+     automatiquement le lendemain.</p>
+
+  <h2>3. Pourquoi ces données sont utilisées</h2>
+  <p>Uniquement pour faire fonctionner l'application : préparer tes prières et méditations,
+     synchroniser ton parcours entre tes appareils, te permettre de récupérer ton compte (code envoyé par
+     e-mail) et protéger le service contre les abus. Elles ne servent jamais à la publicité.</p>
+
+  <h2>4. Services tiers</h2>
+  <ul>
+    <li><strong>Google Gemini (intelligence artificielle)</strong> : pour écrire les prières, méditations et
+        réponses du guide, et pour lire les prières à voix haute, le texte nécessaire (par exemple le thème de ton
+        combat ou ton message au guide) est envoyé à l'API Gemini de Google. Évite d'y écrire des informations
+        que tu ne veux pas partager.</li>
+    <li><strong>Connexion avec Google</strong> : si tu la choisis, Google nous transmet ton adresse e-mail,
+        ton nom et un identifiant de compte.</li>
+    <li><strong>Envoi d'e-mails</strong> : un prestataire de messagerie envoie les codes de réinitialisation et
+        les liens de confirmation.</li>
+    <li><strong>Dons</strong> : les dons se font par Orange Money ou MTN Mobile Money, en dehors de
+        l'application. Nous ne recevons aucune donnée de paiement par Jéricho.</li>
+  </ul>
+
+  <h2>5. Conservation et sécurité</h2>
+  <p>Les données de ton compte sont gardées tant que ton compte existe. Elles sont hébergées sur un serveur loué
+     par l'éditeur, transmises uniquement en connexion chiffrée (HTTPS), et les mots de passe sont stockés
+     sous forme chiffrée. Les journaux techniques du serveur sont conservés peu de temps pour la sécurité.</p>
+
+  <h2>6. Supprimer ton compte et tes données</h2>
+  <p>Dans l'application : <em>Moi → Mon compte → Supprimer mon compte</em>. Sans l'application :
+     <a href="{% url 'delete-account-page' %}">page de suppression du compte</a>. La suppression efface
+     définitivement ton compte, tes combats, tes méditations et tes notes synchronisées.
+     Les données gardées sur ton téléphone disparaissent en désinstallant l'application.</p>
+
+  <h2>7. Enfants</h2>
+  <p>Le mode enfant fonctionne sur le téléphone, sans compte et sans envoi de données personnelles ; on n'en sort
+     qu'avec le code du parent. La création d'un compte est réservée aux adultes, ou aux jeunes avec l'accord
+     de leurs parents.</p>
+
+  <h2>8. Tes droits et contact</h2>
+  <p>Tu peux demander à consulter, corriger ou effacer tes données en écrivant à
+     <a href="mailto:{{ contact }}">{{ contact }}</a>. Si cette politique change, la date en haut de la page
+     sera mise à jour.</p>
+
+  <hr id="en">
+
+  <h1>Privacy policy</h1>
+  <p class="muted">Last updated: December 26, 2026</p>
+  <p>Jéricho is a free Christian app for Bible reading, meditation and prayer, published by VisionTech. It shows
+     no ads, sells no data and uses no advertising tracking or analytics.</p>
+  <h2>On your phone only</h2>
+  <p>Your settings, kids mode and parent code, songs you add from your phone (never uploaded), offline content
+     and downloaded prayer audio. Read-aloud uses your phone's text-to-speech; voice dictation uses Android
+     speech recognition and the microphone is only used while you hold the button.</p>
+  <h2>Sent to our server if you create an account</h2>
+  <p>Email address, first name, chosen profile, language, a hashed password or your Google account ID; your
+     spiritual "combats" (title, description, progress, notes), your conversations with the guide, and your
+     verse highlights, notes and favorites (for sync). Without an account,
+     a random device ID and a non-reversible hash of your IP address are used only to count free daily
+     messages and are deleted the next day.</p>
+  <h2>Why</h2>
+  <p>Only to run the app: generate your prayers and meditations, sync between devices, let you
+     recover your account, and prevent abuse. Never for advertising.</p>
+  <h2>Third parties</h2>
+  <p>Google Gemini API (text needed to generate content and prayer audio is sent to Google), Sign in with
+     Google (email, name and account ID), an email provider (reset codes and confirmation links). Donations are
+     made via Orange Money or MTN Mobile Money outside the app; we receive no payment data through Jéricho.</p>
+  <h2>Retention and security</h2>
+  <p>Account data is kept while your account exists, on a server rented by the publisher, transferred over
+     HTTPS only, with hashed passwords.</p>
+  <h2>Delete your account</h2>
+  <p>In the app: <em>Me → My account → Delete my account</em>, or on the web:
+     <a href="{% url 'delete-account-page' %}">account deletion page</a>. This permanently erases your account
+     and all its data.</p>
+  <h2>Children</h2>
+  <p>Kids mode works on the phone, without an account and without sending personal data.</p>
+  <h2>Contact</h2>
+  <p><a href="mailto:{{ contact }}">{{ contact }}</a></p>
+</main>
+</body>
+</html>

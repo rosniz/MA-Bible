@@ -153,3 +153,47 @@ class AccountDeleteTests(APITestCase):
         })
         self.assertContains(r, 'Compte supprimé')
         self.assertFalse(self.User.objects.filter(pk=self.user.pk).exists())
+
+
+class WebPagesTests(APITestCase):
+    """Pages publiques : confidentialité, suppression d'un compte Google par lien e-mail."""
+
+    def setUp(self):
+        from django.core.cache import cache
+        cache.clear()
+        from .models import User
+        self.User = User
+        self.user = User.objects.create_user(email='google@example.com', password=None, first_name='Anne')
+
+    def test_privacy(self):
+        for url in ('/confidentialite/', '/privacy/'):
+            r = self.client.get(url)
+            self.assertContains(r, 'Politique de confidentialité')
+            self.assertContains(r, 'Gemini')
+
+    def test_delete_by_email_link(self):
+        import re
+        from django.core import mail
+        r = self.client.post('/compte/supprimer/', {'email': 'google@example.com', 'password': '', 'confirm': 'on'})
+        self.assertContains(r, 'Vérifie tes e-mails')
+        self.assertEqual(len(mail.outbox), 1)
+        link = re.search(r'https?://\S+', mail.outbox[0].body).group(0)
+        path = link.split('testserver', 1)[1]
+        r = self.client.get(path)
+        self.assertContains(r, 'Dernière étape')
+        self.assertTrue(self.User.objects.filter(pk=self.user.pk).exists())
+        r = self.client.post(path)
+        self.assertContains(r, 'Compte supprimé')
+        self.assertFalse(self.User.objects.filter(pk=self.user.pk).exists())
+        r = self.client.get(path)  # lien déjà utilisé
+        self.assertEqual(r.status_code, 400)
+
+    def test_unknown_email_same_answer(self):
+        from django.core import mail
+        r = self.client.post('/compte/supprimer/', {'email': 'personne@example.com', 'password': '', 'confirm': 'on'})
+        self.assertContains(r, 'Vérifie tes e-mails')
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_bad_token(self):
+        r = self.client.get('/compte/supprimer/confirmer/faux/')
+        self.assertEqual(r.status_code, 400)

@@ -204,6 +204,8 @@ def guest(request):
         return Response({'detail': 'Le guide ne répond pas pour le moment. Réessaie dans un instant.'},
                         status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
+    # Les compteurs ne servent que le jour même : ceux des jours passés sont effacés.
+    GuestUsage.objects.filter(day__lt=today).delete()
     for key, _ in keys:
         GuestUsage.objects.get_or_create(key=key, day=today)
         GuestUsage.objects.filter(key=key, day=today).update(count=F('count') + 1)

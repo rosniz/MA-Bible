@@ -6,7 +6,7 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from apps.users.web import delete_account_page
+from apps.users.web import delete_account_confirm, delete_account_page, privacy_page
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
@@ -19,6 +19,11 @@ urlpatterns = [
 
     # Page web de suppression du compte (exigée par Google Play)
     path('compte/supprimer/', delete_account_page, name='delete-account-page'),
+    path('compte/supprimer/confirmer/<str:token>/', delete_account_confirm, name='delete-account-confirm'),
+
+    # Politique de confidentialité (fiche Google Play)
+    path('confidentialite/', privacy_page, name='privacy'),
+    path('privacy/', privacy_page),
     
     # API Documentation
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),

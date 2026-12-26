@@ -23,6 +23,7 @@
   .error { background: rgba(240,138,126,.15); border: 1px solid rgba(240,138,126,.4); color: #F7B4AB;
          border-radius: 12px; padding: 12px; margin-bottom: 8px; }
   .errorlist { color: #F7B4AB; font-size: 13px; margin: 4px 0 0; padding-left: 18px; }
+  .hint { font-size: 13px; margin: 8px 0 0; }
   .brand { color: #F2B544; font-weight: 600; letter-spacing: .12em; font-size: 12px; margin-bottom: 18px; }
 </style>
 </head>
@@ -32,6 +33,22 @@
   {% if deleted %}
     <h1>Compte supprimé</h1>
     <p>Ton compte et toutes ses données (combats, méditations, journal) ont été effacés. Que Dieu te garde.</p>
+  {% elif link_sent %}
+    <h1>Vérifie tes e-mails</h1>
+    <p>Si un compte existe pour cette adresse, un lien de confirmation vient de lui être envoyé. Il est valable
+       une heure. Pense à regarder dans les courriers indésirables.</p>
+  {% elif bad_link %}
+    <h1>Lien expiré</h1>
+    <p>Ce lien n'est plus valable. <a href="{% url 'delete-account-page' %}" style="color:#F2B544">Recommence la
+       demande</a> pour en recevoir un nouveau.</p>
+  {% elif confirm_email %}
+    <h1>Dernière étape</h1>
+    <p>Le compte <strong style="color:#F3EFE6">{{ confirm_email }}</strong> et toutes ses données (combats,
+       méditations, journal) vont être effacés définitivement.</p>
+    <form method="post" class="card">
+      {% csrf_token %}
+      <button type="submit">Supprimer définitivement</button>
+    </form>
   {% else %}
     <h1>Supprimer mon compte</h1>
     <p>Tu peux aussi le faire dans l'application : Moi, puis Mon compte. La suppression efface définitivement
@@ -44,6 +61,8 @@
       {{ form.email }}{{ form.email.errors }}
       <label for="id_password">{{ form.password.label }}</label>
       {{ form.password }}{{ form.password.errors }}
+      <p class="hint">Compte créé avec Google, ou mot de passe oublié ? Laisse le mot de passe vide : un lien
+         de confirmation te sera envoyé par e-mail.</p>
       <div class="check">{{ form.confirm }}<label for="id_confirm">{{ form.confirm.label }}</label></div>
       {{ form.confirm.errors }}
       <button type="submit">Supprimer définitivement</button>
